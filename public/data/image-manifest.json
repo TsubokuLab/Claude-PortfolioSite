@@ -100,6 +100,15 @@
   "pico-carnival": [
     "images/works/pico-carnival/thmbnail.png"
   ],
+  "rain-shelter": [
+    "images/works/rain-shelter/RainShelter_01.jpg",
+    "images/works/rain-shelter/RainShelter_02.jpg",
+    "images/works/rain-shelter/RainShelter_03.jpg",
+    "images/works/rain-shelter/RainShelter_04.jpg",
+    "images/works/rain-shelter/RainShelter_05.jpg",
+    "images/works/rain-shelter/RainShelter_06.jpg",
+    "images/works/rain-shelter/RainShelter_thumbnail.jpg"
+  ],
   "reality-signage": [
     "images/works/reality-signage/image_01.png",
     "images/works/reality-signage/thumbnail.jpg"
@@ -169,14 +178,5 @@
   ],
   "water-lily-garden": [
     "images/works/water-lily-garden/WaterLilyGarden_thumbnail.jpg"
-  ],
-  "rain-shelter": [
-    "images/works/rain-shelter/RainShelter_01.jpg",
-    "images/works/rain-shelter/RainShelter_02.jpg",
-    "images/works/rain-shelter/RainShelter_03.jpg",
-    "images/works/rain-shelter/RainShelter_04.jpg",
-    "images/works/rain-shelter/RainShelter_05.jpg",
-    "images/works/rain-shelter/RainShelter_06.jpg",
-    "images/works/rain-shelter/RainShelter_thumbnail.jpg"
   ]
 }
