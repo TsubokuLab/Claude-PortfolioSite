@@ -169,5 +169,12 @@
   ],
   "water-lily-garden": [
     "images/works/water-lily-garden/WaterLilyGarden_thumbnail.jpg"
+  ],
+  "rain-shelter": [
+    "images/works/rain-shelter/RainShelter_01.jpg",
+    "images/works/rain-shelter/RainShelter_02.jpg",
+    "images/works/rain-shelter/RainShelter_03.jpg",
+    "images/works/rain-shelter/RainShelter_04.jpg",
+    "images/works/rain-shelter/RainShelter_thumbnail.jpg"
   ]
 }

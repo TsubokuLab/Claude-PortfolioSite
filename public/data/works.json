@@ -1088,5 +1088,43 @@
     "images": [
       "images/works/cosmic-square/CosmicSquare_thumbnail.jpg"
     ]
+  },
+  {
+    "id": "rain-shelter",
+    "title": "雨宿り - Rain Shelter",
+    "description": "ソニーの小型空間再現ディスプレイ「ELF-MN1」の縦長の画面を電話ボックスに見立てた、卓上ウィジェット型のWindowsアプリです。\n都会の夜、突然の雨。裸眼で立体に見える画面の中で、Lapwingちゃんと黒猫が電話ボックスの中で雨宿りをしています。覗き込む角度を変えると、ボックスの奥行きや雨の向こうの街並みが見えてきます。ガラス面には時刻と現在地の天気予報が表示され、卓上で一緒に過ごすウィジェットとして使えます。\n電話ボックス型のケースも3Dプリントで制作しました。\n\nAvatar: Lapwing ©2023 kuji",
+    "category": "mediaart",
+    "year": 2026,
+    "awards": [],
+    "collaborators": [],
+    "technology": [
+      "Unity",
+      "C#",
+      "空間再現ディスプレイ",
+      "3Dプリント"
+    ],
+    "materials": "Unity / Sony ELF-MN1 / 3Dプリント（電話ボックス型ケース）",
+    "links": [
+      {
+        "label": "BOOTH",
+        "url": "https://tsubokulab.booth.pm/items/9342441"
+      },
+      {
+        "label": "x",
+        "url": "https://x.com/kohack_v/status/2132796766676496758"
+      },
+      {
+        "label": "Lapwing（kuji）",
+        "url": "https://kujishift.booth.pm/items/4993931"
+      }
+    ],
+    "thumbnail": "images/works/rain-shelter/RainShelter_thumbnail.jpg",
+    "images": [
+      "images/works/rain-shelter/RainShelter_thumbnail.jpg",
+      "images/works/rain-shelter/RainShelter_01.jpg",
+      "images/works/rain-shelter/RainShelter_02.jpg",
+      "images/works/rain-shelter/RainShelter_03.jpg",
+      "images/works/rain-shelter/RainShelter_04.jpg"
+    ]
   }
 ]
