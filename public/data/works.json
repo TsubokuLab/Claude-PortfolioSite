@@ -1092,7 +1092,7 @@
   {
     "id": "rain-shelter",
     "title": "雨宿り - Rain Shelter",
-    "description": "ソニーの小型空間再現ディスプレイ「ELF-MN1」の縦長の画面を電話ボックスに見立てた、卓上ウィジェット型のWindowsアプリです。\n都会の夜、突然の雨。裸眼で立体に見える画面の中で、Lapwingちゃんと黒猫が電話ボックスの中で雨宿りをしています。覗き込む角度を変えると、ボックスの奥行きや雨の向こうの街並みが見えてきます。ガラス面には時刻と現在地の天気予報が表示され、卓上で一緒に過ごすウィジェットとして使えます。\n電話ボックス型のケースも3Dプリントで制作しました。\n\nAvatar: Lapwing ©2023 kuji",
+    "description": "ソニーの空間再現ディスプレイ「ELF-MN1」を電話ボックスに見立てた、Windows PC用の卓上ウィジェットアプリです。\n都会の夜、突然の雨。電話ボックスの中で、雨宿りをする一人と一匹。\n裸眼で立体に見える画面の中で、街へお出かけ用のオシャレをしたLapwingちゃんと黒猫が、電話ボックスの中から雨の街を眺めています。覗き込む角度を変えると、ボックスの奥行きや雨の向こうの街並みが見えてきます。電話ボックスのガラス面には、今いる場所の天気と防災情報が映ります。\n電話ボックス型のケースも3Dプリントで制作し、そのデータをアプリとセットで配布しています。\n\nAvatar: Lapwing ©2023 kuji",
     "category": "mediaart",
     "year": 2026,
     "awards": [],
@@ -1101,9 +1101,11 @@
       "Unity",
       "C#",
       "空間再現ディスプレイ",
+      "気象庁データ",
       "3Dプリント"
     ],
     "materials": "Unity / Sony ELF-MN1 / 3Dプリント（電話ボックス型ケース）",
+    "youtube": "dKsWATdMVCk",
     "links": [
       {
         "label": "BOOTH",
@@ -1124,7 +1126,9 @@
       "images/works/rain-shelter/RainShelter_01.jpg",
       "images/works/rain-shelter/RainShelter_02.jpg",
       "images/works/rain-shelter/RainShelter_03.jpg",
-      "images/works/rain-shelter/RainShelter_04.jpg"
+      "images/works/rain-shelter/RainShelter_04.jpg",
+      "images/works/rain-shelter/RainShelter_05.jpg",
+      "images/works/rain-shelter/RainShelter_06.jpg"
     ]
   }
 ]
