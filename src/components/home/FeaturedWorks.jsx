@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useCursor } from '../../context/CursorContext';
 import ScrollAnimation from '../animations/ScrollAnimation';
-import { fetchImageManifest } from '../../utils/api';
+import { fetchImageManifest, fetchTags } from '../../utils/api';
 import { resolveThumbUrl } from '../../utils/thumbnails';
 import './FeaturedWorks.css';
 
@@ -11,15 +11,17 @@ const FeaturedWorks = () => {
   const [works, setWorks] = useState([]);
   const [loading, setLoading] = useState(true);
   const [manifest, setManifest] = useState({});
+  const [worksTags, setWorksTags] = useState([]); // タグ設定（一覧ページと同じ表示名・色を使う）
   const { setCursor, resetCursor } = useCursor();
 
   // 作品データの取得
   useEffect(() => {
     const fetchWorks = async () => {
       try {
-        const [worksResponse, imageManifest] = await Promise.all([
+        const [worksResponse, imageManifest, tagsData] = await Promise.all([
           fetch(`${import.meta.env.BASE_URL}data/works.json`),
-          fetchImageManifest()
+          fetchImageManifest(),
+          fetchTags()
         ]);
         const data = await worksResponse.json();
 
@@ -39,6 +41,7 @@ const FeaturedWorks = () => {
 
         setWorks(featuredWorks);
         setManifest(imageManifest);
+        setWorksTags(tagsData?.worksTags || []);
         setLoading(false);
       } catch (error) {
         console.error('Error fetching works:', error);
@@ -97,7 +100,22 @@ const FeaturedWorks = () => {
                   <div className="work-info">
                     <h3 className="work-title">{work.title}</h3>
                     <div className="work-meta">
-                      <span className="work-category">{work.category}</span>
+                      {(() => {
+                        // 一覧ページ（WorksPage）と同じく、tags.json の表示名と色を使う
+                        const tagConfig = worksTags.find(t => t.id === work.category);
+                        return (
+                          <span
+                            className="work-category"
+                            style={tagConfig ? {
+                              backgroundColor: `${tagConfig.color}20`,
+                              color: tagConfig.color,
+                              border: `1px solid ${tagConfig.color}`
+                            } : {}}
+                          >
+                            {tagConfig ? tagConfig.label : work.category}
+                          </span>
+                        );
+                      })()}
                       <span className="work-year">{work.year}</span>
                     </div>
                     <p className="work-excerpt">{work.description}</p>
