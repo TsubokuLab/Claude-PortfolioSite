@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { fetchWorks, fetchWorkById, fetchImageManifest } from '../utils/api';
+import { fetchWorks, fetchWorkById, fetchImageManifest, fetchTags } from '../utils/api';
 import ScrollAnimation from '../components/animations/ScrollAnimation';
 import ParallaxEffect from '../components/animations/ParallaxEffect';
 import { useCursor } from '../context/CursorContext';
@@ -36,6 +36,7 @@ const WorkDetailPage = () => {
   const [loading, setLoading] = useState(true);
   const [activeIndex, setActiveIndex] = useState(0);
   const [manifest, setManifest] = useState({});
+  const [worksTags, setWorksTags] = useState([]); // タグ設定（一覧ページと同じ表示名・色を使う）
   const navigate = useNavigate();
   const { setCursor, resetCursor } = useCursor();
 
@@ -44,10 +45,11 @@ const WorkDetailPage = () => {
     const getWorkData = async () => {
       setLoading(true);
 
-      const [workData, allWorks, imageManifest] = await Promise.all([
+      const [workData, allWorks, imageManifest, tagsData] = await Promise.all([
         fetchWorkById(workId),
         fetchWorks(),
         fetchImageManifest(),
+        fetchTags(),
       ]);
 
       if (!workData) {
@@ -57,6 +59,7 @@ const WorkDetailPage = () => {
 
       setWork(workData);
       setManifest(imageManifest);
+      setWorksTags(tagsData?.worksTags || []);
       // スライドは「動画 → 画像」の順に並ぶので、常に先頭から表示する
       setActiveIndex(0);
 
@@ -131,7 +134,22 @@ const WorkDetailPage = () => {
           <ScrollAnimation type="fadeUp">
             <h1 className="work-detail-title">{work.title}</h1>
             <div className="work-detail-meta">
-              <span className="work-detail-category">{work.category}</span>
+              {(() => {
+                // 一覧ページ（WorksPage）と同じく、tags.json の表示名と色を使う
+                const tagConfig = worksTags.find(t => t.id === work.category);
+                return (
+                  <span
+                    className="work-detail-category"
+                    style={tagConfig ? {
+                      backgroundColor: `${tagConfig.color}20`,
+                      color: tagConfig.color,
+                      border: `1px solid ${tagConfig.color}`
+                    } : {}}
+                  >
+                    {tagConfig ? tagConfig.label : work.category}
+                  </span>
+                );
+              })()}
               <span className="work-detail-year">{work.year}</span>
               {work.exhibition && (
                 <span className="work-detail-exhibition">{work.exhibition}</span>
