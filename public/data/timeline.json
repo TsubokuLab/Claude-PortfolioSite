@@ -3,6 +3,61 @@
     "year": 2026,
     "events": [
       {
+        "date": "2026-12-15",
+        "type": [
+          "works"
+        ],
+        "title": "ELF-MN1専用アプリ「Rain Shelter - 雨宿り」をBOOTHで販売開始",
+        "description": "ソニーの6インチ空間再現ディスプレイ「ELF-MN1」専用の、電話ボックス型卓上ウィジェットアプリ「Rain Shelter - 雨宿り」をBOOTHで販売開始。電話ボックス型ケースの3Dプリント用データを同梱。",
+        "url": "https://tsubokulab.booth.pm/items/9342441",
+        "venue": "BOOTH",
+        "venue_url": "https://tsubokulab.booth.pm/items/9342441"
+      },
+      {
+        "date": "2026-12-05",
+        "type": [
+          "exhibition"
+        ],
+        "title": "12/5-12/20 バーチャルマーケット2026 Winter 出展",
+        "description": "VRChat内で開催のバーチャルマーケット2026 Winter の「OKEANOS DESCENT × VKET - Sky Bouquet」にブース出展。",
+        "url": "https://vket.com/en/2026Winter/world/37",
+        "venue": "VRChat（Vket2026 Winter）",
+        "venue_url": "https://vket.com/en/2026Winter/world/37"
+      },
+      {
+        "date": "2026-11-30",
+        "type": [
+          "exhibition"
+        ],
+        "title": "11/30-12/2 XR Kaigi 2026 作品展示",
+        "description": "XRカンファレンス「XR Kaigi 2026」にて作品を展示。",
+        "url": "https://mydearestvr.com/xrkaigi/2026/",
+        "venue": "東京都　東京ポートシティ竹芝",
+        "venue_url": "https://mydearestvr.com/xrkaigi/2026/"
+      },
+      {
+        "date": "2026-10-28",
+        "type": [
+          "exhibition"
+        ],
+        "title": "ソニー「ELF-MN1」発表会・メディア体験会 作品展示",
+        "description": "ソニーの6インチ空間再現ディスプレイ「ELF-MN1」の発表会・メディア体験会にて、ELF-MN1向け作品「Rain Shelter - 雨宿り」を展示。",
+        "url": "https://av.watch.impress.co.jp/docs/topic/2152028.html",
+        "venue": "",
+        "venue_url": ""
+      },
+      {
+        "date": "2026-09-27",
+        "type": [
+          "exhibition"
+        ],
+        "title": "出張版！VRCくりえいてぃ部3 作品展示",
+        "description": "VRSNSオンリーのリアルイベント「出張版！VRCくりえいてぃ部3」にて作品を展示。",
+        "url": "https://event.vrccreative.net/",
+        "venue": "東京都　池袋サンシャインシティ 展示ホールB",
+        "venue_url": "https://event.vrccreative.net/"
+      },
+      {
         "date": "2026-08-01",
         "type": [
           "exhibition"
