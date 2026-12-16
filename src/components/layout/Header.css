@@ -39,26 +39,34 @@
 
 .nav-list {
   display: flex;
+  align-items: center;
   list-style: none;
   gap: 2rem;
 }
 
 .nav-item a {
+  /* hover時の矩形全体をクリックできるよう、リンク自体をボタンの大きさにする */
+  display: block;
   color: var(--text);
   position: relative;
-  padding: 5px 0;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-md);
   font-weight: var(--font-weight-medium);
   letter-spacing: 1px;
   text-transform: uppercase;
   font-size: 0.85rem;
-  transition: color 0.2s ease;
+  transition: color 0.2s ease, background-color 0.3s ease;
+}
+
+.nav-item a:hover {
+  background: rgba(var(--accent-rgb), 0.1);
 }
 
 .nav-item a::after {
   content: '';
   position: absolute;
-  bottom: 0;
-  left: 0;
+  bottom: 3px;
+  left: 1rem;
   width: 0;
   height: 2px;
   background-color: var(--accent);
@@ -67,19 +75,29 @@
 
 .nav-item a:hover::after,
 .nav-item a.active::after {
-  width: 100%;
+  width: calc(100% - 2rem);
 }
 
 .theme-toggle button {
   background: none;
   border: none;
+  border-radius: var(--radius-md);
   font-size: 1.2rem;
   cursor: pointer;
-  padding: 5px;
-  transition: transform 0.3s ease;
+  padding: calc(0.5rem + 5px) calc(1rem + 5px);
+  transition: background-color 0.3s ease;
 }
 
 .theme-toggle button:hover {
+  background: rgba(var(--accent-rgb), 0.1);
+}
+
+.theme-toggle-icon {
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+.theme-toggle button:hover .theme-toggle-icon {
   transform: rotate(15deg);
 }
 

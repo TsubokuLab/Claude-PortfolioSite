@@ -26,11 +26,19 @@ const Background = () => {
     cameraRef.current = camera;
 
     // レンダラーの初期化
-    const renderer = new THREE.WebGLRenderer({
-      canvas: canvasRef.current,
-      antialias: true,
-      alpha: true
-    });
+    // WebGLのコンテキストが作れない環境（GPU無効など）では例外が出る。
+    // そのままだとページ全体が描画されなくなるため、背景だけ出さずに抜ける
+    let renderer;
+    try {
+      renderer = new THREE.WebGLRenderer({
+        canvas: canvasRef.current,
+        antialias: true,
+        alpha: true
+      });
+    } catch (error) {
+      console.warn('WebGL background disabled:', error);
+      return undefined;
+    }
     renderer.setSize(width, height);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     rendererRef.current = renderer;
