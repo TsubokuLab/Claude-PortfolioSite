@@ -124,7 +124,10 @@ const HomePage = () => {
                             <span
                               key={type}
                               className="achievement-tag"
-                              style={{ color: tagConfig ? tagConfig.color : '#667eea' }}
+                              style={{
+                                backgroundColor: tagConfig ? `${tagConfig.color}20` : 'rgba(102, 126, 234, 0.1)',
+                                color: tagConfig ? tagConfig.color : '#667eea'
+                              }}
                             >
                               {tagConfig ? tagConfig.label : 'イベント'}
                             </span>
