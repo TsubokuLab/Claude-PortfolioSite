@@ -25,14 +25,11 @@ const FeaturedWorks = () => {
         ]);
         const data = await worksResponse.json();
 
-        // 注目の作品を表示
-        // VRと代表的なインスタレーション中心に選択
+        // 注目の作品を表示（サムネイルの見栄えが良い新しい作品）
         const featuredWorkIds = [
-          'vertex',                // VERTEX: VRCBattleRoyale
-          'exhibition-picture',    // 展覧会の絵
-          'fantasy-theater',       // 幻想シアター
-          'invisible-sculpture',   // 不可視彫像
-          'achromatic-world'      // Achromatic World
+          'rain-shelter',          // 雨宿り - Rain Shelter
+          'water-lily-garden',     // 睡蓮の庭 - Water Lily Garden
+          'sanrio-pochacco-vfes'   // ポチャッコのぱくぱく大作戦
         ];
 
         const featuredWorks = featuredWorkIds

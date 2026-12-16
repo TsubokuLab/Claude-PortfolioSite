@@ -96,7 +96,7 @@ const Header = () => {
                 onMouseEnter={() => setCursor('hover')}
                 onMouseLeave={resetCursor}
               >
-                {theme === 'dark' ? '☀️' : '🌙'}
+                <span className="theme-toggle-icon">{theme === 'dark' ? '☀️' : '🌙'}</span>
               </button>
             </li>
           </ul>

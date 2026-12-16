@@ -6,7 +6,7 @@ import Background from '../components/webgl/Background';
 import ScrollAnimation from '../components/animations/ScrollAnimation';
 import ParallaxEffect from '../components/animations/ParallaxEffect';
 import { isWebGLSupported } from '../utils/helpers';
-import { fetchActivities } from '../utils/api';
+import { fetchActivities, fetchTags } from '../utils/api';
 import './HomePage.css';
 
 // 「2026-04-25」→「2026.04」
@@ -20,6 +20,7 @@ const HomePage = () => {
   // WebGLサポートチェック
   const [webglSupported, setWebglSupported] = useState(true);
   const [recentActivities, setRecentActivities] = useState([]);
+  const [activityTags, setActivityTags] = useState([]); // Activityページと同じタグ表示名・色
 
   useEffect(() => {
     setWebglSupported(isWebGLSupported());
@@ -28,8 +29,10 @@ const HomePage = () => {
   // 最近の活動（timeline.json の新しい順に4件）
   useEffect(() => {
     let cancelled = false;
-    fetchActivities().then(activities => {
-      if (!cancelled) setRecentActivities(activities.slice(0, 4));
+    Promise.all([fetchActivities(), fetchTags()]).then(([activities, tagsData]) => {
+      if (cancelled) return;
+      setRecentActivities(activities.slice(0, 4));
+      setActivityTags(tagsData?.activityTags || []);
     });
     return () => { cancelled = true; };
   }, []);
@@ -113,6 +116,21 @@ const HomePage = () => {
                   <div className="achievement-item">
                     <div className="achievement-year">{formatYearMonth(activity.date)}</div>
                     <div className="achievement-content">
+                      <div className="achievement-tags">
+                        {(Array.isArray(activity.type) ? activity.type : [activity.type]).map(type => {
+                          // ActivityPage と同じく tags.json の表示名と色を使う
+                          const tagConfig = activityTags.find(tag => tag.id === type);
+                          return (
+                            <span
+                              key={type}
+                              className="achievement-tag"
+                              style={{ color: tagConfig ? tagConfig.color : '#667eea' }}
+                            >
+                              {tagConfig ? tagConfig.label : 'イベント'}
+                            </span>
+                          );
+                        })}
+                      </div>
                       <h3>{activity.title}</h3>
                       {activity.venue && <p>{activity.venue}</p>}
                     </div>
