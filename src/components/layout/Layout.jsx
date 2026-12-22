@@ -12,10 +12,10 @@ const Layout = () => {
   useEffect(() => {
     // 新しいページ遷移時は常にフェードインから始める
     setTransitionStage('fadeOut');
-    
-    // スクロールをトップに戻す
-    window.scrollTo(0, 0);
-    
+
+    // スクロール位置は routes/ScrollToTop.jsx でまとめて扱う
+    // （ここでも戻すと、ブラウザの戻るで一覧の位置が失われるため）
+
     // ページ表示直後にフェードイン
     setTimeout(() => {
       setTransitionStage('fadeIn');
