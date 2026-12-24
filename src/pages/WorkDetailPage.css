@@ -431,6 +431,8 @@
     grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr));
   }
 }
+/* スマホで画像・動画が右にはみ出さないように: グリッドの列がサムネイル列（横スクロール）の幅まで広がるのを防ぐ */
+.work-detail-page .work-detail-content > * { min-width: 0; }
 .work-detail-page .related-image { display:block; object-fit:cover; }
 .work-detail-page .work-detail-exhibition { max-width:100%; overflow-wrap:anywhere; }
 .work-detail-page .work-detail-title { overflow-wrap:anywhere; }
