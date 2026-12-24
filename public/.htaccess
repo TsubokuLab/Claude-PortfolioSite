@@ -11,22 +11,16 @@ RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 RewriteCond %{REQUEST_URI} "(^|/)\.(?!well-known/)"
 RewriteRule ^ - [F,L]
 
-# SPA routing support for React Router
-# Exclude real files and directories
+# Serve generated route HTML directly, without requiring client-side JavaScript for metadata.
+# Existing files or real directories (including manually managed server content) are preserved.
 RewriteCond %{REQUEST_FILENAME} !-f
-RewriteCond %{REQUEST_FILENAME} !-d
-# Exclude API and data directories
-RewriteCond %{REQUEST_URI} !^/data/
-RewriteCond %{REQUEST_URI} !^/assets/
-RewriteCond %{REQUEST_URI} !^/images/
-RewriteCond %{REQUEST_URI} !^/videos/
-RewriteCond %{REQUEST_URI} !^/models/
-RewriteCond %{REQUEST_URI} !^/fonts/
-# Exclude .htaccess itself and common server files
-RewriteCond %{REQUEST_URI} !^/\.htaccess$
-RewriteCond %{REQUEST_URI} !^/robots\.txt$
-RewriteCond %{REQUEST_URI} !^/sitemap\.xml$
-# Exclude static files by extension
-RewriteCond %{REQUEST_URI} !\.(js|css|png|jpg|jpeg|gif|ico|svg|woff|woff2|ttf|eot|json|pdf|zip|mp4|webm|mp3)$
-# Redirect everything else to index.html for React Router
-RewriteRule ^(.*)$ /index.html [L]
+RewriteCond %{DOCUMENT_ROOT}/$1/index.html -f
+RewriteRule ^(profile|works(?:/[A-Za-z0-9_-]+)?|activity|contact)/?$ $1/index.html [L]
+
+# Missing files/pages now retain a genuine 404 instead of rewriting every URL to the homepage.
+ErrorDocument 404 /404.html
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>

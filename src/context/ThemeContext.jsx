@@ -1,16 +1,14 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
-
-const ThemeContext = createContext();
-
-export const useTheme = () => useContext(ThemeContext);
+import { useState, useEffect } from 'react';
+import { ThemeContext } from './theme';
 
 export const ThemeProvider = ({ children }) => {
   const [theme, setTheme] = useState('dark'); // 'light' or 'dark'
 
   // ローカルストレージからテーマ設定を読み込む
   useEffect(() => {
-    const savedTheme = localStorage.getItem('theme');
-    if (savedTheme) {
+    let savedTheme;
+    try { savedTheme = localStorage.getItem('theme'); } catch { /* storage unavailable */ }
+    if (savedTheme === 'dark' || savedTheme === 'light') {
       setTheme(savedTheme);
       document.documentElement.setAttribute('data-theme', savedTheme);
     } else {
@@ -24,7 +22,7 @@ export const ThemeProvider = ({ children }) => {
     const newTheme = theme === 'light' ? 'dark' : 'light';
     setTheme(newTheme);
     document.documentElement.setAttribute('data-theme', newTheme);
-    localStorage.setItem('theme', newTheme);
+    try { localStorage.setItem('theme', newTheme); } catch { /* storage unavailable */ }
   };
 
   return (

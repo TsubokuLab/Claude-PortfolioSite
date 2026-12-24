@@ -3,19 +3,19 @@
 }
 
 /* スキルセクション */
-.skills-section {
+:where(.home-page) .skills-section {
   padding: 6rem 0;
   background-color: var(--background-secondary);
 }
 
-.skills-grid {
+:where(.home-page) .skills-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
   gap: 2rem;
   margin-top: 3rem;
 }
 
-.skill-card {
+:where(.home-page) .skill-card {
   background-color: var(--card-bg);
   border-radius: var(--radius-lg);
   padding: 2rem;
@@ -24,38 +24,38 @@
   height: 100%;
 }
 
-.skill-card:hover {
+:where(.home-page) .skill-card:hover {
   transform: translateY(-10px);
   box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
 }
 
-.skill-icon {
+:where(.home-page) .skill-icon {
   font-size: 2.5rem;
   color: var(--accent);
   margin-bottom: 1.5rem;
   display: inline-block;
 }
 
-.skill-card h3 {
+:where(.home-page) .skill-card h3 {
   font-size: 1.5rem;
   margin-bottom: 1rem;
 }
 
-.skill-card p {
+:where(.home-page) .skill-card p {
   color: var(--text-secondary);
   font-size: 0.95rem;
   line-height: 1.6;
 }
 
 /* 実績セクション */
-.achievements-section {
+:where(.home-page) .achievements-section {
   padding: 6rem 0;
   position: relative;
   color: white;
   overflow: hidden;
 }
 
-.parallax-background {
+:where(.home-page) .parallax-background {
   position: absolute;
   top: 0;
   left: 0;
@@ -65,20 +65,20 @@
   z-index: -1;
 }
 
-.section-title.light {
+:where(.home-page) .section-title.light {
   color: white;
 }
 
-.section-title.light::after {
+:where(.home-page) .section-title.light::after {
   background-color: white;
 }
 
-.achievements-list {
+:where(.home-page) .achievements-list {
   max-width: 800px;
   margin: 3rem auto 0;
 }
 
-.achievement-item {
+:where(.home-page) .achievement-item {
   display: flex;
   margin-bottom: 2rem;
   background-color: rgba(255, 255, 255, 0.1);
@@ -86,7 +86,7 @@
   overflow: hidden;
 }
 
-.achievement-year {
+:where(.home-page) .achievement-year {
   background-color: rgba(255, 255, 255, 0.2);
   padding: 1.5rem;
   font-size: 1.5rem;
@@ -97,12 +97,12 @@
   justify-content: center;
 }
 
-.achievement-content {
+:where(.home-page) .achievement-content {
   padding: 1.5rem;
   flex-grow: 1;
 }
 
-.achievement-tags {
+:where(.home-page) .achievement-tags {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
@@ -110,7 +110,7 @@
 }
 
 /* Activityページのタグと同じ見た目（色は tags.json から） */
-.achievement-tag {
+:where(.home-page) .achievement-tag {
   display: inline-block;
   padding: 0.3rem 0.8rem;
   border-radius: var(--radius-full);
@@ -118,46 +118,46 @@
   font-weight: 500;
 }
 
-.achievement-content h3 {
+:where(.home-page) .achievement-content h3 {
   font-size: 1.2rem;
   margin-bottom: 0.5rem;
 }
 
-.achievement-content p {
+:where(.home-page) .achievement-content p {
   font-size: 0.95rem;
   opacity: 0.9;
 }
 
-.view-all-activity {
+:where(.home-page) .view-all-activity {
   margin-top: 3rem;
   text-align: center;
 }
 
 /* グラデーション背景の上に置くボタン。枠と文字を白に寄せる */
-.button.secondary.light {
+:where(.home-page) .button.secondary.light {
   border-color: rgba(255, 255, 255, 0.6);
   color: white;
 }
 
-.button.secondary.light:hover {
+:where(.home-page) .button.secondary.light:hover {
   border-color: white;
   color: white;
   box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
 }
 
 /* コンタクトCTA */
-.contact-cta {
+:where(.home-page) .contact-cta {
   padding: 6rem 0;
   text-align: center;
   background-color: var(--background);
 }
 
-.cta-title {
+:where(.home-page) .cta-title {
   font-size: 3rem;
   margin-bottom: 1.5rem;
 }
 
-.cta-description {
+:where(.home-page) .cta-description {
   max-width: 600px;
   margin: 0 auto 2rem;
   color: var(--text-secondary);
@@ -167,20 +167,25 @@
 
 /* モバイル対応 */
 @media (max-width: 768px) {
-  .skills-grid {
+  :where(.home-page) .skills-grid {
     grid-template-columns: 1fr;
   }
   
-  .achievement-item {
+  :where(.home-page) .achievement-item {
     flex-direction: column;
   }
   
-  .achievement-year {
+  :where(.home-page) .achievement-year {
     width: 100%;
     padding: 1rem;
   }
   
-  .cta-title {
+  :where(.home-page) .cta-title {
     font-size: 2.5rem;
   }
 }
+
+.home-page .skills-section .section-title, .home-page .achievements-section .section-title { font-size:2rem; margin-bottom:2rem; position:relative; display:inline-block; }
+.home-page .skills-section .section-title::after, .home-page .achievements-section .section-title::after { content:''; position:absolute; bottom:-5px; left:0; width:40px; height:3px; background:var(--accent); }
+.home-page .achievements-section .section-title::after { background:white; }
+.home-page .achievement-content { min-width:0; overflow-wrap:anywhere; }

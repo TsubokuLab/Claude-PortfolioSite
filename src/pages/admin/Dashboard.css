@@ -1,5 +1,5 @@
 /* CSS変数の統一を確保 */
-:root {
+:where(.dashboard) :root {
   --accent-rgb: 0, 153, 204; /* var(--accent)のフォールバック */
 }
 
@@ -9,13 +9,13 @@
   padding: 0;
 }
 
-.dashboard-header {
+:where(.dashboard) .dashboard-header {
   text-align: center;
   margin-bottom: 3rem;
   padding: 2rem 0;
 }
 
-.dashboard-header h1 {
+:where(.dashboard) .dashboard-header h1 {
   font-size: 2.5rem;
   font-weight: 700;
   margin: 0 0 0.5rem 0;
@@ -26,21 +26,21 @@
   background-clip: text;
 }
 
-.dashboard-subtitle {
+:where(.dashboard) .dashboard-subtitle {
   font-size: 1.1rem;
   color: var(--text-secondary);
   margin: 0;
 }
 
 /* 統計情報サマリー */
-.stats-summary {
+:where(.dashboard) .stats-summary {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 1.5rem;
   margin-bottom: 3rem;
 }
 
-.stat-card {
+:where(.dashboard) .stat-card {
   background: var(--card-bg);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
@@ -52,24 +52,24 @@
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
 }
 
-.stat-card:hover {
+:where(.dashboard) .stat-card:hover {
   transform: translateY(-2px);
   box-shadow: var(--card-shadow);
 }
 
-.stat-icon {
+:where(.dashboard) .stat-icon {
   font-size: 2.5rem;
   opacity: 0.8;
 }
 
-.stat-content h3 {
+:where(.dashboard) .stat-content h3 {
   font-size: 2rem;
   font-weight: 700;
   margin: 0;
   color: var(--accent);
 }
 
-.stat-content p {
+:where(.dashboard) .stat-content p {
   font-size: 0.9rem;
   color: var(--text-secondary);
   margin: 0;
@@ -77,24 +77,24 @@
 }
 
 /* 管理メニューセクション */
-.management-section {
+:where(.dashboard) .management-section {
   margin-bottom: 3rem;
 }
 
-.management-section h2 {
+:where(.dashboard) .management-section h2 {
   font-size: 1.5rem;
   font-weight: 600;
   margin-bottom: 1.5rem;
   color: var(--text);
 }
 
-.management-grid {
+:where(.dashboard) .management-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
   gap: 1.5rem;
 }
 
-.management-card {
+:where(.dashboard) .management-card {
   background: var(--card-bg);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
@@ -108,7 +108,7 @@
   overflow: hidden;
 }
 
-.management-card::before {
+:where(.dashboard) .management-card::before {
   content: '';
   position: absolute;
   top: 0;
@@ -120,28 +120,28 @@
   transition: transform 0.3s ease;
 }
 
-.management-card:hover::before {
+:where(.dashboard) .management-card:hover::before {
   transform: scaleY(1);
 }
 
-.management-card:hover {
+:where(.dashboard) .management-card:hover {
   transform: translateY(-4px);
   box-shadow: var(--card-shadow);
   border-color: var(--accent);
 }
 
-.card-header {
+:where(.dashboard) .card-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
   margin-bottom: 1rem;
 }
 
-.card-icon {
+:where(.dashboard) .card-icon {
   font-size: 2rem;
 }
 
-.card-count {
+:where(.dashboard) .card-count {
   background: rgba(var(--accent-rgb), 0.1);
   color: var(--accent);
   padding: 0.25rem 0.75rem;
@@ -150,24 +150,24 @@
   font-size: 0.9rem;
 }
 
-.card-content {
+:where(.dashboard) .card-content {
   flex: 1;
 }
 
-.card-content h3 {
+:where(.dashboard) .card-content h3 {
   font-size: 1.25rem;
   font-weight: 600;
   margin: 0 0 0.5rem 0;
   color: var(--text);
 }
 
-.card-content p {
+:where(.dashboard) .card-content p {
   color: var(--text-secondary);
   margin: 0;
   line-height: 1.5;
 }
 
-.card-arrow {
+:where(.dashboard) .card-arrow {
   align-self: flex-end;
   font-size: 1.2rem;
   color: var(--accent);
@@ -176,30 +176,30 @@
   transition: all 0.3s ease;
 }
 
-.management-card:hover .card-arrow {
+:where(.dashboard) .management-card:hover .card-arrow {
   opacity: 1;
   transform: translateX(0);
 }
 
 /* 最近の更新セクション */
-.recent-section {
+:where(.dashboard) .recent-section {
   margin-bottom: 3rem;
 }
 
-.recent-grid {
+:where(.dashboard) .recent-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
   gap: 1.5rem;
 }
 
-.recent-card {
+:where(.dashboard) .recent-card {
   background: var(--card-bg);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   padding: 1.5rem;
 }
 
-.recent-header {
+:where(.dashboard) .recent-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -208,14 +208,14 @@
   border-bottom: 1px solid var(--border);
 }
 
-.recent-header h3 {
+:where(.dashboard) .recent-header h3 {
   font-size: 1.1rem;
   font-weight: 600;
   margin: 0;
   color: var(--text);
 }
 
-.view-all-link {
+:where(.dashboard) .view-all-link {
   color: var(--accent);
   text-decoration: none;
   font-size: 0.9rem;
@@ -223,17 +223,17 @@
   transition: color 0.3s ease;
 }
 
-.view-all-link:hover {
+:where(.dashboard) .view-all-link:hover {
   color: var(--accent-hover);
 }
 
-.recent-list {
+:where(.dashboard) .recent-list {
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
 }
 
-.recent-item {
+:where(.dashboard) .recent-item {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -243,24 +243,24 @@
   transition: background-color 0.3s ease;
 }
 
-.recent-item:hover {
+:where(.dashboard) .recent-item:hover {
   background: rgba(var(--accent-rgb), 0.08);
 }
 
-.item-info h4 {
+:where(.dashboard) .item-info h4 {
   font-size: 0.95rem;
   font-weight: 500;
   margin: 0 0 0.25rem 0;
   color: var(--text);
 }
 
-.item-meta {
+:where(.dashboard) .item-meta {
   font-size: 0.8rem;
   color: var(--text-secondary);
   margin: 0;
 }
 
-.no-data {
+:where(.dashboard) .no-data {
   color: var(--text-secondary);
   font-style: italic;
   text-align: center;
@@ -269,24 +269,24 @@
 }
 
 /* クイックアクション */
-.quick-actions {
+:where(.dashboard) .quick-actions {
   margin-bottom: 2rem;
 }
 
-.quick-actions h2 {
+:where(.dashboard) .quick-actions h2 {
   font-size: 1.5rem;
   font-weight: 600;
   margin-bottom: 1.5rem;
   color: var(--text);
 }
 
-.action-buttons {
+:where(.dashboard) .action-buttons {
   display: flex;
   gap: 1rem;
   flex-wrap: wrap;
 }
 
-.action-btn {
+:where(.dashboard) .action-btn {
   padding: 0.75rem 1.5rem;
   border-radius: var(--radius-md);
   font-weight: 500;
@@ -299,41 +299,41 @@
   gap: 0.5rem;
 }
 
-.action-btn.primary {
+:where(.dashboard) .action-btn.primary {
   background: var(--accent);
   color: white;
 }
 
-.action-btn.primary:hover {
+:where(.dashboard) .action-btn.primary:hover {
   background: var(--accent-hover);
   transform: translateY(-1px);
 }
 
-.action-btn.secondary {
+:where(.dashboard) .action-btn.secondary {
   background: var(--accent-secondary);
   color: white;
 }
 
-.action-btn.secondary:hover {
+:where(.dashboard) .action-btn.secondary:hover {
   background: var(--accent-secondary);
   opacity: 0.9;
   transform: translateY(-1px);
 }
 
-.action-btn.outline {
+:where(.dashboard) .action-btn.outline {
   background: transparent;
   color: var(--text);
   border-color: var(--border);
 }
 
-.action-btn.outline:hover {
+:where(.dashboard) .action-btn.outline:hover {
   border-color: var(--accent);
   color: var(--accent);
   transform: translateY(-1px);
 }
 
 /* ローディング */
-.loading-container {
+:where(.dashboard) .loading-container {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -342,7 +342,7 @@
   gap: 1rem;
 }
 
-.loading-spinner {
+:where(.dashboard) .loading-spinner {
   width: 40px;
   height: 40px;
   border: 3px solid rgba(var(--accent-rgb), 0.3);
@@ -363,41 +363,41 @@
     padding: 0 1rem;
   }
   
-  .dashboard-header {
+  :where(.dashboard) .dashboard-header {
     margin-bottom: 2rem;
     padding: 1rem 0;
   }
   
-  .dashboard-header h1 {
+  :where(.dashboard) .dashboard-header h1 {
     font-size: 2rem;
   }
   
-  .stats-summary {
+  :where(.dashboard) .stats-summary {
     grid-template-columns: 1fr;
     gap: 1rem;
     margin-bottom: 2rem;
   }
   
-  .management-grid {
+  :where(.dashboard) .management-grid {
     grid-template-columns: 1fr;
     gap: 1rem;
   }
   
-  .recent-grid {
+  :where(.dashboard) .recent-grid {
     grid-template-columns: 1fr;
     gap: 1rem;
   }
   
-  .action-buttons {
+  :where(.dashboard) .action-buttons {
     flex-direction: column;
   }
   
-  .action-btn {
+  :where(.dashboard) .action-btn {
     text-align: center;
     justify-content: center;
   }
   
-  .recent-header {
+  :where(.dashboard) .recent-header {
     flex-direction: column;
     align-items: flex-start;
     gap: 0.5rem;
@@ -409,15 +409,15 @@
     padding: 0 0.5rem;
   }
   
-  .stat-card {
+  :where(.dashboard) .stat-card {
     padding: 1rem;
   }
   
-  .management-card {
+  :where(.dashboard) .management-card {
     padding: 1rem;
   }
   
-  .recent-card {
+  :where(.dashboard) .recent-card {
     padding: 1rem;
   }
 }

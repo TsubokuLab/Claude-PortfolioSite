@@ -1,5 +1,5 @@
 import React, { useRef, useEffect } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
 import useWindowSize from '../../hooks/useWindowSize';
 import './ParallaxEffect.css';
 
@@ -11,15 +11,13 @@ const ParallaxEffect = ({
   ...props
 }) => {
   const ref = useRef(null);
+  const reducedMotion = useReducedMotion();
   const { scrollY } = useScroll();
   const { height } = useWindowSize();
 
   // スクロール位置に基づいて変換値を計算
-  const calculateYRange = (elementPosition) => {
-    const start = elementPosition - height;
-    const end = elementPosition + height;
-    
-    // スピードに基づいて移動範囲を調整
+  const calculateYRange = () => {
+// スピードに基づいて移動範囲を調整
     // スピードが負の場合、逆方向に移動
     const moveRange = 100 * speed;
     
@@ -54,7 +52,7 @@ const ParallaxEffect = ({
   const y = useTransform(
     scrollY,
     [elementTop - height, elementTop + height],
-    calculateYRange(elementTop)
+    calculateYRange()
   );
   
   const x = useTransform(
@@ -66,7 +64,7 @@ const ParallaxEffect = ({
   // タッチデバイスではパララックスを無効化
   const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
   
-  if (isTouchDevice) {
+  if (isTouchDevice || reducedMotion) {
     return (
       <div ref={ref} className={`parallax ${className}`} {...props}>
         {children}

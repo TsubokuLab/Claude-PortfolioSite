@@ -2,61 +2,61 @@
   padding: 4rem 0 6rem;
 }
 
-.back-to-works {
+:where(.work-detail-page) .back-to-works {
   margin-bottom: 2rem;
 }
 
-.back-link {
+:where(.work-detail-page) .back-link {
   color: var(--text-secondary);
   transition: color 0.3s ease;
   display: inline-flex;
   align-items: center;
 }
 
-.back-link:hover {
+:where(.work-detail-page) .back-link:hover {
   color: var(--accent);
 }
 
-.work-detail-header {
+:where(.work-detail-page) .work-detail-header {
   margin-bottom: 3rem;
 }
 
-.work-detail-title {
+:where(.work-detail-page) .work-detail-title {
   font-size: 3.5rem;
   margin-bottom: 1rem;
 }
 
-.work-detail-meta {
+:where(.work-detail-page) .work-detail-meta {
   display: flex;
   flex-wrap: wrap;
   gap: 1rem;
 }
 
-.work-detail-category,
-.work-detail-year,
-.work-detail-exhibition {
+:where(.work-detail-page) .work-detail-category,
+:where(.work-detail-page) .work-detail-year,
+:where(.work-detail-page) .work-detail-exhibition {
   padding: 0.4rem 1rem;
   border-radius: var(--radius-full);
   font-size: 0.9rem;
   font-weight: 500;
 }
 
-.work-detail-category {
+:where(.work-detail-page) .work-detail-category {
   background-color: rgba(var(--accent-rgb), 0.1);
   color: var(--accent);
 }
 
-.work-detail-year {
+:where(.work-detail-page) .work-detail-year {
   background-color: rgba(var(--text-secondary-rgb), 0.1);
   color: var(--text-secondary);
 }
 
-.work-detail-exhibition {
+:where(.work-detail-page) .work-detail-exhibition {
   background-color: rgba(var(--accent-secondary-rgb), 0.1);
   color: var(--accent-secondary);
 }
 
-.work-detail-content {
+:where(.work-detail-page) .work-detail-content {
   display: grid;
   grid-template-columns: 3fr 2fr;
   gap: 3rem;
@@ -64,14 +64,14 @@
 }
 
 /* YouTube埋め込み */
-.youtube-embed-container {
+:where(.work-detail-page) .youtube-embed-container {
   position: relative;
   width: 100%;
   height: 100%;
   overflow: hidden;
 }
 
-.youtube-embed-container iframe {
+:where(.work-detail-page) .youtube-embed-container iframe {
   position: absolute;
   top: 0;
   left: 0;
@@ -81,11 +81,11 @@
 }
 
 /* ギャラリー */
-.work-detail-gallery {
+:where(.work-detail-page) .work-detail-gallery {
   position: relative;
 }
 
-.gallery-main {
+:where(.work-detail-page) .gallery-main {
   position: relative;
   border-radius: var(--radius-lg);
   overflow: hidden;
@@ -94,13 +94,13 @@
   aspect-ratio: 16 / 9;
 }
 
-.gallery-active-image {
+:where(.work-detail-page) .gallery-active-image {
   width: 100%;
   height: 100%;
   object-fit: contain;
 }
 
-.gallery-nav {
+:where(.work-detail-page) .gallery-nav {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
@@ -120,27 +120,27 @@
   border: 1px solid rgba(255, 255, 255, 0.25);
 }
 
-.gallery-nav:hover {
+:where(.work-detail-page) .gallery-nav:hover {
   background-color: var(--accent);
   border-color: var(--accent);
   color: white;
 }
 
-.gallery-nav.prev {
+:where(.work-detail-page) .gallery-nav.prev {
   left: 1rem;
 }
 
-.gallery-nav.next {
+:where(.work-detail-page) .gallery-nav.next {
   right: 1rem;
 }
 
-.gallery-thumbnails {
+:where(.work-detail-page) .gallery-thumbnails {
   display: flex;
   gap: 0.5rem;
   flex-wrap: wrap;
 }
 
-.gallery-thumbnail {
+:where(.work-detail-page) .gallery-thumbnail {
   width: 80px;
   height: 60px;
   border-radius: var(--radius-md);
@@ -154,27 +154,27 @@
   position: relative;
 }
 
-.gallery-thumbnail:hover {
+:where(.work-detail-page) .gallery-thumbnail:hover {
   opacity: 1;
 }
 
-.gallery-thumbnail.active {
+:where(.work-detail-page) .gallery-thumbnail.active {
   opacity: 1;
   border-color: var(--accent);
 }
 
-.gallery-thumbnail img {
+:where(.work-detail-page) .gallery-thumbnail img {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
 /* YouTube サムネイル */
-.youtube-thumbnail {
+:where(.work-detail-page) .youtube-thumbnail {
   position: relative;
 }
 
-.youtube-thumbnail::before {
+:where(.work-detail-page) .youtube-thumbnail::before {
   content: '';
   position: absolute;
   top: 0;
@@ -185,7 +185,7 @@
   z-index: 1;
 }
 
-.thumbnail-video-icon {
+:where(.work-detail-page) .thumbnail-video-icon {
   position: absolute;
   top: 50%;
   left: 50%;
@@ -196,7 +196,7 @@
   text-shadow: 0 0 3px rgba(0, 0, 0, 0.5); /* 読みやすさのためのテキストシャドウ追加 */
 }
 
-.thumbnail-placeholder {
+:where(.work-detail-page) .thumbnail-placeholder {
   width: 100%;
   height: 100%;
   display: flex;
@@ -207,21 +207,21 @@
   font-size: 0.8rem;
 }
 
-.work-video {
+:where(.work-detail-page) .work-video {
   margin-top: 2rem;
   border-radius: var(--radius-lg);
   overflow: hidden;
 }
 
 /* 作品情報 */
-.work-detail-info h2 {
+:where(.work-detail-page) .work-detail-info h2 {
   font-size: 1.5rem;
   margin-bottom: 1rem;
   position: relative;
   display: inline-block;
 }
 
-.work-detail-info h2::after {
+:where(.work-detail-page) .work-detail-info h2::after {
   content: '';
   position: absolute;
   bottom: -5px;
@@ -232,37 +232,37 @@
 }
 
 /* 期間 */
-.work-detail-duration-block {
+:where(.work-detail-page) .work-detail-duration-block {
   margin-bottom: 2rem;
 }
 
-.work-detail-duration-value {
+:where(.work-detail-page) .work-detail-duration-value {
   font-size: 0.9rem;
   color: var(--text-secondary);
 }
 
-.work-detail-description {
+:where(.work-detail-page) .work-detail-description {
   margin-bottom: 2rem;
 }
 
-.work-detail-description p {
+:where(.work-detail-page) .work-detail-description p {
   color: var(--text);
   line-height: 1.8;
   white-space: pre-line;
 }
 
-.work-detail-technology {
+:where(.work-detail-page) .work-detail-technology {
   margin-bottom: 2rem;
 }
 
-.technology-list {
+:where(.work-detail-page) .technology-list {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
   list-style: none;
 }
 
-.technology-item {
+:where(.work-detail-page) .technology-item {
   padding: 0.4rem 1rem;
   background-color: rgba(var(--text-secondary-rgb), 0.1);
   color: var(--text-secondary);
@@ -271,14 +271,14 @@
 }
 
 /* 作品詳細の受賞リスト（ProfilePage.cssのaward-itemと競合しないようスコープ限定） */
-.work-detail-awards .awards-list {
+:where(.work-detail-page) .work-detail-awards .awards-list {
   list-style: none;
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
 }
 
-.work-detail-awards .award-item {
+:where(.work-detail-page) .work-detail-awards .award-item {
   display: flex;
   align-items: center;
   gap: 0.75rem;
@@ -291,7 +291,7 @@
   font-size: 0.95rem;
 }
 
-.work-detail-awards .award-item::before {
+:where(.work-detail-page) .work-detail-awards .award-item::before {
   font-family: "Font Awesome 6 Free";
   font-weight: 900;
   content: "\f091";
@@ -301,37 +301,37 @@
 }
 
 /* 受賞歴・素材・コラボレーター */
-.work-detail-awards,
-.work-detail-materials,
-.work-detail-collaborators {
+:where(.work-detail-page) .work-detail-awards,
+:where(.work-detail-page) .work-detail-materials,
+:where(.work-detail-page) .work-detail-collaborators {
   margin-bottom: 2rem;
 }
 
-.collaborators-list {
+:where(.work-detail-page) .collaborators-list {
   list-style: none;
   display: flex;
   flex-direction: column;
   gap: 0.4rem;
 }
 
-.collaborator-item {
+:where(.work-detail-page) .collaborator-item {
   font-size: 0.95rem;
   color: var(--text-secondary);
 }
 
 /* リンク */
-.work-detail-links {
+:where(.work-detail-page) .work-detail-links {
   margin-bottom: 2rem;
 }
 
-.links-list {
+:where(.work-detail-page) .links-list {
   list-style: none;
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
 }
 
-.link-item a {
+:where(.work-detail-page) .link-item a {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
@@ -341,34 +341,34 @@
   word-break: break-all;
 }
 
-.link-item a::before {
+:where(.work-detail-page) .link-item a::before {
   content: '↗';
   font-size: 0.85rem;
   flex-shrink: 0;
 }
 
-.link-item a:hover {
+:where(.work-detail-page) .link-item a:hover {
   opacity: 0.7;
 }
 
 /* 関連作品 */
-.related-works {
+:where(.work-detail-page) .related-works {
   margin-bottom: 4rem;
 }
 
-.related-title {
+:where(.work-detail-page) .related-title {
   text-align: center;
   font-size: 1.8rem;
   margin-bottom: 2rem;
 }
 
-.related-grid {
+:where(.work-detail-page) .related-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
   gap: 2rem;
 }
 
-.related-item {
+:where(.work-detail-page) .related-item {
   background-color: var(--card-bg);
   border-radius: var(--radius-lg);
   overflow: hidden;
@@ -376,13 +376,13 @@
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.related-thumbnail {
+:where(.work-detail-page) .related-thumbnail {
   width: 100%;
   aspect-ratio: 16 / 9;
   overflow: hidden;
 }
 
-.related-image {
+:where(.work-detail-page) .related-image {
   width: 100%;
   height: 100%;
   background-size: cover;
@@ -390,44 +390,51 @@
   transition: transform 0.5s ease;
 }
 
-.related-item:hover .related-image {
+:where(.work-detail-page) .related-item:hover .related-image {
   transform: scale(1.05);
 }
 
-.related-work-title {
+:where(.work-detail-page) .related-work-title {
   padding: 1rem;
   font-size: 1.1rem;
   font-weight: 500;
 }
 
 /* ナビゲーション */
-.work-navigation {
+:where(.work-detail-page) .work-navigation {
   text-align: center;
 }
 
 /* タブレット対応 */
 @media (max-width: 1024px) {
-  .work-detail-content {
+  :where(.work-detail-page) .work-detail-content {
     grid-template-columns: 1fr;
   }
 
-  .work-detail-title {
+  :where(.work-detail-page) .work-detail-title {
     font-size: 2.8rem;
   }
 }
 
 /* モバイル対応 */
 @media (max-width: 768px) {
-  .work-detail-title {
+  :where(.work-detail-page) .work-detail-title {
     font-size: 2.2rem;
   }
 
-  .gallery-thumbnail {
+  :where(.work-detail-page) .gallery-thumbnail {
     width: 60px;
     height: 45px;
   }
 
-  .related-grid {
+  :where(.work-detail-page) .related-grid {
     grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr));
   }
 }
+.work-detail-page .related-image { display:block; object-fit:cover; }
+.work-detail-page .work-detail-exhibition { max-width:100%; overflow-wrap:anywhere; }
+.work-detail-page .work-detail-title { overflow-wrap:anywhere; }
+.work-detail-page .video-poster { width:100%; height:100%; position:relative; background:#151515; padding:0; }
+.work-detail-page .play-icon { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); display:grid; place-items:center; width:64px; height:48px; color:white; font-size:24px; background:#111c; border-radius:10px; }
+.work-detail-page .video-external { position:absolute; z-index:3; right:8px; bottom:8px; font-size:12px; white-space:nowrap; padding:6px 9px; border-radius:5px; background:#101010c9; color:white; }
+@media(max-width:768px){.work-detail-page .gallery-thumbnails{flex-wrap:nowrap;overflow-x:auto;padding:3px 0 8px}.work-detail-page .gallery-thumbnail{flex:0 0 60px}}

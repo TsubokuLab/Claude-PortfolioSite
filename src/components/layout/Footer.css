@@ -5,47 +5,47 @@
   overflow: hidden;
 }
 
-.footer-container {
+:where(.footer) .footer-container {
   position: relative;
   z-index: 1;
 }
 
-.footer-content {
+:where(.footer) .footer-content {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   margin-bottom: 3rem;
 }
 
-.footer-brand {
+:where(.footer) .footer-brand {
   flex: 1;
   min-width: 280px;
   margin-bottom: 2rem;
 }
 
-.footer-logo {
+:where(.footer) .footer-logo {
   font-size: 1.5rem;
   margin-bottom: 1rem;
 }
 
-.footer-description {
+:where(.footer) .footer-description {
   color: var(--text-secondary);
   max-width: 400px;
 }
 
-.footer-nav {
+:where(.footer) .footer-nav {
   display: flex;
   gap: 4rem;
 }
 
-.footer-nav-column h3 {
+:where(.footer) .footer-nav-column h3 {
   font-size: 1.2rem;
   margin-bottom: 1.5rem;
   position: relative;
   display: inline-block;
 }
 
-.footer-nav-column h3::after {
+:where(.footer) .footer-nav-column h3::after {
   content: '';
   position: absolute;
   bottom: -5px;
@@ -55,55 +55,55 @@
   background-color: var(--accent);
 }
 
-.footer-nav-column ul {
+:where(.footer) .footer-nav-column ul {
   list-style: none;
 }
 
-.footer-nav-column ul li {
+:where(.footer) .footer-nav-column ul li {
   margin-bottom: 0.8rem;
 }
 
-.footer-nav-column ul li a {
+:where(.footer) .footer-nav-column ul li a {
   color: var(--text-secondary);
   transition: color 0.3s ease, transform 0.3s ease;
   display: inline-block;
 }
 
-.footer-nav-column ul li a i,
-.footer-nav-column ul li a .svg-icon {
+:where(.footer) .footer-nav-column ul li a i,
+:where(.footer) .footer-nav-column ul li a .svg-icon {
   margin-right: 0.5rem;
   width: 18px;
   text-align: center;
 }
 
-.footer-nav-column ul li a:hover {
+:where(.footer) .footer-nav-column ul li a:hover {
   color: var(--accent);
   transform: translateX(5px);
 }
 
-.footer-bottom {
+:where(.footer) .footer-bottom {
   padding-top: 2rem;
   border-top: 1px solid var(--border);
   text-align: center;
 }
 
-.copyright {
+:where(.footer) .copyright {
   color: var(--text-secondary);
   font-size: 0.9rem;
 }
 
 /* モバイル対応 */
 @media (max-width: 768px) {
-  .footer-content {
+  :where(.footer) .footer-content {
     flex-direction: column;
   }
 
-  .footer-nav {
+  :where(.footer) .footer-nav {
     flex-direction: column;
     gap: 2rem;
   }
 
-  .footer-brand {
+  :where(.footer) .footer-brand {
     margin-bottom: 3rem;
   }
 }

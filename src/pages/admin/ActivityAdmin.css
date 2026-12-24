@@ -2,14 +2,14 @@
   max-width: 100%;
 }
 
-.activity-tags {
+:where(.activity-admin) .activity-tags {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
   margin-top: 0.5rem;
 }
 
-.activity-tag {
+:where(.activity-admin) .activity-tag {
   display: inline-block;
   padding: 0.3rem 0.8rem;
   border-radius: var(--radius-full);
@@ -18,13 +18,13 @@
   transition: all 0.2s ease;
 }
 
-.activities-timeline {
+:where(.activity-admin) .activities-timeline {
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
 }
 
-.activity-card {
+:where(.activity-admin) .activity-card {
   display: grid;
   grid-template-columns: 200px 1fr;
   gap: 2rem;
@@ -35,12 +35,12 @@
   transition: all 0.3s ease;
 }
 
-.activity-card:hover {
+:where(.activity-admin) .activity-card:hover {
   box-shadow: var(--card-shadow);
   transform: translateY(-2px);
 }
 
-.activity-date {
+:where(.activity-admin) .activity-date {
   display: flex;
   align-items: flex-start;
   justify-content: flex-end;
@@ -51,30 +51,30 @@
   padding-top: 0.25rem;
 }
 
-.activity-content {
+:where(.activity-admin) .activity-content {
   min-width: 0;
 }
 
-.activity-header {
+:where(.activity-admin) .activity-header {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
   margin-bottom: 1rem;
 }
 
-.activity-info {
+:where(.activity-admin) .activity-info {
   min-width: 0;
   flex: 1;
 }
 
-.activity-info h3 {
+:where(.activity-admin) .activity-info h3 {
   font-size: 1.2rem;
   font-weight: 600;
   margin: 0 0 0.5rem 0;
   color: var(--text);
 }
 
-.activity-category {
+:where(.activity-admin) .activity-category {
   display: inline-block;
   padding: 0.25rem 0.75rem;
   background: rgba(var(--accent-rgb), 0.1);
@@ -84,70 +84,70 @@
   font-weight: 500;
 }
 
-.activity-actions {
+:where(.activity-admin) .activity-actions {
   display: flex;
   gap: 0.5rem;
   flex-shrink: 0;
 }
 
-.activity-details {
+:where(.activity-admin) .activity-details {
   color: var(--text-secondary);
   line-height: 1.6;
 }
 
-.activity-venue {
+:where(.activity-admin) .activity-venue {
   margin: 0 0 0.5rem 0;
   font-weight: 500;
 }
 
-.activity-venue a {
+:where(.activity-admin) .activity-venue a {
   color: var(--accent);
   text-decoration: none;
   transition: color 0.3s ease;
 }
 
-.activity-venue a:hover {
+:where(.activity-admin) .activity-venue a:hover {
   color: var(--accent-hover);
   text-decoration: underline;
 }
 
-.activity-description {
+:where(.activity-admin) .activity-description {
   margin: 0 0 0.75rem 0;
 }
 
-.activity-link {
+:where(.activity-admin) .activity-link {
   margin: 0;
 }
 
-.activity-link a {
+:where(.activity-admin) .activity-link a {
   color: var(--accent);
   text-decoration: none;
   font-weight: 500;
   transition: color 0.3s ease;
 }
 
-.activity-link a:hover {
+:where(.activity-admin) .activity-link a:hover {
   color: var(--accent-hover);
   text-decoration: underline;
 }
 
 /* フォームスタイル（共通スタイルを継承） */
-.activity-form {
+:where(.activity-admin) .activity-form {
   padding: 2rem;
 }
 
-.activity-form .form-grid {
+:where(.activity-admin) .activity-form .form-grid {
   display: grid;
   grid-template-columns: 1fr 200px;
   gap: 1.5rem;
   margin-bottom: 1.5rem;
 }
 
-.activity-form .form-group {
+:where(.activity-admin) .activity-form .form-group {
   margin-bottom: 1.5rem;
 }
 
-.activity-form label {
+:where(.activity-admin) .activity-form label {
   display: block;
   margin-bottom: 0.5rem;
   font-weight: 500;
@@ -155,8 +155,8 @@
   font-size: 0.95rem;
 }
 
-.activity-form input,
-.activity-form textarea {
+:where(.activity-admin) .activity-form input,
+:where(.activity-admin) .activity-form textarea {
   width: 100%;
   padding: 0.75rem;
   border: 1px solid var(--border);
@@ -186,79 +186,79 @@
 }
 */
 
-.activity-form input:focus,
-.activity-form textarea:focus {
+:where(.activity-admin) .activity-form input:focus,
+:where(.activity-admin) .activity-form textarea:focus {
   outline: none;
   border-color: var(--accent);
   box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.1);
 }
 
-.activity-form textarea {
+:where(.activity-admin) .activity-form textarea {
   resize: vertical;
   min-height: 100px;
 }
 
-.activity-form input::placeholder,
-.activity-form textarea::placeholder {
+:where(.activity-admin) .activity-form input::placeholder,
+:where(.activity-admin) .activity-form textarea::placeholder {
   color: var(--text-secondary);
 }
 
-.file-upload-btn {
+:where(.activity-admin) .file-upload-btn {
   cursor: pointer;
   position: relative;
   overflow: hidden;
 }
 
-.file-upload-btn:hover:not(:disabled) {
+:where(.activity-admin) .file-upload-btn:hover:not(:disabled) {
   background: rgba(var(--accent-rgb), 0.05);
 }
 
-.file-upload-btn:disabled {
+:where(.activity-admin) .file-upload-btn:disabled {
   opacity: 0.6;
   cursor: not-allowed;
 }
 
 /* モバイル対応 */
 @media (max-width: 768px) {
-  .activity-card {
+  :where(.activity-admin) .activity-card {
     grid-template-columns: 1fr;
     gap: 1rem;
   }
   
-  .activity-date {
+  :where(.activity-admin) .activity-date {
     text-align: left;
     justify-content: flex-start;
     padding-bottom: 0.5rem;
     border-bottom: 1px solid var(--border);
   }
   
-  .activity-header {
+  :where(.activity-admin) .activity-header {
     flex-direction: column;
     gap: 1rem;
   }
   
-  .activity-actions {
+  :where(.activity-admin) .activity-actions {
     width: 100%;
     justify-content: flex-start;
   }
   
-  .activity-form .form-grid {
+  :where(.activity-admin) .activity-form .form-grid {
     grid-template-columns: 1fr;
     gap: 1rem;
   }
 }
 
 @media (max-width: 480px) {
-  .activity-card {
+  :where(.activity-admin) .activity-card {
     padding: 1rem;
   }
   
-  .activity-actions {
+  :where(.activity-admin) .activity-actions {
     flex-direction: column;
     gap: 0.5rem;
   }
   
-  .activity-form {
+  :where(.activity-admin) .activity-form {
     padding: 1.5rem;
   }
 }

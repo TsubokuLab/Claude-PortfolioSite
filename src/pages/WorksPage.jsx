@@ -1,75 +1,64 @@
 import React, { useState, useEffect } from 'react';
 import { fetchWorks, fetchTags, fetchImageManifest } from '../utils/api';
-import { useCursor } from '../context/CursorContext';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
+import WorkImage from '../components/ui/WorkImage';
+import { ErrorState } from '../components/ui/DataState';
 import { resolveThumbUrl } from '../utils/thumbnails';
 import './WorksPage.css';
 
 const WorksPage = () => {
   const [works, setWorks] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [filter, setFilter] = useState('all'); // フィルタリング状態
-  const [layout, setLayout] = useState('grid'); // 表示レイアウト (grid or list)
-  const [animationKey, setAnimationKey] = useState(0); // アニメーション再実行用
+  const [params, setParams] = useSearchParams();
+  const requestedFilter = params.get('category') || 'all';
+  const layout = params.get('layout') === 'list' ? 'list' : 'grid';
+  const [error, setError] = useState(false);
+  const [retry, setRetry] = useState(0);
   const [worksTags, setWorksTags] = useState([]); // タグ設定
   const [manifest, setManifest] = useState({}); // 画像マニフェスト
 
-  const { setCursor, resetCursor } = useCursor();
 
   // 作品データとタグ設定の取得
   useEffect(() => {
+    let active = true;
     const loadData = async () => {
+      setLoading(true); setError(false);
       try {
         const [worksData, tagsData, imageManifest] = await Promise.all([
           fetchWorks(),
           fetchTags(),
           fetchImageManifest()
         ]);
+        if (!active) return;
         setWorks(worksData);
         setWorksTags(tagsData.worksTags || []);
         setManifest(imageManifest);
       } catch (error) {
         console.error('Failed to load data:', error);
+        if (active) setError(true);
       } finally {
-        setLoading(false);
+        if (active) setLoading(false);
       }
     };
     
     loadData();
-  }, []);
+    return () => { active = false; };
+  }, [retry]);
 
-  // フィルタリングされた作品リスト
-  const filteredWorks = filter === 'all' 
-    ? works 
-    : works.filter(work => work.category === filter);
-
-  // カテゴリーリストの生成 - タグ設定から動的に生成
-  const availableCategories = [...new Set(works.map(work => work.category))];
-  const sortedCategories = [
-    'all',
-    ...availableCategories.sort()
-  ];
-
-  // タグIDからラベルを取得する関数
-  const getCategoryLabel = (category) => {
-    if (category === 'all') return 'すべて';
-    const tag = worksTags.find(t => t.id === category);
-    return tag ? tag.label : category;
+  const available = new Set(works.map(work => work.category));
+  const sortedCategories = ['all', ...worksTags.map(tag => tag.id).filter(id => available.has(id)),
+    ...[...available].filter(id => !worksTags.some(tag => tag.id === id)).sort()];
+  const filter = sortedCategories.includes(requestedFilter) ? requestedFilter : 'all';
+  const filteredWorks = filter === 'all' ? works : works.filter(work => work.category === filter);
+  const getCategoryLabel = category => category === 'all' ? 'すべて' : worksTags.find(t => t.id === category)?.label || category;
+  const setOption = (key, value, defaultValue) => {
+    const next = new URLSearchParams(params);
+    if (value === defaultValue) next.delete(key); else next.set(key, value);
+    setParams(next, { replace: true });
   };
-
-  // フィルター変更ハンドラ
-  const handleFilterChange = (category) => {
-    if (category === filter) return; // 同じカテゴリの場合は何もしない
-    setFilter(category);
-    // アニメーション再実行のためにkeyを更新
-    setAnimationKey(prev => prev + 1);
-  };
-
-  // レイアウト変更ハンドラ
-  const handleLayoutChange = (newLayout) => {
-    setLayout(newLayout);
-  };
-
+  const handleFilterChange = category => setOption('category', category, 'all');
+  const handleLayoutChange = newLayout => setOption('layout', newLayout, 'grid');
+  if (error) return <ErrorState onRetry={() => setRetry(n => n + 1)} />;
   if (loading) {
     return (
       <div className="loading-container">
@@ -100,8 +89,7 @@ const WorksPage = () => {
                   key={category}
                   className={`filter-button ${filter === category ? 'active' : ''}`}
                   onClick={() => handleFilterChange(category)}
-                  onMouseEnter={() => setCursor('hover')}
-                  onMouseLeave={resetCursor}
+                  aria-pressed={filter === category}
                   style={category !== 'all' && tagConfig ? {
                     '--tag-color': tagConfig.color,
                     '--tag-bg': `${tagConfig.color}15`
@@ -116,18 +104,14 @@ const WorksPage = () => {
           <div className="works-layout-options">
             <button
               className={`layout-button ${layout === 'grid' ? 'active' : ''}`}
-              onClick={() => handleLayoutChange('grid')}
-              onMouseEnter={() => setCursor('hover')}
-              onMouseLeave={resetCursor}
+              onClick={() => handleLayoutChange('grid')} aria-pressed={layout === 'grid'}
               aria-label="グリッド表示"
             >
               Grid
             </button>
             <button
               className={`layout-button ${layout === 'list' ? 'active' : ''}`}
-              onClick={() => handleLayoutChange('list')}
-              onMouseEnter={() => setCursor('hover')}
-              onMouseLeave={resetCursor}
+              onClick={() => handleLayoutChange('list')} aria-pressed={layout === 'list'}
               aria-label="リスト表示"
             >
               List
@@ -136,7 +120,7 @@ const WorksPage = () => {
         </div>
 
         {filteredWorks.length > 0 ? (
-          <div key={animationKey} className={`works-container ${layout === 'grid' ? 'grid-layout' : 'list-layout'}`}>
+          <div key={filter} className={`works-container ${layout === 'grid' ? 'grid-layout' : 'list-layout'}`}>
             {filteredWorks.map((work, index) => (
               <div 
                 key={work.id}
@@ -144,20 +128,11 @@ const WorksPage = () => {
                 style={{ animationDelay: `${index * 0.1}s` }}
               >
                 <Link 
-                  to={`/works/${work.id}`}
-                  onMouseEnter={() => setCursor('hover')}
-                  onMouseLeave={resetCursor}
+                  to={`/works/${work.id}`} state={{ fromWorks: '/works' + location.search }}
                   className="work-link"
                 >
                   <div className="work-thumbnail">
-                    <div
-                      className="work-image"
-                      style={{
-                        backgroundImage: resolveThumbUrl(work, manifest)
-                          ? `url(${resolveThumbUrl(work, manifest)})`
-                          : 'linear-gradient(-45deg, var(--accent), var(--accent-secondary))'
-                      }}
-                    />
+                    <WorkImage className="work-image" src={resolveThumbUrl(work, manifest)} alt={work.title} loading={index < 3 ? "eager" : "lazy"} decoding="async" />
                     <div className="work-overlay">
                       <span className="view-details">詳細を見る</span>
                     </div>

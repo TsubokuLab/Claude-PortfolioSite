@@ -1,30 +1,9 @@
 import React from 'react';
-import { Link, useLocation, Navigate } from 'react-router-dom';
-import { useAuth } from '../../context/AuthContext';
+import { Link, useLocation } from 'react-router-dom';
 import './AdminLayout.css';
 
 const AdminLayout = ({ children }) => {
-  const { isAuthenticated, logout, loading } = useAuth();
   const location = useLocation();
-
-  if (loading) {
-    return (
-      <div className="admin-loading">
-        <div className="loading-spinner"></div>
-        <p>認証情報を確認中...</p>
-      </div>
-    );
-  }
-
-  if (!isAuthenticated) {
-    return <Navigate to="/admin/login" state={{ from: location }} replace />;
-  }
-
-  const handleLogout = () => {
-    if (window.confirm('ログアウトしますか？')) {
-      logout();
-    }
-  };
 
   return (
     <div className="admin-layout">
@@ -65,9 +44,7 @@ const AdminLayout = ({ children }) => {
             <Link to="/" className="view-site-link">
               サイトを見る
             </Link>
-            <button onClick={handleLogout} className="logout-button">
-              ログアウト
-            </button>
+            <span className="logout-button">ローカル編集モード</span>
           </div>
         </div>
       </header>

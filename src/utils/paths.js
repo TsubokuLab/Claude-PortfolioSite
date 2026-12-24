@@ -10,6 +10,7 @@
 export const getAssetPath = (path) => {
   // Viteのimport.meta.env.BASE_URLを使用（ビルド時に自動設定される）
   const basePath = import.meta.env.BASE_URL || '/';
+  path = String(path).replace(/^\.\//, '');
   
   // パスが既にスラッシュで始まっている場合は調整
   if (path.startsWith('/')) {

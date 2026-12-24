@@ -3,14 +3,14 @@
   background-color: var(--background);
 }
 
-.section-title {
+:where(.featured-works) .section-title {
   text-align: center;
   font-size: 3rem;
   margin-bottom: 1rem;
   position: relative;
 }
 
-.section-title::after {
+:where(.featured-works) .section-title::after {
   content: '';
   display: block;
   width: 50px;
@@ -19,7 +19,7 @@
   margin: 1rem auto 0;
 }
 
-.section-description {
+:where(.featured-works) .section-description {
   text-align: center;
   font-size: 1.1rem;
   color: var(--text-secondary);
@@ -28,14 +28,14 @@
   line-height: 1.8;
 }
 
-.works-grid {
+:where(.featured-works) .works-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 2rem;
   margin-bottom: 4rem;
 }
 
-.work-item {
+:where(.featured-works) .work-item {
   background-color: var(--card-bg);
   border-radius: var(--radius-lg);
   overflow: hidden;
@@ -46,18 +46,18 @@
   flex-direction: column;
 }
 
-.work-item:hover {
+:where(.featured-works) .work-item:hover {
   box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
 }
 
-.work-thumbnail {
+:where(.featured-works) .work-thumbnail {
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
   overflow: hidden;
 }
 
-.work-image {
+:where(.featured-works) .work-image {
   width: 100%;
   height: 100%;
   background-size: cover;
@@ -65,11 +65,11 @@
   transition: transform 0.5s ease;
 }
 
-.work-item:hover .work-image {
+:where(.featured-works) .work-item:hover .work-image {
   transform: scale(1.05);
 }
 
-.work-overlay {
+:where(.featured-works) .work-overlay {
   position: absolute;
   top: 0;
   left: 0;
@@ -83,11 +83,11 @@
   transition: opacity 0.3s ease;
 }
 
-.work-item:hover .work-overlay {
+:where(.featured-works) .work-item:hover .work-overlay {
   opacity: 1;
 }
 
-.view-details {
+:where(.featured-works) .view-details {
   color: white;
   font-size: 1rem;
   font-weight: 500;
@@ -98,25 +98,25 @@
   transition: transform 0.3s ease, background-color 0.3s ease;
 }
 
-.work-item:hover .view-details {
+:where(.featured-works) .work-item:hover .view-details {
   transform: translateY(0);
 }
 
-.work-info {
+:where(.featured-works) .work-info {
   padding: 1.5rem;
   flex-grow: 1;
   display: flex;
   flex-direction: column;
 }
 
-.work-title {
+:where(.featured-works) .work-title {
   font-size: 1.5rem;
   font-weight: 600;
   margin-bottom: 1rem;
   line-height: 1.3;
 }
 
-.work-meta {
+:where(.featured-works) .work-meta {
   display: flex;
   gap: 1rem;
   margin-bottom: 1rem;
@@ -124,7 +124,7 @@
   font-size: 0.9rem;
 }
 
-.work-category {
+:where(.featured-works) .work-category {
   padding: 0.3rem 0.8rem;
   background-color: rgba(var(--accent-rgb), 0.1);
   color: var(--accent);
@@ -132,7 +132,7 @@
   font-weight: 500;
 }
 
-.work-excerpt {
+:where(.featured-works) .work-excerpt {
   color: var(--text-secondary);
   font-size: 0.95rem;
   line-height: 1.6;
@@ -144,13 +144,13 @@
   flex-grow: 1;
 }
 
-.view-all-works {
+:where(.featured-works) .view-all-works {
   text-align: center;
   margin-top: 2rem;
 }
 
 /* Loading indicator */
-.loading {
+:where(.featured-works) .loading {
   text-align: center;
   padding: 2rem;
   color: var(--text-secondary);
@@ -158,23 +158,29 @@
 
 /* タブレット対応 */
 @media (max-width: 1024px) {
-  .works-grid {
-    grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
+  :where(.featured-works) .works-grid {
+    grid-template-columns: minmax(0, 1fr);
     gap: 1.5rem;
   }
 }
 
 /* モバイル対応 */
 @media (max-width: 768px) {
-  .works-grid {
+  :where(.featured-works) .works-grid {
     grid-template-columns: 1fr;
   }
 
-  .section-title {
+  :where(.featured-works) .section-title {
     font-size: 2rem;
   }
 
-  .section-description {
+  :where(.featured-works) .section-description {
     font-size: 1rem;
   }
 }
+
+.featured-works .works-grid { grid-template-columns:minmax(0,1fr); } /* Intentional large, full-width featured projects. */
+.featured-works .work-image { display:block; object-fit:cover; }
+.featured-works .section-title { font-size:2rem; text-align:left; display:inline-block; margin-bottom:2rem; }
+.featured-works .section-title::after { position:absolute; bottom:-5px; left:0; width:40px; }
+.featured-works .work-meta { flex-wrap:wrap; }

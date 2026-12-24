@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import { motion, useInView, useAnimation } from 'framer-motion';
+import { motion, useInView, useAnimation, useReducedMotion } from 'framer-motion';
 import './ScrollAnimation.css';
 
 // アニメーションプリセット
@@ -54,17 +54,18 @@ const ScrollAnimation = ({
   ...props
 }) => {
   const controls = useAnimation();
+  const reducedMotion = useReducedMotion();
   const ref = useRef(null);
-  const inView = useInView(ref, { threshold, triggerOnce });
+  const inView = useInView(ref, { amount: threshold, once: triggerOnce });
 
   // ページ遷移アニメーションとの連携
   useEffect(() => {
-    if (inView) {
+    if (inView || reducedMotion) {
       controls.start('visible');
     } else if (!triggerOnce && repeatOnInView) {
       controls.start('hidden');
     }
-  }, [controls, inView, repeatOnInView, triggerOnce]);
+  }, [controls, inView, repeatOnInView, triggerOnce, reducedMotion]);
 
   const animationPreset = animationPresets[type] || animationPresets.fadeUp;
 

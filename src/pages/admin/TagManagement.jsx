@@ -1,6 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import AdminLayout from './AdminLayout';
-import { fetchTags } from '../../utils/api';
+import { fetchTags, fetchWorks, fetchTimeline } from '../../utils/api';
+import { validateTag } from '../../utils/validation';
+import { ErrorState } from '../../components/ui/DataState';
+import useUnsavedChanges from '../../hooks/useUnsavedChanges';
 import './TagManagement.css';
 
 const TagManagement = () => {
@@ -11,21 +14,26 @@ const TagManagement = () => {
   const [tagType, setTagType] = useState('works'); // 'works' or 'activity'
   const [loading, setLoading] = useState(true);
   const [showJsonPreview, setShowJsonPreview] = useState(false);
+  const [usage, setUsage] = useState({ works: {}, activity: {} });
+  const [loadError, setLoadError] = useState(false);
+  const [dirty, setDirty] = useState(false);
+  useUnsavedChanges(dirty);
 
   // コンポーネントマウント時にJSONファイルから読み込み
   useEffect(() => {
-    const loadTags = async () => {
-      try {
-        const tagsData = await fetchTags();
-        setWorksTags(tagsData.worksTags || []);
-        setActivityTags(tagsData.activityTags || []);
-      } catch (error) {
-        console.error('Failed to load tags:', error);
-      } finally {
-        setLoading(false);
-      }
-    };
-    loadTags();
+    let active = true;
+    Promise.all([fetchTags(), fetchWorks(), fetchTimeline()]).then(([tags, works, timeline]) => {
+      if (!active) return;
+      setWorksTags(tags.worksTags); setActivityTags(tags.activityTags);
+      const counts = { works: Object.create(null), activity: Object.create(null) };
+      for (const work of works) counts.works[work.category] = (counts.works[work.category] || 0) + 1;
+      for (const y of timeline) for (const event of y.events) for (const type of (Array.isArray(event.type) ? event.type : [event.type])) counts.activity[type] = (counts.activity[type] || 0) + 1;
+      setUsage(counts);
+    }).catch(error => {
+      console.error('Failed to load tag references:', error);
+      if (active) setLoadError(true);
+    }).finally(() => { if (active) setLoading(false); });
+    return () => { active = false; };
   }, []);
 
   // 新規タグ作成
@@ -38,31 +46,25 @@ const TagManagement = () => {
     setEditingTag({ ...newTag, isNew: true });
   };
 
-  // タグ保存
-  const saveTag = (updatedTag) => {
-    const targetTags = tagType === 'works' ? worksTags : activityTags;
-    const setTargetTags = tagType === 'works' ? setWorksTags : setActivityTags;
-
-    if (updatedTag.isNew) {
-      // 新規タグの追加
-      const { isNew, ...tagData } = updatedTag;
-      setTargetTags([...targetTags, tagData]);
-    } else {
-      // 既存タグの更新
-      setTargetTags(targetTags.map(tag => 
-        tag.id === updatedTag.id ? updatedTag : tag
-      ));
-    }
-    setEditingTag(null);
+  const saveTag = updated => {
+    const target = tagType === 'works' ? worksTags : activityTags;
+    const setTarget = tagType === 'works' ? setWorksTags : setActivityTags;
+    const { isNew, ...tag } = updated;
+    try {
+      validateTag(tag);
+      if (isNew && target.some(t => t.id === tag.id)) throw new Error('タグIDが重複しています。');
+      if (!isNew && tag.id !== editingTag.id) throw new Error('既存のタグIDは変更できません。');
+      setTarget(isNew ? [...target, tag] : target.map(t => t.id === editingTag.id ? tag : t));
+      setEditingTag(null); setDirty(true);
+    } catch (error) { alert(error.message); }
   };
-
-  // タグ削除
-  const deleteTag = (tagId) => {
-    const targetTags = tagType === 'works' ? worksTags : activityTags;
-    const setTargetTags = tagType === 'works' ? setWorksTags : setActivityTags;
-
-    if (window.confirm('このタグを削除しますか？関連するデータからも削除されます。')) {
-      setTargetTags(targetTags.filter(tag => tag.id !== tagId));
+  const deleteTag = tagId => {
+    const target = tagType === 'works' ? worksTags : activityTags;
+    const setTarget = tagType === 'works' ? setWorksTags : setActivityTags;
+    const count = usage[tagType][tagId] || 0;
+    if (count) { alert(`${count}件が使用中です。先に作品・活動側のタグを変更してください。`); return; }
+    if (window.confirm('未使用のタグを削除しますか？')) {
+      setTarget(target.filter(t => t.id !== tagId)); setDirty(true);
     }
   };
 
@@ -89,7 +91,7 @@ const TagManagement = () => {
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
-    URL.revokeObjectURL(url);
+    URL.revokeObjectURL(url); setDirty(false);
     
     alert('タグ設定をエクスポートしました。\n\n手順：\n1. ダウンロードしたファイルを /public/data/tags.json に置き換え\n2. サイトを再ビルドして変更を反映');
   };
@@ -114,7 +116,7 @@ const TagManagement = () => {
     const tagsData = generateJsonPreview();
     const jsonString = JSON.stringify(tagsData, null, 2);
     navigator.clipboard.writeText(jsonString).then(() => {
-      alert('tags.json の内容をクリップボードにコピーしました');
+      alert('tags.json の内容をクリップボードにコピーしました'); setDirty(false);
     }).catch(() => {
       alert('コピーに失敗しました');
     });
@@ -122,6 +124,7 @@ const TagManagement = () => {
 
   const currentTags = tagType === 'works' ? worksTags : activityTags;
 
+  if (loadError) return <AdminLayout><ErrorState message="タグまたは参照データの読み込みに失敗しました。保存・削除を停止しています。" /></AdminLayout>;
   if (loading) {
     return (
       <AdminLayout>
@@ -137,6 +140,7 @@ const TagManagement = () => {
     <AdminLayout>
       <div className="tag-management">
         <div className="tag-management-header">
+          {dirty && <p role="status">未出力の変更があります。JSONを保存してください。</p>}
           <h1>タグ管理</h1>
           <div className="header-actions">
             <button onClick={() => setShowJsonPreview(!showJsonPreview)} className="btn btn-secondary">
@@ -198,7 +202,7 @@ const TagManagement = () => {
                     style={{ backgroundColor: tag.color }}
                   ></span>
                   <span className="tag-label">{tag.label}</span>
-                  <span className="tag-id">({tag.id})</span>
+                  <span className="tag-id">({tag.id})・{usage[tagType][tag.id] || 0}件使用</span>
                 </div>
                 <div className="tag-actions">
                   <button 
@@ -208,7 +212,7 @@ const TagManagement = () => {
                     編集
                   </button>
                   <button 
-                    onClick={() => deleteTag(tag.id)}
+                    onClick={() => deleteTag(tag.id)} disabled={Boolean(usage[tagType][tag.id])}
                     className="btn btn-small btn-danger"
                   >
                     削除
@@ -297,12 +301,13 @@ const TagEditModal = ({ tag, tagType, onSave, onCancel }) => {
             <input
               type="text"
               value={formData.id}
+              readOnly={!tag.isNew}
               onChange={(e) => handleChange('id', e.target.value)}
               placeholder="英数字・ハイフン・アンダースコアのみ"
               pattern="[a-zA-Z0-9_-]+"
               required
             />
-            <small>システム内部で使用される識別子です。変更すると既存データとの関連が切れる可能性があります。</small>
+            <small>システム内部で使用される識別子です。既存のIDは参照を保護するため変更できません。</small>
           </div>
 
           <div className="form-group">

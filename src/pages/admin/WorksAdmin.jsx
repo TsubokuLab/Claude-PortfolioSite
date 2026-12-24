@@ -1,5 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import { fetchWorks } from '../../utils/api';
+import { fetchWorks, fetchTags } from '../../utils/api';
+import { validateWork, validateWorks } from '../../utils/validation';
+import { ErrorState } from '../../components/ui/DataState';
+import useUnsavedChanges from '../../hooks/useUnsavedChanges';
 import AdminLayout from './AdminLayout';
 import CustomSelect from './CustomSelect';
 import './WorksAdmin.css';
@@ -11,14 +14,21 @@ const WorksAdmin = () => {
   const [showJsonPreview, setShowJsonPreview] = useState(false);
   const [draggedIndex, setDraggedIndex] = useState(null);
   const [importingFile, setImportingFile] = useState(false);
+  const [categories, setCategories] = useState([]);
+  const [loadError, setLoadError] = useState(false);
+  const [dirty, setDirty] = useState(false);
+  useUnsavedChanges(dirty);
 
   useEffect(() => {
-    const loadWorks = async () => {
-      const data = await fetchWorks();
-      setWorks(data);
-      setLoading(false);
-    };
-    loadWorks();
+    let active = true;
+    Promise.all([fetchWorks(), fetchTags()]).then(([data, tags]) => {
+      if (!active) return;
+      setWorks(data); setCategories(tags.worksTags);
+    }).catch(error => {
+      console.error('Failed to load works editor:', error);
+      if (active) setLoadError(true);
+    }).finally(() => { if (active) setLoading(false); });
+    return () => { active = false; };
   }, []);
 
   // 新規作品の雛形
@@ -27,7 +37,7 @@ const WorksAdmin = () => {
       id: '',
       title: '',
       description: '',
-      category: 'interactive',
+      category: categories[0]?.id || '',
       year: new Date().getFullYear(),
       thumbnail: '',
       images: [],
@@ -43,22 +53,22 @@ const WorksAdmin = () => {
     setEditingWork(newWork);
   };
 
-  // 作品の保存
+  // Existing IDs are public URLs; only new records may choose an ID.
   const saveWork = (updatedWork) => {
-    if (works.find(w => w.id === updatedWork.id)) {
-      // 既存作品の更新
-      setWorks(works.map(w => w.id === updatedWork.id ? updatedWork : w));
-    } else {
-      // 新規作品の追加
-      setWorks([...works, updatedWork]);
-    }
-    setEditingWork(null);
+    try {
+      validateWork(updatedWork, categories);
+      if (editingWork.id && updatedWork.id !== editingWork.id) throw new Error('既存の作品IDは変更できません。');
+      if (!editingWork.id && works.some(work => work.id === updatedWork.id)) throw new Error('作品IDが重複しています。');
+      const next = editingWork.id ? works.map(w => w.id === editingWork.id ? updatedWork : w) : [...works, updatedWork];
+      validateWorks(next, categories);
+      setWorks(next.sort((a, b) => b.year - a.year)); setDirty(true); setEditingWork(null);
+    } catch (error) { alert(error.message); }
   };
 
   // 作品の削除
   const deleteWork = (id) => {
     if (window.confirm('この作品を削除しますか？')) {
-      setWorks(works.filter(w => w.id !== id));
+      setWorks(works.filter(w => w.id !== id)); setDirty(true);
     }
   };
 
@@ -73,21 +83,23 @@ const WorksAdmin = () => {
 
   const handleDrop = (index) => {
     if (draggedIndex === null) return;
+    if (works[draggedIndex]?.year !== works[index]?.year) { setDraggedIndex(null); alert('公開一覧は制作年順です。同じ年の作品内で並び替えてください。'); return; }
     
     const newWorks = [...works];
     const draggedItem = newWorks[draggedIndex];
     newWorks.splice(draggedIndex, 1);
     newWorks.splice(index, 0, draggedItem);
     
-    setWorks(newWorks);
+    setWorks(newWorks); setDirty(true);
     setDraggedIndex(null);
   };
 
   // JSONのクリップボードコピー
   const copyToClipboard = () => {
+    try { validateWorks(works, categories); } catch (error) { alert(error.message); return; }
     const jsonString = JSON.stringify(works, null, 2);
     navigator.clipboard.writeText(jsonString).then(() => {
-      alert('JSONデータをクリップボードにコピーしました');
+      alert('JSONデータをクリップボードにコピーしました'); setDirty(false);
     }).catch(() => {
       alert('コピーに失敗しました');
     });
@@ -95,6 +107,7 @@ const WorksAdmin = () => {
 
   // JSONファイルのダウンロード
   const downloadJson = () => {
+    try { validateWorks(works, categories); } catch (error) { alert(error.message); return; }
     const jsonString = JSON.stringify(works, null, 2);
     const blob = new Blob([jsonString], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
@@ -104,7 +117,7 @@ const WorksAdmin = () => {
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
-    URL.revokeObjectURL(url);
+    URL.revokeObjectURL(url); setDirty(false);
   };
 
   // JSONファイルのインポート
@@ -112,7 +125,7 @@ const WorksAdmin = () => {
     const file = event.target.files[0];
     if (!file) return;
     
-    if (file.type !== 'application/json') {
+    if (!/\.json$/i.test(file.name) || file.size > 10 * 1024 * 1024) {
       alert('適切なJSONファイルを選択してください。');
       return;
     }
@@ -129,32 +142,11 @@ const WorksAdmin = () => {
           throw new Error('データはWorks配列である必要があります。');
         }
         
-        // 必須フィールドのチェック
-        const validWorks = jsonData.map((work, index) => {
-          if (!work.id || !work.title) {
-            throw new Error(`アイテム ${index + 1}: idとtitleは必須です。`);
-          }
-          return {
-            id: work.id || Date.now().toString(),
-            title: work.title || '',
-            description: work.description || '',
-            category: work.category || 'interactive',
-            year: work.year || new Date().getFullYear(),
-            thumbnail: work.thumbnail || '',
-            images: work.images || [],
-            youtube: work.youtube || '',
-            awards: work.awards || [],
-            collaborators: work.collaborators || [],
-            technology: work.technology || [],
-            exhibition: work.exhibition || '',
-            duration: work.duration || '',
-            materials: work.materials || '',
-            links: work.links || []
-          };
-        });
-        
+        // Preserve unknown fields; reject invalid imports atomically.
+        const validWorks = validateWorks(jsonData, categories);
+
         if (window.confirm(`${validWorks.length}件のWorksデータをインポートします。\n現在のデータが置き換えられますがよろしいですか？`)) {
-          setWorks(validWorks);
+          setWorks([...validWorks].sort((a, b) => b.year - a.year)); setDirty(true);
           alert('正常にインポートされました。');
         }
       } catch (error) {
@@ -175,6 +167,7 @@ const WorksAdmin = () => {
     reader.readAsText(file);
   };
 
+  if (loadError) return <AdminLayout><ErrorState message="作品またはタグの読み込みに失敗しました。保存を停止しています。" /></AdminLayout>;
   if (loading) {
     return (
       <AdminLayout>
@@ -190,7 +183,7 @@ const WorksAdmin = () => {
     <AdminLayout>
       <div className="works-admin">
         <div className="admin-header-section">
-          <h1>Works管理</h1>
+          <h1>Works管理</h1>{dirty && <p role="status">未出力の変更があります。JSONを保存して元ファイルを更新してください。</p>}
           <div className="admin-actions">
             <button onClick={createNewWork} className="btn btn-primary">
               新規作品追加
@@ -292,6 +285,7 @@ const WorksAdmin = () => {
           <WorkEditModal
             work={editingWork}
             onSave={saveWork}
+            categories={categories}
             onCancel={() => setEditingWork(null)}
           />
         )}
@@ -301,7 +295,7 @@ const WorksAdmin = () => {
 };
 
 // 作品編集モーダル
-const WorkEditModal = ({ work, onSave, onCancel }) => {
+const WorkEditModal = ({ work, onSave, onCancel, categories }) => {
   const [formData, setFormData] = useState(work);
   const [youtubePreview, setYoutubePreview] = useState(null);
 
@@ -313,24 +307,15 @@ const WorkEditModal = ({ work, onSave, onCancel }) => {
       return;
     }
     setYoutubePreview({ loading: true });
-    fetch(`https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=${id}&format=json`)
+    const controller = new AbortController();
+    fetch(`https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=${id}&format=json`, { signal: controller.signal })
       .then(r => { if (!r.ok) throw new Error(); return r.json(); })
       .then(data => setYoutubePreview({ title: data.title, thumbnail: data.thumbnail_url }))
-      .catch(() => setYoutubePreview({ error: true }));
+      .catch(error => { if (error.name !== 'AbortError') setYoutubePreview({ error: true }); });
+    return () => controller.abort();
   }, [formData.youtube]);
 
-  // カテゴリーオプション
-  const categoryOptions = [
-    { value: 'installation', label: 'インスタレーション' },
-    { value: 'interactive', label: 'インタラクティブ' },
-    { value: 'mediaart', label: 'メディアアート' },
-    { value: 'performance', label: 'パフォーマンス' },
-    { value: 'VR', label: 'VR/AR' },
-    { value: 'device', label: 'デバイス' },
-    { value: 'software', label: 'ソフトウェア' },
-    { value: 'conceptual', label: 'コンセプチュアル' },
-    { value: 'clientworks', label: 'クライアントワーク' }
-  ];
+  const categoryOptions = categories.map(tag => ({ value: tag.id, label: tag.label }));
 
   // YouTube URL または ID から Video ID を抽出
   const parseYouTubeId = (input) => {
@@ -399,11 +384,12 @@ const WorkEditModal = ({ work, onSave, onCancel }) => {
   const handleSubmit = (e) => {
 
     // 送信前に空行などの削除を行う
-    formData.images = (formData.images || []).filter(item => item.trim() !== '');
-    formData.awards = (formData.awards || []).filter(item => item.trim() !== '');
-    formData.collaborators = (formData.collaborators || []).filter(item => item.trim() !== '');
-    formData.technology = (formData.technology || []).filter(item => item.trim() !== '');
-    formData.links = (formData.links || []).filter(item => item.url && item.url.trim() !== '');
+    const updated = { ...formData };
+    updated.images = (formData.images || []).filter(item => item.trim() !== '');
+    updated.awards = (formData.awards || []).filter(item => item.trim() !== '');
+    updated.collaborators = (formData.collaborators || []).filter(item => item.trim() !== '');
+    updated.technology = (formData.technology || []).filter(item => item.trim() !== '');
+    updated.links = (formData.links || []).filter(item => item.url && item.url.trim() !== '');
     
     e.preventDefault();
     if (!formData.id.trim()) {
@@ -414,7 +400,7 @@ const WorkEditModal = ({ work, onSave, onCancel }) => {
       alert('タイトルは必須です');
       return;
     }
-    onSave(formData);
+    onSave(updated);
   };
 
   // textareaでのEnterキーイベントを処理（フォーム送信を防止）
@@ -448,11 +434,13 @@ const WorkEditModal = ({ work, onSave, onCancel }) => {
             <input
               type="text"
               value={formData.id}
+              readOnly={Boolean(work.id)}
+              pattern="[A-Za-z0-9_-]+"
               onChange={(e) => handleChange('id', e.target.value.replace(/\s+/g, '-'))}
               placeholder="my-work-2024"
               required
             />
-            <p className="form-hint">URLと画像フォルダ名に使用されます（例: <code>public/images/works/<strong>{formData.id || 'my-work-2024'}</strong>/</code>）</p>
+            <p className="form-hint">既存作品のIDは変更できません。URLと画像フォルダ名に使用されます（例: <code>public/images/works/<strong>{formData.id || 'my-work-2024'}</strong>/</code>）</p>
           </div>
 
           <div className="form-grid">

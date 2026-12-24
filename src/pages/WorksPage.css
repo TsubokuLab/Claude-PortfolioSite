@@ -2,17 +2,17 @@
   padding: 4rem 0 6rem;
 }
 
-.page-header {
+:where(.works-page) .page-header {
   margin-bottom: 4rem;
 }
 
-.page-title {
+:where(.works-page) .page-title {
   text-align: center;
   font-size: 3.5rem;
   margin-bottom: 1rem;
 }
 
-.page-description {
+:where(.works-page) .page-description {
   text-align: center;
   color: var(--text-secondary);
   max-width: 800px;
@@ -21,7 +21,7 @@
   line-height: 1.7;
 }
 
-.works-controls {
+:where(.works-page) .works-controls {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -30,13 +30,13 @@
   gap: 1rem;
 }
 
-.works-filter {
+:where(.works-page) .works-filter {
   display: flex;
   gap: 0.5rem;
   flex-wrap: wrap;
 }
 
-.filter-button {
+:where(.works-page) .filter-button {
   padding: 0.6rem 1.2rem;
   background-color: transparent;
   border: 1px solid var(--border);
@@ -47,29 +47,29 @@
   transition: all 0.3s ease;
 }
 
-.filter-button:hover {
+:where(.works-page) .filter-button:hover {
   border-color: var(--tag-color, var(--accent));
   color: var(--tag-color, var(--accent));
   background-color: var(--tag-bg, rgba(var(--accent-rgb), 0.1));
 }
 
-.filter-button.active {
+:where(.works-page) .filter-button.active {
   background-color: var(--tag-color, var(--accent));
   border-color: var(--tag-color, var(--accent));
   color: white;
 }
 
-.filter-button:disabled {
+:where(.works-page) .filter-button:disabled {
   opacity: 0.6;
   cursor: not-allowed;
 }
 
-.works-layout-options {
+:where(.works-page) .works-layout-options {
   display: flex;
   gap: 0.5rem;
 }
 
-.layout-button {
+:where(.works-page) .layout-button {
   padding: 0.6rem 1.2rem;
   background-color: transparent;
   border: 1px solid var(--border);
@@ -80,12 +80,12 @@
   transition: all 0.3s ease;
 }
 
-.layout-button:hover {
+:where(.works-page) .layout-button:hover {
   border-color: var(--accent);
   color: var(--accent);
 }
 
-.layout-button.active {
+:where(.works-page) .layout-button.active {
   background-color: var(--accent);
   border-color: var(--accent);
   color: white;
@@ -103,28 +103,28 @@
   }
 }
 
-.works-container {
+:where(.works-page) .works-container {
   width: 100%;
 }
 
-.work-item {
+:where(.works-page) .work-item {
   opacity: 0;
   animation: slideInUp 0.6s ease-out forwards;
 }
 
 /* アニメーション遅延の最大値を制限 */
-.work-item:nth-child(n+10) {
+:where(.works-page) .work-item:nth-child(n+10) {
   animation-delay: 0.9s !important;
 }
 
 /* グリッドレイアウト */
-.grid-layout {
+:where(.works-page) .grid-layout {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
   gap: 2rem;
 }
 
-.grid-layout .work-item {
+:where(.works-page) .grid-layout .work-item {
   background-color: var(--card-bg);
   border-radius: var(--radius-lg);
   overflow: hidden;
@@ -133,29 +133,29 @@
   transition: transform 0.3s ease;
 }
 
-.grid-layout .work-item:hover {
+:where(.works-page) .grid-layout .work-item:hover {
   transform: translateY(-8px);
 }
 
-.grid-layout .work-thumbnail {
+:where(.works-page) .grid-layout .work-thumbnail {
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
   overflow: hidden;
 }
 
-.grid-layout .work-info {
+:where(.works-page) .grid-layout .work-info {
   padding: 1.5rem;
 }
 
 /* リストレイアウト */
-.list-layout {
+:where(.works-page) .list-layout {
   display: flex;
   flex-direction: column;
   gap: 2rem;
 }
 
-.list-layout .work-item {
+:where(.works-page) .list-layout .work-item {
   background-color: var(--card-bg);
   border-radius: var(--radius-lg);
   overflow: hidden;
@@ -166,29 +166,29 @@
   transition: transform 0.3s ease;
 }
 
-.list-layout .work-item:hover {
+:where(.works-page) .list-layout .work-item:hover {
   transform: translateX(8px);
 }
 
-.list-layout .work-link {
+:where(.works-page) .list-layout .work-link {
   display: flex;
   width: 100%;
 }
 
-.list-layout .work-thumbnail {
+:where(.works-page) .list-layout .work-thumbnail {
   width: 350px;
   min-width: 350px;
   position: relative;
 }
 
-.list-layout .work-info {
+:where(.works-page) .list-layout .work-info {
   padding: 2rem;
   flex-grow: 1;
   display: flex;
   flex-direction: column;
 }
 
-.list-layout .work-description {
+:where(.works-page) .list-layout .work-description {
   margin-top: 1rem;
   color: var(--text-secondary);
   font-size: 0.95rem;
@@ -197,7 +197,7 @@
 }
 
 /* 共通スタイル */
-.work-image {
+:where(.works-page) .work-image {
   width: 100%;
   height: 100%;
   background-size: cover;
@@ -205,11 +205,11 @@
   transition: transform 0.5s ease;
 }
 
-.work-item:hover .work-image {
+:where(.works-page) .work-item:hover .work-image {
   transform: scale(1.05);
 }
 
-.work-overlay {
+:where(.works-page) .work-overlay {
   position: absolute;
   top: 0;
   left: 0;
@@ -223,11 +223,11 @@
   transition: opacity 0.3s ease;
 }
 
-.work-item:hover .work-overlay {
+:where(.works-page) .work-item:hover .work-overlay {
   opacity: 1;
 }
 
-.view-details {
+:where(.works-page) .view-details {
   color: white;
   font-size: 1rem;
   font-weight: 500;
@@ -238,24 +238,24 @@
   transition: transform 0.3s ease;
 }
 
-.work-item:hover .view-details {
+:where(.works-page) .work-item:hover .view-details {
   transform: translateY(0);
 }
 
-.work-title {
+:where(.works-page) .work-title {
   font-size: 1.5rem;
   font-weight: 600;
   margin-bottom: 1rem;
   line-height: 1.3;
 }
 
-.work-meta {
+:where(.works-page) .work-meta {
   display: flex;
   gap: 1rem;
   flex-wrap: wrap;
 }
 
-.work-category {
+:where(.works-page) .work-category {
   padding: 0.3rem 0.8rem;
   background-color: rgba(var(--accent-rgb), 0.1);
   color: var(--accent);
@@ -264,7 +264,7 @@
   font-size: 0.9rem;
 }
 
-.work-year {
+:where(.works-page) .work-year {
   padding: 0.3rem 0.8rem;
   background-color: rgba(var(--text-secondary-rgb), 0.1);
   color: var(--text-secondary);
@@ -273,27 +273,27 @@
   font-size: 0.9rem;
 }
 
-.work-awards {
+:where(.works-page) .work-awards {
   margin-top: 1rem;
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
 }
 
-.work-award {
+:where(.works-page) .work-award {
   font-size: 0.9rem;
   color: var(--accent-secondary);
   display: inline-flex;
   align-items: center;
 }
 
-.work-award::before {
+:where(.works-page) .work-award::before {
   content: '🏆';
   margin-right: 0.5rem;
 }
 
 /* ローディング表示 */
-.loading-container {
+:where(.works-page) .loading-container {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -302,7 +302,7 @@
   gap: 1rem;
 }
 
-.loading-spinner {
+:where(.works-page) .loading-spinner {
   width: 40px;
   height: 40px;
   border: 3px solid rgba(var(--accent-rgb), 0.3);
@@ -317,7 +317,7 @@
   }
 }
 
-.no-works {
+:where(.works-page) .no-works {
   text-align: center;
   padding: 3rem;
   color: var(--text-secondary);
@@ -325,7 +325,7 @@
 
 /* タブレット対応 */
 @media (max-width: 1024px) {
-  .list-layout .work-thumbnail {
+  :where(.works-page) .list-layout .work-thumbnail {
     width: 260px;
     min-width: 260px;
   }
@@ -333,29 +333,43 @@
 
 /* モバイル対応 */
 @media (max-width: 768px) {
-  .works-controls {
+  :where(.works-page) .works-controls {
     flex-direction: column;
     align-items: flex-start;
   }
 
-  .list-layout .work-item {
+  :where(.works-page) .list-layout .work-item {
     flex-direction: column;
   }
 
-  .list-layout .work-link {
+  :where(.works-page) .list-layout .work-link {
     flex-direction: column;
   }
 
-  .list-layout .work-thumbnail {
+  :where(.works-page) .list-layout .work-thumbnail {
     width: 100%;
     aspect-ratio: 16 / 9;
   }
 
-  .grid-layout {
+  :where(.works-page) .grid-layout {
     grid-template-columns: 1fr;
   }
 
-  .page-title {
+  :where(.works-page) .page-title {
     font-size: 2.5rem;
   }
+}
+
+.works-page .work-image { display:block; object-fit:cover; }
+.works-page .work-meta { flex-wrap:wrap; }
+.works-page .work-title { overflow-wrap:anywhere; }
+@media (max-width:768px) {
+  .works-page { padding-top:2rem; }
+  .works-page .page-header { margin-bottom:1.4rem; }
+  .works-page .page-description { font-size:.95rem; line-height:1.5; margin:0 auto; }
+  .works-page .works-controls { margin-bottom:1.4rem; gap:.5rem; }
+  .works-page .works-filter { gap:.35rem; }
+  .works-page .filter-button { padding:.55rem .85rem; min-height:38px; }
+  .works-page .page-title { margin-bottom:.8rem; }
+  .works-page .list-layout .work-thumbnail { min-width:0; }
 }

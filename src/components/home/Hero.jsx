@@ -1,285 +1,98 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { motion } from 'framer-motion';
+import { useEffect, useState, useRef } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { useCursor } from '../../context/CursorContext';
 import { getAssetPath, getDataUrl } from '../../utils/paths';
+import { isImagePath } from '../../utils/validation';
+import WorkImage from '../ui/WorkImage';
 import './Hero.css';
 
-const Hero = () => {
-  const { setCursor, resetCursor } = useCursor();
-  const titleRef = useRef(null);
-  const [heroImages, setHeroImages] = useState([]);
-  const [currentImageIndex, setCurrentImageIndex] = useState(0);
-  const [nextImageIndex, setNextImageIndex] = useState(null);
-  const [isOverlayVisible, setIsOverlayVisible] = useState(false);
-  const [overlayImage, setOverlayImage] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [isTransitioning, setIsTransitioning] = useState(false);
-  // 自動再生フラグ
-  const [autoplay, setAutoplay] = useState(true);
-  const autoplayTimerRef = useRef(null);
-
-  // ヒーロー画像データを読み込む
+export default function Hero() {
+  const reduceMotion = useReducedMotion();
+  const [images, setImages] = useState([]);
+  const [index, setIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const [visible, setVisible] = useState(!document.hidden);
+  const [inView, setInView] = useState(true);
+  const heroRef = useRef(null);
+  const touch = useRef(null);
   useEffect(() => {
-    const fetchHeroImages = async () => {
-      try {
-        const response = await fetch(getDataUrl('heroImages.json'));
-        if (!response.ok) {
-          throw new Error('Failed to fetch hero images data');
-        }
-        const data = await response.json();
-        setHeroImages(data.images);
-        setLoading(false);
-      } catch (error) {
-        console.error('Error loading hero images:', error);
-        setLoading(false);
-      }
-    };
-
-    fetchHeroImages();
+    const controller = new AbortController();
+    fetch(getDataUrl('heroImages.json'), { signal: controller.signal })
+      .then(response => { if (!response.ok) throw new Error('Hero images unavailable'); return response.json(); })
+      .then(data => setImages((data.images || []).filter(image => isImagePath(image.path))))
+      .catch(error => { if (error.name !== 'AbortError') console.warn('Hero image data unavailable:', error); });
+    return () => controller.abort();
   }, []);
-
-  // 画像を切り替える関数
-  const transitionToImage = (index) => {
-    if (isTransitioning || index === currentImageIndex) return;
-    
-    setIsTransitioning(true);
-    setNextImageIndex(index);
-    setOverlayImage(heroImages[index]);
-    
-    // オーバーレイを表示（フェードイン開始）
-    setTimeout(() => {
-      setIsOverlayVisible(true);
-      
-      // フェードイン完了後の処理
-      setTimeout(() => {
-        // 現在の画像を更新
-        setCurrentImageIndex(index);
-        // オーバーレイを非表示
-        setIsOverlayVisible(false);
-        setIsTransitioning(false);
-      }, 1000); // フェードイン完了を待つ
-    }, 50);
-  };
-
-  // インジケーターのクリックハンドラー
-  const handleIndicatorClick = (index) => {
-    // 自動再生を一時停止
-    setAutoplay(false);
-    if (autoplayTimerRef.current) {
-      clearTimeout(autoplayTimerRef.current);
-    }
-    
-    // 選択した画像に切り替え
-    transitionToImage(index);
-    
-    // 10秒後に自動再生を再開
-    autoplayTimerRef.current = setTimeout(() => {
-      setAutoplay(true);
-    }, 10000);
-  };
-
-  // 画像を一定時間ごとに切り替え
   useEffect(() => {
-    if (heroImages.length <= 1 || loading || !autoplay || isTransitioning) return;
-
-    const interval = setInterval(() => {
-      // 次の画像インデックスを計算
-      const next = (currentImageIndex + 1) % heroImages.length;
-      transitionToImage(next);
-    }, 5000); // 5秒ごとに切り替え
-    
-    return () => clearInterval(interval);
-  }, [heroImages, currentImageIndex, loading, autoplay, isTransitioning]);
-
-  // クリーンアップ
-  useEffect(() => {
-    return () => {
-      if (autoplayTimerRef.current) {
-        clearTimeout(autoplayTimerRef.current);
-      }
-    };
+    const handle = () => setVisible(!document.hidden);
+    document.addEventListener('visibilitychange', handle);
+    const observer = new IntersectionObserver(entries => setInView(entries[0].isIntersecting));
+    if (heroRef.current) observer.observe(heroRef.current);
+    return () => { document.removeEventListener('visibilitychange', handle); observer.disconnect(); };
   }, []);
-
-  // タイトルテキストのスプリットアニメーション
+  const current = images[index];
   useEffect(() => {
-    if (!titleRef.current) return;
-    
-    const titleElement = titleRef.current;
-    // 名前の間にスペースが確実に入るように分割
-    const firstLastName = "TERUAKI TSUBOKURA";
-    const titleChars = firstLastName.split('');
-    
-    titleElement.innerHTML = '';
-    
-    titleChars.forEach((char, index) => {
-      const span = document.createElement('span');
-      span.innerText = char;
-      span.style.animationDelay = `${index * 0.05}s`;
-      span.classList.add('hero-title-char');
-      
-      if (char === ' ') {
-        span.classList.add('space');
-        // スペースに適切な幅を与えるためのスタイルを追加
-        span.style.display = 'inline-block';
-        span.style.width = '0.5em';
-      }
-      
-      titleElement.appendChild(span);
-    });
-
-    // 名前の単語が途中で改行されないようにするためのスタイル追加
-    const nameSpans = titleElement.querySelectorAll('.hero-title-char');
-    
-    // 「TERUAKI」と「TSUBOKURA」それぞれをグループ化するための要素を作成
-    const firstNameGroup = document.createElement('span');
-    firstNameGroup.classList.add('name-group');
-    firstNameGroup.style.whiteSpace = 'nowrap';
-    const lastNameGroup = document.createElement('span');
-    lastNameGroup.classList.add('name-group');
-    lastNameGroup.style.whiteSpace = 'nowrap';
-    
-    // 文字をグループに移動
-    let isFirstName = true;
-    nameSpans.forEach(span => {
-      if (span.classList.contains('space')) {
-        titleElement.appendChild(firstNameGroup);
-        titleElement.appendChild(span);
-        isFirstName = false;
-        return;
-      }
-      
-      if (isFirstName) {
-        firstNameGroup.appendChild(span);
-      } else {
-        lastNameGroup.appendChild(span);
-      }
-    });
-    
-    // 最後のグループを追加
-    if (lastNameGroup.childNodes.length > 0) {
-      titleElement.appendChild(lastNameGroup);
-    }
-  }, []);
-
-  // 現在の画像のパスを取得
-  const getCurrentImage = () => {
-    if (!heroImages.length) return null;
-    return heroImages[currentImageIndex];
-  };
-
-  const currentImage = getCurrentImage();
-
-  // 画像の向きに基づいたパララックスクラスを取得
-  const getParallaxClass = (image) => {
-    if (!image) return '';
-    return image.orientation === 'portrait' ? 'parallax-vertical' : 'parallax-horizontal';
-  };
+    if (reduceMotion || paused || focused || !visible || !inView || images.length < 2) return;
+    const timer = setTimeout(() => setIndex(i => (i + 1) % images.length), 5000);
+    return () => clearTimeout(timer);
+  }, [index, images.length, reduceMotion, paused, focused, visible, inView]);
+  useEffect(() => {
+    if (images.length < 2 || reduceMotion || paused || !visible || !inView) return;
+    const image = new Image();
+    image.src = getAssetPath(images[(index + 1) % images.length].path);
+  }, [images, index, reduceMotion, paused, visible, inView]);
+  const select = i => { if (!images.length) return; setIndex((i + images.length) % images.length); setPaused(true); };
 
   return (
-    <section className="hero">
+    <section className="hero" ref={heroRef}>
       <div className="hero-content">
         <div className="hero-text">
-          <motion.div className="hero-subtitle"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-          >
-            Media Artist / Creative Technologist
-          </motion.div>
-          
-          <h1 className="hero-title" ref={titleRef}>
-            TERUAKI TSUBOKURA
+          <div className="hero-subtitle">Media Artist / Creative Technologist</div>
+          <h1 className="hero-title" aria-label="TERUAKI TSUBOKURA">
+            {['TERUAKI', 'TSUBOKURA'].map((name, group) =>
+              <span className="name-group" key={name} aria-hidden="true">
+                {Array.from(name).map((char, i) => <span className="hero-title-char" key={i} style={{ animationDelay: reduceMotion ? '0s' : `${(group * 7 + i) * .035}s` }}>{char}</span>)}
+              </span>
+            )}
           </h1>
-          
-          <motion.p className="hero-description"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.8 }}
-          >
-            インタラクティブな映像演出やフィジカルセンシングを駆使し、
-            現実とデジタルの境界を曖昧にする体験を創造します。
-          </motion.p>
-          
-          <motion.div className="hero-buttons"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 1 }}
-          >
-            <Link to="/works" className="button primary"
-              onMouseEnter={() => setCursor('hover')}
-              onMouseLeave={resetCursor}
-            >
-              作品を見る
-            </Link>
-            <Link to="/contact" className="button secondary"
-              onMouseEnter={() => setCursor('hover')}
-              onMouseLeave={resetCursor}
-            >
-              お問い合わせ
-            </Link>
-          </motion.div>
+          <p className="hero-description">インタラクティブな映像演出やフィジカルセンシングを駆使し、現実とデジタルの境界を曖昧にする体験を創造します。</p>
+          <div className="hero-buttons">
+            <Link to="/works" className="button primary">作品を見る</Link>
+            <Link to="/contact" className="button secondary">お問い合わせ</Link>
+          </div>
         </div>
-        
-        <motion.div className="hero-image"
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8, delay: 0.5 }}
-        >
-          <div className="hero-image-inner">
-            {!loading && currentImage && (
-              <div className="hero-slider-container">
-                {/* 現在の画像（ベースレイヤー - 常に表示） */}
-                <div 
-                  className={`hero-slider-image base-layer ${getParallaxClass(currentImage)}`}
-                  style={{
-                    backgroundImage: `url(${getAssetPath(currentImage.path)})`,
-                    zIndex: 1
-                  }}
-                ></div>
-                
-                {/* オーバーレイレイヤー（常に存在するが、可視性を切り替え） */}
-                <div 
-                  className={`hero-slider-image overlay-layer ${overlayImage ? getParallaxClass(overlayImage) : ''}`}
-                  style={{
-                    backgroundImage: overlayImage ? `url(${getAssetPath(overlayImage.path)})` : 'none',
-                    opacity: isOverlayVisible ? 1 : 0,
-                    zIndex: 10,
-                    transition: 'opacity 1s ease'
-                  }}
-                ></div>
-              </div>
-            )}
-            
-            {/* ローディング中または画像がない場合のプレースホルダー */}
-            {(loading || !currentImage) && (
-              <div className="hero-image-placeholder"></div>
-            )}
-            
-            {/* 画像インジケーター */}
-            {!loading && heroImages.length > 0 && (
-              <div className="slider-indicators">
-                {heroImages.map((image, index) => (
-                  <div 
-                    key={image.id}
-                    className={`slider-indicator ${index === currentImageIndex ? 'active' : ''}`}
-                    onClick={() => handleIndicatorClick(index)}
-                    onMouseEnter={() => setCursor('hover')}
-                    onMouseLeave={resetCursor}
-                  ></div>
-                ))}
+        <div className="hero-image">
+          <div className="hero-image-inner"
+            onFocus={() => setFocused(true)}
+            onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false); }}
+            onTouchStart={event => { touch.current = event.changedTouches[0].clientX; }}
+            onTouchEnd={event => { if (touch.current != null && Math.abs(event.changedTouches[0].clientX - touch.current) > 45) select(index + (event.changedTouches[0].clientX < touch.current ? 1 : -1)); touch.current = null; }}
+          >
+            <div className="hero-slider-container">
+              <AnimatePresence initial={false}>
+                {current ? <motion.div key={current.id || current.path} className="hero-slider-image"
+                  initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+                  transition={{ duration: reduceMotion ? 0 : .7 }}>
+                  <WorkImage className="hero-slide-img" src={getAssetPath(current.path)} alt={current.alt || current.title || '作品'} fetchPriority={index === 0 ? 'high' : 'auto'} decoding="async" />
+                </motion.div> : <div className="hero-image-placeholder" aria-hidden="true" />}
+              </AnimatePresence>
+            </div>
+            {images.length > 1 && (
+              <div className="hero-slider-controls">
+                <div className="hero-slide-caption">{current?.title}</div>
+                <div className="slider-indicators" aria-label="作品スライド">
+                  <button type="button" className="slide-control" onClick={() => select(index - 1)} aria-label="前の作品">‹</button>
+                  {images.map((image, i) => <button type="button" key={image.id || image.path} className={`slider-indicator ${i === index ? 'active' : ''}`} onClick={() => select(i)} aria-label={image.title || `作品 ${i + 1}`} aria-pressed={i === index} />)}
+                  <button type="button" className="slide-control" onClick={() => select(index + 1)} aria-label="次の作品">›</button>
+                  {!reduceMotion && <button type="button" className="slide-control" onClick={() => { setPaused(p => !p); setFocused(false); }} aria-label={paused ? '自動再生を開始' : '自動再生を停止'} aria-pressed={paused}>{paused ? '▶' : 'Ⅱ'}</button>}
+                </div>
               </div>
             )}
           </div>
-        </motion.div>
+        </div>
       </div>
-      
-      <div className="hero-scroll-indicator">
-        <div className="scroll-text">SCROLL</div>
-        <i className="fa-solid fa-chevron-down scroll-arrow"></i>
-      </div>
+      <div className="hero-scroll-indicator" aria-hidden="true"><div className="scroll-text">SCROLL</div><i className="fa-solid fa-chevron-down scroll-arrow" /></div>
     </section>
   );
-};
-
-export default Hero;
+}

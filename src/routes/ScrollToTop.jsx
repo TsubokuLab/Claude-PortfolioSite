@@ -4,7 +4,6 @@ import { useLocation, useNavigationType } from 'react-router-dom';
 // ページ遷移時のスクロール位置を管理する
 // - リンクなどで新しいページを開いたとき（PUSH / REPLACE）は一番上から表示する
 // - ブラウザの戻る/進む（POP）では、そのページを離れたときの位置に戻す
-// また、Google Analyticsにページビューを送信する
 //
 // 一番上に戻す処理が効かないことがあった原因（スマホで多発）:
 // 1. html に scroll-behavior: smooth が付いているため window.scrollTo(0, 0) が
@@ -13,7 +12,7 @@ import { useLocation, useNavigationType } from 'react-router-dom';
 //    スマホのブラウザが scrollTo を無視・上書きすることがある
 // そのため、アニメーションなしで即座に移動し、ページが落ち着くまで少しの間だけ位置を保つ
 
-const STORAGE_KEY = 'scrollPositions';
+const STORAGE_KEY = 'scrollPositions-v2';
 const SETTLE_MS = 1000; // 新しいページで一番上を保つ時間
 const RESTORE_MS = 3000; // 戻ったページの位置復元を試みる時間
 const USER_INPUT_EVENTS = ['touchstart', 'wheel', 'mousedown', 'keydown'];
@@ -28,7 +27,7 @@ const loadPositions = () => {
 
 const savePositions = (positions) => {
   try {
-    sessionStorage.setItem(STORAGE_KEY, JSON.stringify(positions));
+    sessionStorage.setItem(STORAGE_KEY, JSON.stringify(Object.fromEntries(Object.entries(positions).slice(-150))));
   } catch {
     // 保存できない環境では復元しないだけ
   }
@@ -83,10 +82,13 @@ const holdScrollPosition = (y, durationMs) => {
 
 function ScrollToTop() {
   const location = useLocation();
-  const { pathname } = location;
   const navigationType = useNavigationType();
   const positionsRef = useRef(null);
-  const currentKeyRef = useRef(location.key);
+  // React Router uses the same default key for independent hard navigations.
+  // Include the URL so a direct visit cannot inherit another page's scroll.
+  const key = location.pathname + location.search + '|' + location.key;
+  const currentKeyRef = useRef(key);
+  const firstRef = useRef(true);
   const lastScrollYRef = useRef(0);
 
   if (positionsRef.current === null) {
@@ -123,41 +125,27 @@ function ScrollToTop() {
   // 画面が描かれる前にスクロール位置を決める
   useLayoutEffect(() => {
     // 離れるページの位置を保存（新しいページの描画で値が変わる前に、最後に記録した値を使う）
-    if (currentKeyRef.current !== location.key) {
+    if (currentKeyRef.current !== key) {
       positionsRef.current[currentKeyRef.current] = lastScrollYRef.current;
       savePositions(positionsRef.current);
     }
-    currentKeyRef.current = location.key;
+    currentKeyRef.current = key;
 
     // POPはブラウザの戻る/進むボタンによる遷移（再読み込みも含む）
-    if (navigationType === 'POP') {
-      const saved = positionsRef.current[location.key];
-      if (typeof saved === 'number') {
-        return holdScrollPosition(saved, RESTORE_MS);
-      }
-      return undefined;
+    const first = firstRef.current;
+    firstRef.current = false;
+    const hardNavigation = first && performance.getEntriesByType('navigation')[0]?.type === 'navigate';
+    if (navigationType === 'POP' && !hardNavigation) {
+      const saved = positionsRef.current[key];
+      if (typeof saved === 'number' && Number.isFinite(saved)) return holdScrollPosition(saved, RESTORE_MS);
     }
+    positionsRef.current[key] = 0;
+    lastScrollYRef.current = 0;
 
     // PUSH / REPLACE はリンクなどによる通常の遷移
     return holdScrollPosition(0, SETTLE_MS);
-  }, [location.key, navigationType]);
+  }, [key, navigationType]);
 
-  useEffect(() => {
-    // Google Analyticsにページビューを送信
-    if (typeof gtag === 'function') {
-      // 現在のページタイトルを取得
-      const pageTitle = document.title;
-      // 現在のフルパスを取得
-      const pagePath = window.location.pathname + window.location.search + window.location.hash;
-
-      // Google Analyticsにページビューを送信
-      gtag('event', 'page_view', {
-        page_title: pageTitle,
-        page_path: pagePath,
-        send_to: 'G-TFTH0DVE14'
-      });
-    }
-  }, [pathname, navigationType]);
 
   return null;
 }

@@ -1,46 +1,11 @@
 import React from 'react';
-import { motion } from 'framer-motion';
-import ContactForm from '../components/contact/ContactForm';
 import ScrollAnimation from '../components/animations/ScrollAnimation';
-import ParallaxEffect from '../components/animations/ParallaxEffect';
-import { useCursor } from '../context/CursorContext';
+import { socialLinks, getSocial } from '../utils/social';
 import './ContactPage.css';
 
 const ContactPage = () => {
-  const { setCursor, resetCursor } = useCursor();
 
-  const socialLinks = [
-    {
-      name: 'X',
-      url: 'https://x.com/kohack_v',
-      icon: 'fa-brands fa-x-twitter',
-      color: '#000000'
-    },
-    {
-      name: 'Instagram',
-      url: 'https://www.instagram.com/kohack_v/',
-      icon: 'fa-brands fa-instagram',
-      color: '#E1306C'
-    },
-    {
-      name: 'YouTube',
-      url: 'https://www.youtube.com/TeruakiTsubokura',
-      icon: 'fa-brands fa-youtube',
-      color: '#FF0000'
-    },
-    {
-      name: 'Facebook',
-      url: 'https://www.facebook.com/teruaki.tsubokura',
-      icon: 'fa-brands fa-facebook',
-      color: '#1877F2'
-    },
-    {
-      name: 'GitHub',
-      url: 'https://github.com/TsubokuLab',
-      icon: 'fa-brands fa-github',
-      color: '#333333'
-    }
-  ];
+  const contactLinks = socialLinks.filter(link => !link.customIcon);
 
   return (
     <div className="contact-page">
@@ -56,8 +21,12 @@ const ContactPage = () => {
         <div className="contact-content">
           <div className="contact-form-section">
             <ScrollAnimation type="fadeUp" delay={0.2}>
-              <h2 className="section-title">お問い合わせフォーム</h2>
-              <ContactForm />
+              <h2 className="section-title">お問い合わせ</h2>
+              <p className="contact-status">現在、お問い合わせフォームは停止しています。XまたはInstagramのダイレクトメッセージからご連絡ください。</p>
+              <div className="contact-direct-links">
+                <a className="button primary" href={getSocial('X')} target="_blank" rel="noopener noreferrer">Xで連絡する ↗</a>
+                <a className="button secondary" href={getSocial('Instagram')} target="_blank" rel="noopener noreferrer">Instagramで連絡する ↗</a>
+              </div>
             </ScrollAnimation>
           </div>
 
@@ -80,16 +49,14 @@ const ContactPage = () => {
               <div className="social-links">
                 <h3>SNS</h3>
                 <div className="social-icons">
-                  {socialLinks.map(social => (
+                  {contactLinks.map(social => (
                     <a 
                       key={social.name}
                       href={social.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="social-card"
+                      className="social-icon"
                       style={{ '--social-color': social.color }}
-                      onMouseEnter={() => setCursor('hover')}
-                      onMouseLeave={resetCursor}
                     >
                       <i className={social.icon}></i>
                       <span className="social-icon-name">{social.name}</span>
