@@ -1,0 +1,1 @@
+import{r as n,j as i,t as u}from"./index-D62Zhgtl.js";function m({src:e,alt:t,className:a="",...o}){const[r,s]=n.useState(null),l=!e||e===r;return i.jsx("img",{...o,src:l?u("images/placeholder.svg"):e,className:a,alt:t,onError:()=>s(e)})}export{m as W};

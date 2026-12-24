@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://teruaki-tsubokura.com/sitemap.xml
