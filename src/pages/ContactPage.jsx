@@ -58,7 +58,7 @@ const ContactPage = () => {
                       className="social-icon"
                       style={{ '--social-color': social.color }}
                     >
-                      <i className={social.icon}></i>
+                      <i className={`fa-brands ${social.icon}`} aria-hidden="true"></i>
                       <span className="social-icon-name">{social.name}</span>
                     </a>
                   ))}
