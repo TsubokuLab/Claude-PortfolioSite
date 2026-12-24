@@ -1,12 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import ScrollAnimation from '../components/animations/ScrollAnimation';
-import { useCursor } from '../context/CursorContext';
 import { getAssetPath } from '../utils/paths';
 import { fetchSkills } from '../utils/api';
 import './ProfilePage.css';
 
 const ProfilePage = () => {
-  const { setCursor, resetCursor } = useCursor();
   const [skills, setSkills] = useState([]);
   const [loading, setLoading] = useState(true);
 
@@ -17,6 +15,9 @@ const ProfilePage = () => {
       if (cancelled) return;
       setSkills(Array.isArray(data) ? data : []);
       setLoading(false);
+    }).catch(error => {
+      console.error('Failed to load skills:', error);
+      if (!cancelled) setLoading(false);
     });
     return () => { cancelled = true; };
   }, []);
@@ -82,8 +83,6 @@ const ProfilePage = () => {
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="social-card"
-                onMouseEnter={() => setCursor('hover')}
-                onMouseLeave={resetCursor}
               >
                 <div className="social-icon" style={{ backgroundColor: 'rgba(0, 0, 0, 0.1)' }}>
                   <i className="fa-brands fa-x-twitter"></i>
@@ -99,8 +98,6 @@ const ProfilePage = () => {
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="social-card"
-                onMouseEnter={() => setCursor('hover')}
-                onMouseLeave={resetCursor}
               >
                 <div className="social-icon" style={{ backgroundColor: 'rgba(225, 48, 108, 0.1)' }}>
                   <i className="fa-brands fa-instagram"></i>
@@ -116,8 +113,6 @@ const ProfilePage = () => {
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="social-card"
-                onMouseEnter={() => setCursor('hover')}
-                onMouseLeave={resetCursor}
               >
                 <div className="social-icon" style={{ backgroundColor: 'rgba(255, 0, 0, 0.1)' }}>
                   <i className="fa-brands fa-youtube"></i>
@@ -133,8 +128,6 @@ const ProfilePage = () => {
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="social-card"
-                onMouseEnter={() => setCursor('hover')}
-                onMouseLeave={resetCursor}
               >
                 <div className="social-icon" style={{ backgroundColor: 'rgba(24, 119, 242, 0.1)' }}>
                   <i className="fa-brands fa-facebook"></i>
@@ -150,8 +143,6 @@ const ProfilePage = () => {
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="social-card"
-                onMouseEnter={() => setCursor('hover')}
-                onMouseLeave={resetCursor}
               >
                 <div className="social-icon" style={{ backgroundColor: 'rgba(51, 51, 51, 0.1)' }}>
                   <i className="fa-brands fa-github"></i>
@@ -167,8 +158,6 @@ const ProfilePage = () => {
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="social-card"
-                onMouseEnter={() => setCursor('hover')}
-                onMouseLeave={resetCursor}
               >
                 <div className="social-icon" style={{ backgroundColor: 'rgba(252, 77, 80, 0.1)' }}>
                   <i className="fa-solid fa-store"></i>
@@ -184,8 +173,6 @@ const ProfilePage = () => {
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="social-card"
-                onMouseEnter={() => setCursor('hover')}
-                onMouseLeave={resetCursor}
               >
                 <div className="social-icon" style={{ backgroundColor: 'rgba(249, 101, 128, 0.1)' }}>
                   <i className="fa-solid fa-gift"></i>
@@ -228,8 +215,6 @@ const ProfilePage = () => {
                       <ScrollAnimation key={skill.name} type="fadeUp" delay={(categoryIndex * 0.1) + (skillIndex * 0.05)}>
                         <div 
                           className="skill-card"
-                          onMouseEnter={() => setCursor('hover')}
-                          onMouseLeave={resetCursor}
                         >
                           <h4 className="skill-card-title">{skill.name}</h4>
                           <p className="skill-card-description">{skill.description}</p>

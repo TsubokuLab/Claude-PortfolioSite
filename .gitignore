@@ -150,3 +150,7 @@ dist
 .yarn/build-state.yml
 .yarn/install-state.gz
 .pnp.*
+
+# Frontend build variables must not contain secrets. Keep environment files local.
+.env.*
+!.env.example

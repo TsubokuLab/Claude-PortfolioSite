@@ -1,5 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { fetchActivities, fetchTags } from '../../utils/api';
+import { validateActivity } from '../../utils/validation';
+import { ErrorState } from '../../components/ui/DataState';
+import useUnsavedChanges from '../../hooks/useUnsavedChanges';
 import AdminLayout from './AdminLayout';
 import MultiTagSelect from './MultiTagSelect';
 import './ActivityAdmin.css';
@@ -11,50 +14,32 @@ const ActivityAdmin = () => {
   const [showJsonPreview, setShowJsonPreview] = useState(false);
   const [importingFile, setImportingFile] = useState(false);
   const [availableTags, setAvailableTags] = useState([]);
-
-  // タグ設定を読み込み
-  useEffect(() => {
-    const loadTags = async () => {
-      try {
-        const tagsData = await fetchTags();
-        setAvailableTags(tagsData.activityTags || []);
-      } catch (error) {
-        console.error('Failed to load tags:', error);
-      }
-    };
-    loadTags();
-  }, []);
+  const [loadError, setLoadError] = useState(false);
+  const [dirty, setDirty] = useState(false);
+  useUnsavedChanges(dirty);
 
   useEffect(() => {
-    const loadActivities = async () => {
-      const data = await fetchActivities();
-      
-      // データ構造の正規化（後方互換性のため）
-      const normalizedData = data.map(activity => ({
-        ...activity,
-        // 'category' フィールドを 'type' に統一したうえで、配列形式に正規化する
-        type: Array.isArray(activity.type || activity.category)
-          ? (activity.type || activity.category)
-          : typeof (activity.type || activity.category) === 'string'
-            ? (activity.type || activity.category).split(/[,\s]+/).filter(t => t.trim())
-            : ['exhibition']
-      }));
-      
-      // 日付順（新しい順）でソート
-      const sortedData = normalizedData.sort((a, b) => new Date(b.date) - new Date(a.date));
-      setActivities(sortedData);
-      setLoading(false);
-    };
-    loadActivities();
+    let active = true;
+    Promise.all([fetchActivities(), fetchTags()]).then(([data, tags]) => {
+      if (!active) return;
+      setAvailableTags(tags.activityTags);
+      setActivities(data.map(activity => ({ ...activity,
+        type: Array.isArray(activity.type) ? activity.type : [activity.type],
+      })));
+    }).catch(error => {
+      console.error('Failed to load activities:', error);
+      if (active) setLoadError(true);
+    }).finally(() => { if (active) setLoading(false); });
+    return () => { active = false; };
   }, []);
 
   // 新規アクティビティの雛形
   const createNewActivity = () => {
     const newActivity = {
-      id: Date.now().toString(),
+      id: crypto.randomUUID(),
       title: '',
       date: new Date().toISOString().split('T')[0],
-      type: ['exhibition'], // 配列形式でデフォルト値
+      type: availableTags[0] ? [availableTags[0].id] : [],
       description: '',
       venue: '',
       venue_url: '',
@@ -73,6 +58,8 @@ const ActivityAdmin = () => {
         : [updatedActivity.type || 'exhibition']
     };
 
+    try { validateActivity(normalizedActivity, availableTags); } catch (error) { alert(error.message); return; }
+    setDirty(true);
     if (activities.find(a => a.id === normalizedActivity.id)) {
       // 既存アクティビティの更新
       const updatedActivities = activities.map(a => 
@@ -94,7 +81,7 @@ const ActivityAdmin = () => {
   // アクティビティの削除
   const deleteActivity = (id) => {
     if (window.confirm('このアクティビティを削除しますか？')) {
-      setActivities(activities.filter(a => a.id !== id));
+      setActivities(activities.filter(a => a.id !== id)); setDirty(true);
     }
   };
 
@@ -104,7 +91,7 @@ const ActivityAdmin = () => {
     const timelineData = convertToTimelineFormat(activities);
     const jsonString = JSON.stringify(timelineData, null, 2);
     navigator.clipboard.writeText(jsonString).then(() => {
-      alert('timeline.json形式でクリップボードにコピーしました');
+      alert('timeline.json形式でクリップボードにコピーしました'); setDirty(false);
     }).catch(() => {
       alert('コピーに失敗しました');
     });
@@ -123,27 +110,20 @@ const ActivityAdmin = () => {
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
-    URL.revokeObjectURL(url);
+    URL.revokeObjectURL(url); setDirty(false);
   };
 
   // timeline.json形式への変換
   const convertToTimelineFormat = (activities) => {
     const grouped = activities.reduce((acc, activity) => {
-      const year = new Date(activity.date).getFullYear();
+      const year = Number(activity.date.slice(0, 4));
       if (!acc[year]) {
         acc[year] = [];
       }
       
       // ActivityPageと同じ形式に変換（typeは配列形式で保持）
-      const event = {
-        date: activity.date,
-        type: Array.isArray(activity.type) ? activity.type : [activity.type],
-        title: activity.title,
-        ...(activity.description && { description: activity.description }),
-        ...(activity.url && { url: activity.url }),
-        ...(activity.venue && { venue: activity.venue }),
-        ...(activity.venue_url && { venue_url: activity.venue_url })
-      };
+      const event = { ...activity, type: Array.isArray(activity.type) ? activity.type : [activity.type] };
+      delete event.category;
       
       acc[year].push(event);
       return acc;
@@ -162,7 +142,7 @@ const ActivityAdmin = () => {
     const file = event.target.files[0];
     if (!file) return;
     
-    if (file.type !== 'application/json') {
+    if (!/\.json$/i.test(file.name) || file.size > 10 * 1024 * 1024) {
       alert('適切なJSONファイルを選択してください。');
       return;
     }
@@ -173,64 +153,27 @@ const ActivityAdmin = () => {
     reader.onload = (e) => {
       try {
         const jsonData = JSON.parse(e.target.result);
-        let importActivities = [];
-
-        // timeline.json形式かactivity配列形式かを判定
-        if (Array.isArray(jsonData) && jsonData[0]?.events) {
-          // timeline.json形式の場合
-          jsonData.forEach(yearData => {
-            yearData.events.forEach((event, index) => {
-              const activity = {
-                id: event.id || `${yearData.year}-${index}-${Date.now()}`,
-                title: event.title,
-                date: event.date,
-                type: Array.isArray(event.type) ? event.type : [event.type || 'exhibition'],
-                description: event.description || '',
-                venue: event.venue || '',
-                venue_url: event.venue_url || '',
-                url: event.url || ''
-              };
-              importActivities.push(activity);
-            });
-          });
-        } else if (Array.isArray(jsonData)) {
-          // activity配列形式の場合
-          importActivities = jsonData.map((activity, index) => ({
-            id: activity.id || Date.now().toString() + index,
-            title: activity.title || '',
-            date: activity.date || new Date().toISOString().split('T')[0],
-            type: Array.isArray(activity.type || activity.category) 
-              ? (activity.type || activity.category)
-              : typeof (activity.type || activity.category) === 'string'
-                ? (activity.type || activity.category).split(/[,\s]+/).filter(t => t.trim())
-                : ['exhibition'],
-            description: activity.description || '',
-            venue: activity.venue || '',
-            venue_url: activity.venue_url || '',
-            url: activity.url || ''
-          }));
-        } else {
-          throw new Error('サポートされていないデータ形式です。');
-        }
-        
-        // 必須フィールドのチェック
-        const validActivities = importActivities.filter(activity => {
-          if (!activity.title || !activity.date) {
-            console.warn('titleとdateが必須です:', activity);
-            return false;
-          }
-          return true;
+        if (!Array.isArray(jsonData)) throw new Error('活動データは配列である必要があります。');
+        const entries = jsonData[0]?.events ? jsonData.flatMap(group => {
+          if (!Array.isArray(group.events)) throw new Error('イベント配列が不正です。');
+          return group.events;
+        }) : jsonData;
+        const ids = new Set();
+        const validActivities = entries.map(event => {
+          const raw = event.type || event.category;
+          const activity = { ...event, id: event.id || crypto.randomUUID(),
+            type: Array.isArray(raw) ? raw : typeof raw === 'string' ? raw.split(/[,\s]+/).filter(Boolean) : [] };
+          validateActivity(activity, availableTags);
+          if (ids.has(activity.id)) throw new Error('同じ活動IDが複数あります。');
+          ids.add(activity.id);
+          return activity;
         });
-        
-        if (validActivities.length === 0) {
-          throw new Error('有効なActivityデータが見つかりませんでした。');
-        }
         
         // 日付順でソート
         const sortedActivities = validActivities.sort((a, b) => new Date(b.date) - new Date(a.date));
         
         if (window.confirm(`${sortedActivities.length}件のActivityデータをインポートします。\\n現在のデータが置き換えられますがよろしいですか？`)) {
-          setActivities(sortedActivities);
+          setActivities(sortedActivities); setDirty(true);
           alert('正常にインポートされました。');
         }
       } catch (error) {
@@ -256,6 +199,7 @@ const ActivityAdmin = () => {
     return tag ? tag.label : tagId;
   };
 
+  if (loadError) return <AdminLayout><ErrorState message="活動またはタグの読み込みに失敗しました。保存を停止しています。" /></AdminLayout>;
   if (loading) {
     return (
       <AdminLayout>
@@ -271,7 +215,7 @@ const ActivityAdmin = () => {
     <AdminLayout>
       <div className="activity-admin">
         <div className="admin-header-section">
-          <h1>Activity管理</h1>
+          <h1>Activity管理</h1>{dirty && <p role="status">未出力の変更があります。JSONを保存してください。</p>}
           <div className="admin-actions">
             <button onClick={createNewActivity} className="btn btn-primary">
               新規アクティビティ追加

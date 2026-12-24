@@ -1,32 +1,10 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { useCursor } from '../../context/CursorContext';
+import { socialLinks } from '../../utils/social';
 import './Footer.css';
 
 const Footer = () => {
-  const { setCursor, resetCursor } = useCursor();
   
-  const socialLinks = [
-    { name: 'X', url: 'https://x.com/kohack_v', icon: 'fa-x-twitter' },
-    { name: 'Instagram', url: 'https://www.instagram.com/kohack_v/', icon: 'fa-instagram' },
-    { name: 'YouTube', url: 'https://www.youtube.com/TeruakiTsubokura', icon: 'fa-youtube' },
-    { name: 'Facebook', url: 'https://www.facebook.com/teruaki.tsubokura', icon: 'fa-facebook' },
-    { name: 'GitHub', url: 'https://github.com/TsubokuLab', icon: 'fa-github' },
-    { 
-      name: 'BOOTH', 
-      url: 'https://tsubokulab.booth.pm/', 
-      icon: 'fa-store',
-      customIcon: true,
-      customClass: 'booth-icon'
-    },
-    { 
-      name: 'FANBOX', 
-      url: 'https://tsubokulab.fanbox.cc/', 
-      icon: 'fa-gift',
-      customIcon: true,
-      customClass: 'fanbox-icon'
-    },
-  ];
 
   return (
     <footer className="footer">
@@ -46,26 +24,13 @@ const Footer = () => {
                 <li>
                   <Link 
                     to="/" 
-                    onMouseEnter={() => setCursor('hover')} 
-                    onMouseLeave={resetCursor}
                   >
                     HOME
                   </Link>
                 </li>
                 <li>
                   <Link 
-                    to="/about"
-                    onMouseEnter={() => setCursor('hover')} 
-                    onMouseLeave={resetCursor}
-                  >
-                    ABOUT
-                  </Link>
-                </li>
-                <li>
-                  <Link 
                     to="/profile"
-                    onMouseEnter={() => setCursor('hover')} 
-                    onMouseLeave={resetCursor}
                   >
                     PROFILE
                   </Link>
@@ -73,8 +38,6 @@ const Footer = () => {
                 <li>
                   <Link 
                     to="/works"
-                    onMouseEnter={() => setCursor('hover')} 
-                    onMouseLeave={resetCursor}
                   >
                     WORKS
                   </Link>
@@ -82,8 +45,6 @@ const Footer = () => {
                 <li>
                   <Link 
                     to="/activity"
-                    onMouseEnter={() => setCursor('hover')} 
-                    onMouseLeave={resetCursor}
                   >
                     ACTIVITY
                   </Link>
@@ -91,8 +52,6 @@ const Footer = () => {
                 <li>
                   <Link 
                     to="/contact"
-                    onMouseEnter={() => setCursor('hover')} 
-                    onMouseLeave={resetCursor}
                   >
                     CONTACT
                   </Link>
@@ -109,8 +68,6 @@ const Footer = () => {
                       href={link.url} 
                       target="_blank" 
                       rel="noopener noreferrer"
-                      onMouseEnter={() => setCursor('hover')} 
-                      onMouseLeave={resetCursor}
                     >
                       {link.customIcon ? (
                         <i className={`fa-solid ${link.icon}`}></i>

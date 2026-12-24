@@ -1,36 +1,44 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import ScrollAnimation from '../components/animations/ScrollAnimation';
-import { useCursor } from '../context/CursorContext';
 import { fetchTimeline, fetchTags } from '../utils/api';
 import { formatDate } from '../utils/helpers';
+import { getSocial } from '../utils/social';
+import { safeExternalUrl } from '../utils/validation';
+import { ErrorState } from '../components/ui/DataState';
 import './ActivityPage.css';
 
 const ActivityPage = () => {
-  const { setCursor, resetCursor } = useCursor();
   const [timeline, setTimeline] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
+  const [retry, setRetry] = useState(0);
   const [filter, setFilter] = useState('all'); // フィルター: all, exhibition, award, media
   const [activityTags, setActivityTags] = useState([]);
 
   // タグ設定とタイムラインデータを読み込み
   useEffect(() => {
+    let active = true;
     const loadData = async () => {
+      setLoading(true); setError(false);
       try {
         const [timelineData, tagsData] = await Promise.all([
           fetchTimeline(),
           fetchTags()
         ]);
+        if (!active) return;
         setTimeline(timelineData);
         setActivityTags(tagsData.activityTags || []);
       } catch (error) {
         console.error('Failed to load data:', error);
+        if (active) setError(true);
       } finally {
-        setLoading(false);
+        if (active) setLoading(false);
       }
     };
     loadData();
-  }, []);
+    return () => { active = false; };
+  }, [retry]);
 
   // タグIDからラベルを取得
   const getActivityTagLabel = (tagId) => {
@@ -65,6 +73,7 @@ const ActivityPage = () => {
     setFilter(newFilter);
   };
 
+  if (error) return <ErrorState onRetry={() => setRetry(n => n + 1)} />;
   if (loading) {
     return (
       <div className="loading-container">
@@ -89,9 +98,7 @@ const ActivityPage = () => {
           <div className="activity-filters">
             <button
               className={`filter-button ${filter === 'all' ? 'active' : ''}`}
-              onClick={() => handleFilterChange('all')}
-              onMouseEnter={() => setCursor('hover')}
-              onMouseLeave={resetCursor}
+              onClick={() => handleFilterChange('all')} aria-pressed={filter === 'all'}
             >
               すべて
             </button>
@@ -100,9 +107,7 @@ const ActivityPage = () => {
                 <button
                   key={tag.id}
                   className={`filter-button ${filter === tag.id ? 'active' : ''}`}
-                  onClick={() => handleFilterChange(tag.id)}
-                  onMouseEnter={() => setCursor('hover')}
-                  onMouseLeave={resetCursor}
+                  onClick={() => handleFilterChange(tag.id)} aria-pressed={filter === tag.id}
                   style={{
                     '--tag-color': tag.color,
                     '--tag-bg': `${tag.color}15`
@@ -118,7 +123,7 @@ const ActivityPage = () => {
         {/* タイムライン */}
         <div className="activity-timeline">
           {filteredTimeline.length > 0 ? (
-            filteredTimeline.map((yearData, yearIndex) => (
+            filteredTimeline.map(yearData => (
               <ScrollAnimation 
                 key={yearData.year} 
                 type="fadeUp" 
@@ -157,15 +162,12 @@ const ActivityPage = () => {
                             );
                           })}
                         </div>
-                        {/* Debug: {JSON.stringify({url: event.url})} */}
-                        {event.url ? (
+                        {safeExternalUrl(event.url) ? (
                           <h3 className="event-title">
                           <a 
-                              href={event.url} 
+                              href={safeExternalUrl(event.url)}
                                   target="_blank" 
                                   rel="noopener noreferrer"
-                                  onMouseEnter={() => setCursor('hover')}
-                                  onMouseLeave={resetCursor}
                                 >
                                   {event.title}
                                 </a>
@@ -175,14 +177,11 @@ const ActivityPage = () => {
                             )}
                             {event.venue && (
                               <div className="event-venue">
-                                {/* Debug: {JSON.stringify({venue_url: event.venue_url})} */}
-                                {event.venue_url ? (
+                                {safeExternalUrl(event.venue_url) ? (
                                   <a 
-                                    href={event.venue_url} 
+                                    href={safeExternalUrl(event.venue_url)}
                                     target="_blank" 
                                     rel="noopener noreferrer"
-                                    onMouseEnter={() => setCursor('hover')}
-                                    onMouseLeave={resetCursor}
                                   >
                                     {event.venue}
                                   </a>
@@ -272,22 +271,18 @@ const ActivityPage = () => {
               </p>
               <div className="social-links">
                 <a 
-                  href="https://twitter.com/" 
+                  href={getSocial('X')}
                   target="_blank" 
                   rel="noopener noreferrer"
                   className="social-link"
-                  onMouseEnter={() => setCursor('hover')}
-                  onMouseLeave={resetCursor}
                 >
-                  Twitter
+                  X
                 </a>
                 <a 
-                  href="https://instagram.com/" 
+                  href={getSocial('Instagram')}
                   target="_blank" 
                   rel="noopener noreferrer"
                   className="social-link"
-                  onMouseEnter={() => setCursor('hover')}
-                  onMouseLeave={resetCursor}
                 >
                   Instagram
                 </a>

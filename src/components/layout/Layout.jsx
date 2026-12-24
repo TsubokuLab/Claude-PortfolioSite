@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Outlet, useLocation, useNavigate } from 'react-router-dom';
+import { Outlet, useLocation } from 'react-router-dom';
 import Header from './Header';
 import Footer from './Footer';
 import './Layout.css';
@@ -17,9 +17,8 @@ const Layout = () => {
     // （ここでも戻すと、ブラウザの戻るで一覧の位置が失われるため）
 
     // ページ表示直後にフェードイン
-    setTimeout(() => {
-      setTransitionStage('fadeIn');
-    }, 50);
+    const timer = setTimeout(() => setTransitionStage('fadeIn'), 50);
+    return () => clearTimeout(timer);
   }, [location.pathname]);
 
   return (

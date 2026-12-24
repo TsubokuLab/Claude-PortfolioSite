@@ -1,5 +1,5 @@
 /* イベント種別カラー（セマンティックカラー） */
-:root {
+:where(.activity-page) :root {
   --color-exhibition: #33cc66;
   --color-award: #ff9933;
   --color-media: #9966cc;
@@ -11,13 +11,13 @@
   padding: 4rem 0 6rem;
 }
 
-.page-title {
+:where(.activity-page) .page-title {
   text-align: center;
   font-size: 3.5rem;
   margin-bottom: 1rem;
 }
 
-.page-description {
+:where(.activity-page) .page-description {
   text-align: center;
   color: var(--text-secondary);
   max-width: 700px;
@@ -27,7 +27,7 @@
 }
 
 /* フィルターコントロール */
-.activity-filters {
+:where(.activity-page) .activity-filters {
   display: flex;
   justify-content: center;
   gap: 1rem;
@@ -35,7 +35,7 @@
   flex-wrap: wrap;
 }
 
-.filter-button {
+:where(.activity-page) .filter-button {
   padding: 0.8rem 1.5rem;
   border: 1px solid var(--border);
   border-radius: var(--radius-full);
@@ -46,30 +46,30 @@
   transition: all 0.3s ease;
 }
 
-.filter-button:hover {
+:where(.activity-page) .filter-button:hover {
   border-color: var(--tag-color, var(--accent));
   color: var(--tag-color, var(--accent));
   background-color: var(--tag-bg, rgba(var(--accent-rgb), 0.1));
 }
 
-.filter-button.active {
+:where(.activity-page) .filter-button.active {
   background-color: var(--tag-color, var(--accent));
   color: white;
   border-color: var(--tag-color, var(--accent));
 }
 
 /* タイムライン */
-.activity-timeline {
+:where(.activity-page) .activity-timeline {
   max-width: 900px;
   margin: 0 auto 5rem;
 }
 
-.timeline-year {
+:where(.activity-page) .timeline-year {
   margin-bottom: 3rem;
   position: relative;
 }
 
-.year-marker {
+:where(.activity-page) .year-marker {
   background-color: var(--accent);
   color: white;
   font-size: 1.5rem;
@@ -82,14 +82,14 @@
   z-index: 2;
 }
 
-.year-events {
+:where(.activity-page) .year-events {
   position: relative;
   padding-left: 2rem;
   border-left: 2px solid var(--accent);
   margin-left: 2rem;
 }
 
-.event-item {
+:where(.activity-page) .event-item {
   margin-bottom: 2.5rem;
   position: relative;
   padding-left: 2rem;
@@ -99,12 +99,12 @@
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.event-item:hover {
+:where(.activity-page) .event-item:hover {
   transform: translateY(-5px);
   box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
 }
 
-.event-item::before {
+:where(.activity-page) .event-item::before {
   content: '';
   position: absolute;
   left: -2.125rem;
@@ -117,19 +117,19 @@
   z-index: 1;
 }
 
-.event-item.exhibition::before {
+:where(.activity-page) .event-item.exhibition::before {
   background-color: var(--color-exhibition);
 }
 
-.event-item.award::before {
+:where(.activity-page) .event-item.award::before {
   background-color: var(--color-award);
 }
 
-.event-item.media::before {
+:where(.activity-page) .event-item.media::before {
   background-color: var(--color-media);
 }
 
-.event-date {
+:where(.activity-page) .event-date {
   font-size: 0.9rem;
   color: var(--text-secondary);
   margin-bottom: 0.5rem;
@@ -137,19 +137,19 @@
   padding-right: 1.5rem;
 }
 
-.event-content {
+:where(.activity-page) .event-content {
   padding-bottom: 1.5rem;
   padding-right: 1.5rem;
 }
 
-.event-type-badges {
+:where(.activity-page) .event-type-badges {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
   margin-bottom: 0.8rem;
 }
 
-.event-type-badge {
+:where(.activity-page) .event-type-badge {
   display: inline-block;
   padding: 0.3rem 0.8rem;
   border-radius: var(--radius-full);
@@ -157,78 +157,78 @@
   font-weight: 500;
 }
 
-.event-type-badge.exhibition {
+:where(.activity-page) .event-type-badge.exhibition {
   background-color: rgba(51, 204, 102, 0.12);
   color: var(--color-exhibition);
 }
 
-.event-type-badge.award {
+:where(.activity-page) .event-type-badge.award {
   background-color: rgba(255, 153, 51, 0.12);
   color: var(--color-award);
 }
 
-.event-type-badge.media {
+:where(.activity-page) .event-type-badge.media {
   background-color: rgba(153, 102, 204, 0.12);
   color: var(--color-media);
 }
 
-.event-type-badge.works {
+:where(.activity-page) .event-type-badge.works {
   background-color: rgba(51, 153, 255, 0.12);
   color: var(--color-works);
 }
 
-.event-type-badge.workshop {
+:where(.activity-page) .event-type-badge.workshop {
   background-color: rgba(255, 102, 102, 0.12);
   color: var(--color-workshop);
 }
 
-.event-type-badge.performance {
+:where(.activity-page) .event-type-badge.performance {
   background-color: rgba(255, 51, 204, 0.1);
   color: #ff33cc;
 }
 
-.event-type-badge.collaboration {
+:where(.activity-page) .event-type-badge.collaboration {
   background-color: rgba(255, 204, 51, 0.1);
   color: #ffcc33;
 }
 
-.event-type-badge.vj {
+:where(.activity-page) .event-type-badge.vj {
   background-color: rgba(255, 204, 0, 0.1);
   color: #ffcc00;
 }
 
-.event-title {
+:where(.activity-page) .event-title {
   font-size: 1.1rem;
   line-height: 1.4;
   margin-bottom: 0.5rem;
 }
 
-.event-title a {
+:where(.activity-page) .event-title a {
   color: var(--text);
   text-decoration: none;
   transition: color 0.3s ease;
 }
 
-.event-title a:hover {
+:where(.activity-page) .event-title a:hover {
   color: var(--accent);
 }
 
-.event-venue {
+:where(.activity-page) .event-venue {
   font-size: 0.9rem;
   color: var(--text-secondary);
 }
 
-.event-venue a {
+:where(.activity-page) .event-venue a {
   color: var(--text-secondary);
   text-decoration: none;
   transition: color 0.3s ease;
 }
 
-.event-venue a:hover {
+:where(.activity-page) .event-venue a:hover {
   color: var(--accent);
 }
 
-.no-events {
+:where(.activity-page) .no-events {
   text-align: center;
   padding: 3rem;
   background-color: var(--card-bg);
@@ -237,18 +237,18 @@
 }
 
 /* 主な展示場所 */
-.exhibition-venues {
+:where(.activity-page) .exhibition-venues {
   margin-bottom: 5rem;
 }
 
-.section-title {
+:where(.activity-page) .section-title {
   font-size: 2.5rem;
   margin-bottom: 3rem;
   text-align: center;
   position: relative;
 }
 
-.section-title::after {
+:where(.activity-page) .section-title::after {
   content: '';
   position: absolute;
   bottom: -10px;
@@ -259,13 +259,13 @@
   background-color: var(--accent);
 }
 
-.venues-grid {
+:where(.activity-page) .venues-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
   gap: 2rem;
 }
 
-.venue-item {
+:where(.activity-page) .venue-item {
   background-color: var(--card-bg);
   border-radius: var(--radius-lg);
   padding: 2rem;
@@ -273,52 +273,52 @@
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.venue-item:hover {
+:where(.activity-page) .venue-item:hover {
   transform: translateY(-10px);
   box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
 }
 
-.venue-name {
+:where(.activity-page) .venue-name {
   font-size: 1.3rem;
   margin-bottom: 0.5rem;
   color: var(--accent);
 }
 
-.venue-location {
+:where(.activity-page) .venue-location {
   font-size: 0.9rem;
   color: var(--text-secondary);
   margin-bottom: 1rem;
 }
 
-.venue-description {
+:where(.activity-page) .venue-description {
   font-size: 1rem;
   line-height: 1.6;
   color: var(--text);
 }
 
 /* 今後の予定 */
-.upcoming-events {
+:where(.activity-page) .upcoming-events {
   text-align: center;
 }
 
-.upcoming-content {
+:where(.activity-page) .upcoming-content {
   max-width: 600px;
   margin: 0 auto;
 }
 
-.upcoming-info {
+:where(.activity-page) .upcoming-info {
   font-size: 1.1rem;
   line-height: 1.7;
   margin-bottom: 2rem;
 }
 
-.social-links {
+:where(.activity-page) .social-links {
   display: flex;
   justify-content: center;
   gap: 2rem;
 }
 
-.social-link {
+:where(.activity-page) .social-link {
   display: inline-block;
   padding: 1rem 2rem;
   background-color: var(--card-bg);
@@ -330,14 +330,14 @@
   color: var(--text);
 }
 
-.social-link:hover {
+:where(.activity-page) .social-link:hover {
   transform: translateY(-5px);
   box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
   color: var(--accent);
 }
 
 /* ローディング */
-.loading-container {
+:where(.activity-page) .loading-container {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -346,7 +346,7 @@
   gap: 1rem;
 }
 
-.loading-spinner {
+:where(.activity-page) .loading-spinner {
   width: 40px;
   height: 40px;
   border: 3px solid rgba(var(--accent-rgb), 0.3);
@@ -363,44 +363,44 @@
 
 /* タブレット対応 */
 @media (max-width: 1024px) {
-  .activity-timeline {
+  :where(.activity-page) .activity-timeline {
     max-width: 100%;
   }
 
-  .venues-grid {
+  :where(.activity-page) .venues-grid {
     grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
   }
 }
 
 /* モバイル対応 */
 @media (max-width: 768px) {
-  .page-title {
+  :where(.activity-page) .page-title {
     font-size: 2.5rem;
   }
 
-  .year-events {
+  :where(.activity-page) .year-events {
     padding-left: 1rem;
     margin-left: 1rem;
   }
 
-  .event-item {
+  :where(.activity-page) .event-item {
     padding-left: 1rem;
   }
 
-  .event-item::before {
+  :where(.activity-page) .event-item::before {
     left: -1.625rem;
   }
 
-  .event-date,
-  .event-content {
+  :where(.activity-page) .event-date,
+  :where(.activity-page) .event-content {
     padding-right: 1rem;
   }
 
-  .venues-grid {
+  :where(.activity-page) .venues-grid {
     grid-template-columns: 1fr;
   }
 
-  .social-links {
+  :where(.activity-page) .social-links {
     flex-direction: column;
     gap: 1rem;
   }

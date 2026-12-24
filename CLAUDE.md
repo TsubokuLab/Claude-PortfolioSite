@@ -15,10 +15,9 @@ React + Vite で構築された SPA で、インタラクティブな 3D アニ�
 | カテゴリ | ライブラリ | バージョン |
 |---|---|---|
 | フレームワーク | React | 18.2.0 |
-| ビルドツール | Vite | 5.1.0 |
-| ルーティング | React Router | 6.22.1 |
+| ビルドツール | Vite | 6.4.6 |
+| ルーティング | React Router | 7.18.8 |
 | UI アニメーション | Framer Motion | 11.0.5 |
-| タイムラインアニメーション | GSAP | 3.12.5 |
 | 3D/WebGL | Three.js | 0.161.0 |
 | デプロイ | gh-pages | 6.1.1 |
 
@@ -28,23 +27,19 @@ React + Vite で構築された SPA で、インタラクティブな 3D アニ�
 
 ```
 /
+├── scripts/                # データ検証と個別HTML生成
 ├── src/
 │   ├── main.jsx              # エントリポイント（プロバイダ設定）
-│   ├── App.jsx               # ルートコンポーネント（ローディング制御）
+│   ├── App.jsx               # ルートコンポーネント
 │   ├── components/
 │   │   ├── animations/       # ParallaxEffect, ScrollAnimation
-│   │   ├── contact/          # ContactForm
 │   │   ├── home/             # Hero, FeaturedWorks
 │   │   ├── layout/           # Layout, Header, Footer
-│   │   ├── ui/               # CustomCursor
 │   │   └── webgl/            # Three.js Background
 │   ├── context/
-│   │   ├── AuthContext.jsx   # 管理者認証（SHA-256）
-│   │   ├── CursorContext.jsx # カスタムカーソル状態
 │   │   └── ThemeContext.jsx  # ライト/ダークテーマ
 │   ├── hooks/
 │   │   ├── useWindowSize.js
-│   │   └── useMousePosition.js
 │   ├── pages/
 │   │   ├── HomePage.jsx
 │   │   ├── ProfilePage.jsx
@@ -53,7 +48,7 @@ React + Vite で構築された SPA で、インタラクティブな 3D アニ�
 │   │   ├── ActivityPage.jsx
 │   │   ├── ContactPage.jsx
 │   │   ├── NotFoundPage.jsx  # 404（Layout 配下）
-│   │   └── admin/            # 管理パネル（6ページ）
+│   │   └── admin/            # ローカルJSON編集ツール
 │   ├── routes/
 │   │   ├── Router.jsx        # React Router 設定
 │   │   └── ScrollToTop.jsx
@@ -66,7 +61,6 @@ React + Vite で構築された SPA で、インタラクティブな 3D アニ�
 │       ├── helpers.js        # WebGL 検出・ユーティリティ
 │       ├── paths.js          # URL パス管理
 │       ├── thumbnails.js     # 作品サムネイルの解決
-│       └── youtubeUtils.js
 ├── public/
 │   ├── data/
 │   │   ├── works.json        # ポートフォリオ作品データ
@@ -76,8 +70,6 @@ React + Vite で構築された SPA で、インタラクティブな 3D アニ�
 │   │   └── heroImages.json   # ヒーロー画像設定
 │   ├── .htaccess             # Apache SPA ルーティング設定
 │   └── 404.html              # GitHub Pages SPA フォールバック
-├── .env.development          # 開発環境変数
-├── .env.production           # 本番環境変数
 ├── vite.config.js
 └── package.json
 ```
@@ -107,16 +99,10 @@ npm run deploy
 
 ---
 
-## 環境変数
+## 開発環境と管理画面
 
-| 変数名 | 開発 | 本番 | 説明 |
-|---|---|---|---|
-| `VITE_BASE_PATH` | `/` | `/Claude-PortfolioSite` | Vite のベースパス |
-| `VITE_ADMIN_PASSWORD_HASH` | `240be518...` (admin123) | （要変更）| 管理者パスワードの SHA-256 ハッシュ |
-
-**重要**: 本番環境では `VITE_ADMIN_PASSWORD_HASH` を必ず安全な値に変更すること。
-現状 `.env.production` にこの変数は定義されておらず、本番ビルドでは管理画面に
-ログインできない（未定義の場合は明示的にエラーを返す実装になっている）。
+Node.js 20以上。開発サーバーはlocalhostのみで起動する。`npm run dev` 後、`/admin` でJSONの編集・出力を行う。
+本番ビルドには管理画面を含めない。静的サイトにクライアント側パスワード認証は不要であり、秘密情報をVite公開変数やGitに登録しないこと。
 
 ---
 
@@ -145,13 +131,12 @@ npm run deploy
 | `/works` | ポートフォリオグリッド |
 | `/works/:workId` | 作品詳細 |
 | `/activity` | 活動タイムライン（展覧会・受賞歴等） |
-| `/contact` | お問い合わせフォーム |
+| `/contact` | SNS経由の問い合わせ |
 
-### 管理ルート（パスワード保護）
+### 管理ルート（ローカル開発専用）
 
 | パス | 機能 |
 |---|---|
-| `/admin/login` | ログイン |
 | `/admin` | ダッシュボード |
 | `/admin/works` | 作品 CRUD |
 | `/admin/activities` | タイムライン管理 |
@@ -167,7 +152,7 @@ npm run deploy
 {
   "id": "string",
   "title": "string",
-  "category": "VR|mediaart|performance|device|software|interactive|installation|conceptual|clientworks",
+  "category": "VR|mediaart|performance|device|software|clientworks",
   "year": 2024,
   "description": "string",
   "technology": ["Unity", "C#"],
@@ -199,12 +184,12 @@ npm run deploy
 
 ---
 
-## 認証システム
+## 管理とセキュリティ
 
-- SHA-256 でパスワードハッシュを比較するクライアントサイド認証
-- セッションは `sessionStorage` に 24 時間保持
-- データはすべて公開 JSON ファイル（機密データなし）
-- 静的サイトのため、管理パネルはコンテンツ管理用途に限定
+- 管理画面は開発サーバーのローカルJSON編集ツール。既存の画像・データは公開用素材であり、本番ビルドには管理用JS/CSSを含めない。
+- エクスポートしたJSONを`public/data`に反映するときは、`npm run check:data`、`npm test`、`npm run lint`、`npm run build:github` を実行する。
+- タグ・作品IDは参照中の変更や重複登録を拒否する。注目作品は意図的にPC・モバイルとも1列の大きな表示。管理画面とはCSSを分離する。
+- 本番ビルドは公開URLの個別HTML・メタ情報・sitemapを自動生成する。未知のURLは404にする。以前の開発用認証値を他サービスに使い回している場合は変更すること。
 
 ---
 
@@ -266,7 +251,6 @@ GitHub Pages 側のデモが壊れるため、通常は使わない。
 - **テーマ**: `data-theme` 属性による CSS 変数切り替え（light/dark）
 - **設計方針**: コンポーネントごとに CSS ファイルを分離
 - **デザイントークン**: `src/styles/variables.css` で一元管理
-- **アニメーション**: Framer Motion（UI）+ GSAP（タイムライン）+ Three.js（WebGL）
 
 ---
 
@@ -275,7 +259,7 @@ GitHub Pages 側のデモが壊れるため、通常は使わない。
 - `public/data/*.json` が CMS のデータストア（バックエンド DB なし）
 - WebGL が利用不可の環境では Three.js バックグラウンドは自動で無効化される
 - デプロイは常に `build:github`（base path 付き）。本番のパス変換はサーバー側の `sed` が行う
-- SPA ルーティングのため `public/404.html` と `public/.htaccess` が必須
+- 静的ルートと404を配信するため `public/404.html` と `public/.htaccess` が必須
 - `public/.htaccess` はドットファイルへの直接アクセスを 403 で拒否している。
   `/.well-known/` だけは除外（Let's Encrypt の証明書更新に使われるため、塞ぐと更新が失敗する）
 - ビルド成果物（`dist/` `.vite/` `assets/`）は `.gitignore` 済み。

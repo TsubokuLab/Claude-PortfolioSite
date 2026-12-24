@@ -1,29 +1,33 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { useCursor } from '../../context/CursorContext';
 import ScrollAnimation from '../animations/ScrollAnimation';
-import { fetchImageManifest, fetchTags } from '../../utils/api';
+import { fetchWorks as getWorks, fetchImageManifest, fetchTags } from '../../utils/api';
 import { resolveThumbUrl } from '../../utils/thumbnails';
+import WorkImage from '../ui/WorkImage';
+import { ErrorState } from '../ui/DataState';
 import './FeaturedWorks.css';
 
 const FeaturedWorks = () => {
   const [works, setWorks] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
+  const [retry, setRetry] = useState(0);
   const [manifest, setManifest] = useState({});
   const [worksTags, setWorksTags] = useState([]); // タグ設定（一覧ページと同じ表示名・色を使う）
-  const { setCursor, resetCursor } = useCursor();
 
   // 作品データの取得
   useEffect(() => {
+    let active = true;
     const fetchWorks = async () => {
+      setLoading(true); setError(false);
       try {
-        const [worksResponse, imageManifest, tagsData] = await Promise.all([
-          fetch(`${import.meta.env.BASE_URL}data/works.json`),
+        const [data, imageManifest, tagsData] = await Promise.all([
+          getWorks(),
           fetchImageManifest(),
           fetchTags()
         ]);
-        const data = await worksResponse.json();
+        if (!active) return;
 
         // 注目の作品を表示（サムネイルの見栄えが良い新しい作品）
         const featuredWorkIds = [
@@ -39,15 +43,16 @@ const FeaturedWorks = () => {
         setWorks(featuredWorks);
         setManifest(imageManifest);
         setWorksTags(tagsData?.worksTags || []);
-        setLoading(false);
       } catch (error) {
         console.error('Error fetching works:', error);
-        setLoading(false);
-      }
+        if (active) setError(true);
+      } finally { if (active) setLoading(false); }
     };
     
     fetchWorks();
-  }, []);
+    return () => { active = false; };
+  }, [retry]);
+  if (error) return <ErrorState onRetry={() => setRetry(n => n + 1)} />;
 
   if (loading) {
     return <div className="loading">Loading...</div>;
@@ -78,18 +83,9 @@ const FeaturedWorks = () => {
               >
                 <Link 
                   to={`/works/${work.id}`}
-                  onMouseEnter={() => setCursor('hover')}
-                  onMouseLeave={resetCursor}
                 >
                   <div className="work-thumbnail">
-                    <div
-                      className="work-image"
-                      style={{
-                        backgroundImage: resolveThumbUrl(work, manifest)
-                          ? `url(${resolveThumbUrl(work, manifest)})`
-                          : 'linear-gradient(-45deg, var(--accent), var(--accent-secondary))'
-                      }}
-                    />
+                    <WorkImage className="work-image" src={resolveThumbUrl(work, manifest)} alt={work.title} loading="lazy" decoding="async" />
                     <div className="work-overlay">
                       <span className="view-details">詳細を見る</span>
                     </div>
@@ -128,8 +124,6 @@ const FeaturedWorks = () => {
             <Link 
               to="/works" 
               className="button secondary"
-              onMouseEnter={() => setCursor('hover')}
-              onMouseLeave={resetCursor}
             >
               すべての作品を見る
             </Link>

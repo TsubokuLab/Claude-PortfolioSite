@@ -1,7 +1,7 @@
 import React from 'react';
 import './MultiTagSelect.css';
 
-const MultiTagSelect = ({ options, value = [], onChange, placeholder = "タグを選択" }) => {
+const MultiTagSelect = ({ options, value = [], onChange }) => {
   // タグの選択/選択解除
   const handleTagToggle = (tagId) => {
     const newValue = value.includes(tagId)

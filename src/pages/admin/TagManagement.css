@@ -2,7 +2,7 @@
   max-width: 100%;
 }
 
-.tag-management-header {
+:where(.tag-management) .tag-management-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -11,26 +11,26 @@
   border-bottom: 1px solid var(--border);
 }
 
-.tag-management-header h1 {
+:where(.tag-management) .tag-management-header h1 {
   margin: 0;
   color: var(--text);
   font-size: 2rem;
   font-weight: 600;
 }
 
-.header-actions {
+:where(.tag-management) .header-actions {
   display: flex;
   gap: 12px;
 }
 
 /* タブ切り替え */
-.tag-type-tabs {
+:where(.tag-management) .tag-type-tabs {
   display: flex;
   border-bottom: 1px solid var(--border);
   margin-bottom: 30px;
 }
 
-.tab-button {
+:where(.tag-management) .tab-button {
   padding: 12px 24px;
   border: none;
   background: transparent;
@@ -42,30 +42,30 @@
   transition: all 0.3s ease;
 }
 
-.tab-button:hover {
+:where(.tag-management) .tab-button:hover {
   color: var(--accent);
   background-color: var(--card-bg);
 }
 
-.tab-button.active {
+:where(.tag-management) .tab-button.active {
   color: var(--accent);
   border-bottom-color: var(--accent);
   background-color: var(--card-bg);
 }
 
 /* タグリスト */
-.tags-list {
+:where(.tag-management) .tags-list {
   margin-bottom: 40px;
 }
 
-.tags-grid {
+:where(.tag-management) .tags-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
   gap: 20px;
   margin-bottom: 30px;
 }
 
-.tag-card {
+:where(.tag-management) .tag-card {
   background: var(--card-bg);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
@@ -74,19 +74,19 @@
   transition: all 0.3s ease;
 }
 
-.tag-card:hover {
+:where(.tag-management) .tag-card:hover {
   transform: translateY(-2px);
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
 }
 
-.tag-preview {
+:where(.tag-management) .tag-preview {
   display: flex;
   align-items: center;
   gap: 12px;
   margin-bottom: 15px;
 }
 
-.tag-color-indicator {
+:where(.tag-management) .tag-color-indicator {
   width: 20px;
   height: 20px;
   border-radius: 50%;
@@ -94,25 +94,25 @@
   box-shadow: 0 0 0 1px var(--border);
 }
 
-.tag-label {
+:where(.tag-management) .tag-label {
   font-weight: 600;
   color: var(--text);
   font-size: 16px;
 }
 
-.tag-id {
+:where(.tag-management) .tag-id {
   font-size: 12px;
   color: var(--text-secondary);
   font-family: 'Courier New', monospace;
 }
 
-.tag-actions {
+:where(.tag-management) .tag-actions {
   display: flex;
   gap: 8px;
 }
 
 /* 使用状況説明 */
-.tag-usage-info {
+:where(.tag-management) .tag-usage-info {
   background: var(--card-bg);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
@@ -120,37 +120,37 @@
   margin-top: 40px;
 }
 
-.tag-usage-info h3 {
+:where(.tag-management) .tag-usage-info h3 {
   margin: 0 0 20px 0;
   color: var(--text);
   font-size: 1.5rem;
 }
 
-.usage-grid {
+:where(.tag-management) .usage-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
   gap: 30px;
 }
 
-.usage-item h4 {
+:where(.tag-management) .usage-item h4 {
   margin: 0 0 15px 0;
   color: var(--accent);
   font-size: 1.2rem;
 }
 
-.usage-item ul {
+:where(.tag-management) .usage-item ul {
   margin: 0;
   padding-left: 20px;
 }
 
-.usage-item li {
+:where(.tag-management) .usage-item li {
   margin-bottom: 8px;
   color: var(--text-secondary);
   line-height: 1.5;
 }
 
 /* モーダル */
-.modal-overlay {
+:where(.tag-management) .modal-overlay {
   position: fixed;
   top: 0;
   left: 0;
@@ -164,7 +164,7 @@
   backdrop-filter: blur(4px);
 }
 
-.modal-content {
+:where(.tag-management) .modal-content {
   background: var(--card-bg);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
@@ -175,7 +175,7 @@
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
 }
 
-.modal-header {
+:where(.tag-management) .modal-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -183,13 +183,13 @@
   border-bottom: 1px solid var(--border);
 }
 
-.modal-header h2 {
+:where(.tag-management) .modal-header h2 {
   margin: 0;
   color: var(--text);
   font-size: 1.5rem;
 }
 
-.modal-close {
+:where(.tag-management) .modal-close {
   background: none;
   border: none;
   font-size: 24px;
@@ -200,28 +200,28 @@
   transition: all 0.3s ease;
 }
 
-.modal-close:hover {
+:where(.tag-management) .modal-close:hover {
   background: var(--bg-secondary);
   color: var(--text);
 }
 
 /* フォーム */
-.tag-form {
+:where(.tag-management) .tag-form {
   padding: 30px;
 }
 
-.form-group {
+:where(.tag-management) .form-group {
   margin-bottom: 25px;
 }
 
-.form-group label {
+:where(.tag-management) .form-group label {
   display: block;
   margin-bottom: 8px;
   font-weight: 600;
   color: var(--text);
 }
 
-.form-group input {
+:where(.tag-management) .form-group input {
   width: 100%;
   padding: 12px 16px;
   border: 1px solid var(--border);
@@ -233,17 +233,17 @@
   color: var(--text);
 }
 
-.form-group input:focus {
+:where(.tag-management) .form-group input:focus {
   outline: none;
   border-color: var(--accent);
   box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.1);
 }
 
-.form-group input::placeholder {
+:where(.tag-management) .form-group input::placeholder {
   color: var(--text-secondary);
 }
 
-.form-group small {
+:where(.tag-management) .form-group small {
   display: block;
   margin-top: 6px;
   color: var(--text-secondary);
@@ -252,14 +252,14 @@
 }
 
 /* カラーピッカー */
-.color-picker-section {
+:where(.tag-management) .color-picker-section {
   display: flex;
   align-items: center;
   gap: 12px;
   margin-bottom: 15px;
 }
 
-.color-input {
+:where(.tag-management) .color-input {
   width: 60px !important;
   height: 40px;
   padding: 0 !important;
@@ -269,31 +269,31 @@
   background: var(--card-bg);
 }
 
-.color-value {
+:where(.tag-management) .color-value {
   font-family: 'Courier New', monospace;
   color: var(--text-secondary);
   font-size: 14px;
 }
 
-.preset-colors {
+:where(.tag-management) .preset-colors {
   margin-top: 15px;
 }
 
-.preset-label {
+:where(.tag-management) .preset-label {
   display: block;
   margin-bottom: 10px;
   font-size: 14px;
   color: var(--text-secondary);
 }
 
-.preset-colors-grid {
+:where(.tag-management) .preset-colors-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(30px, 1fr));
   gap: 8px;
   max-width: 300px;
 }
 
-.preset-color {
+:where(.tag-management) .preset-color {
   width: 30px;
   height: 30px;
   border: 2px solid transparent;
@@ -302,32 +302,32 @@
   transition: all 0.3s ease;
 }
 
-.preset-color:hover {
+:where(.tag-management) .preset-color:hover {
   transform: scale(1.1);
   border-color: var(--text);
 }
 
-.preset-color.active {
+:where(.tag-management) .preset-color.active {
   border-color: var(--accent);
   transform: scale(1.1);
   box-shadow: 0 0 0 2px rgba(var(--accent-rgb), 0.3);
 }
 
 /* タグプレビュー */
-.tag-preview-display {
+:where(.tag-management) .tag-preview-display {
   padding: 15px;
   background: var(--bg-secondary);
   border-radius: var(--radius-md);
   border: 1px solid var(--border);
 }
 
-.tag-badge {
+:where(.tag-management) .tag-badge {
   display: inline-block;
   font-weight: 500;
 }
 
 /* モーダルアクション */
-.modal-actions {
+:where(.tag-management) .modal-actions {
   display: flex;
   justify-content: flex-end;
   gap: 12px;
@@ -337,7 +337,7 @@
 }
 
 /* JSONプレビュー */
-.json-preview-section {
+:where(.tag-management) .json-preview-section {
   background: var(--card-bg);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
@@ -345,7 +345,7 @@
   overflow: hidden;
 }
 
-.json-preview-header {
+:where(.tag-management) .json-preview-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -354,19 +354,19 @@
   background: var(--bg-secondary);
 }
 
-.json-preview-header h3 {
+:where(.tag-management) .json-preview-header h3 {
   margin: 0;
   color: var(--text);
   font-size: 1.2rem;
   font-weight: 600;
 }
 
-.json-actions {
+:where(.tag-management) .json-actions {
   display: flex;
   gap: 10px;
 }
 
-.json-preview {
+:where(.tag-management) .json-preview {
   margin: 0;
   padding: 25px;
   background: var(--card-bg);
@@ -382,7 +382,7 @@
 }
 
 /* ボタンスタイル */
-.btn {
+:where(.tag-management) .btn {
   padding: 10px 20px;
   border: none;
   border-radius: var(--radius-md);
@@ -397,54 +397,54 @@
   gap: 8px;
 }
 
-.btn-primary {
+:where(.tag-management) .btn-primary {
   background: var(--accent);
   color: white;
 }
 
-.btn-primary:hover {
+:where(.tag-management) .btn-primary:hover {
   background: var(--accent-hover);
   transform: translateY(-1px);
 }
 
-.btn-secondary {
+:where(.tag-management) .btn-secondary {
   background: var(--text-secondary);
   color: white;
 }
 
-.btn-secondary:hover {
+:where(.tag-management) .btn-secondary:hover {
   background: var(--text);
   transform: translateY(-1px);
 }
 
-.btn-outline {
+:where(.tag-management) .btn-outline {
   background: transparent;
   color: var(--text-secondary);
   border: 1px solid var(--border);
 }
 
-.btn-outline:hover {
+:where(.tag-management) .btn-outline:hover {
   background: var(--card-bg);
   color: var(--text);
   border-color: var(--accent);
 }
 
-.btn-small {
+:where(.tag-management) .btn-small {
   padding: 6px 12px;
   font-size: 12px;
 }
 
-.btn-danger {
+:where(.tag-management) .btn-danger {
   background: #e74c3c;
   color: white;
 }
 
-.btn-danger:hover {
+:where(.tag-management) .btn-danger:hover {
   background: #c0392b;
 }
 
 /* ローディング */
-.loading-container {
+:where(.tag-management) .loading-container {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -453,7 +453,7 @@
   gap: 1rem;
 }
 
-.loading-spinner {
+:where(.tag-management) .loading-spinner {
   width: 40px;
   height: 40px;
   border: 3px solid rgba(var(--accent-rgb), 0.3);
@@ -470,61 +470,61 @@
 
 /* レスポンシブ */
 @media (max-width: 768px) {
-  .tag-management-header {
+  :where(.tag-management) .tag-management-header {
     flex-direction: column;
     gap: 15px;
     align-items: stretch;
   }
   
-  .header-actions {
+  :where(.tag-management) .header-actions {
     justify-content: stretch;
   }
   
-  .header-actions .btn {
+  :where(.tag-management) .header-actions .btn {
     flex: 1;
   }
   
-  .tags-grid {
+  :where(.tag-management) .tags-grid {
     grid-template-columns: 1fr;
   }
   
-  .usage-grid {
+  :where(.tag-management) .usage-grid {
     grid-template-columns: 1fr;
   }
   
-  .modal-content {
+  :where(.tag-management) .modal-content {
     width: 95%;
     margin: 20px;
   }
   
-  .modal-header {
+  :where(.tag-management) .modal-header {
     padding: 20px;
   }
   
-  .tag-form {
+  :where(.tag-management) .tag-form {
     padding: 20px;
   }
   
-  .tab-button {
+  :where(.tag-management) .tab-button {
     flex: 1;
     text-align: center;
   }
 }
 
 @media (max-width: 480px) {
-  .tag-card {
+  :where(.tag-management) .tag-card {
     padding: 15px;
   }
   
-  .tag-form {
+  :where(.tag-management) .tag-form {
     padding: 15px;
   }
   
-  .modal-header {
+  :where(.tag-management) .modal-header {
     padding: 15px;
   }
   
-  .header-actions {
+  :where(.tag-management) .header-actions {
     flex-direction: column;
     gap: 8px;
   }

@@ -2,7 +2,7 @@
   max-width: 100%;
 }
 
-.admin-header-section {
+:where(.works-admin) .admin-header-section {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -11,20 +11,20 @@
   border-bottom: 1px solid var(--border);
 }
 
-.admin-header-section h1 {
+:where(.works-admin) .admin-header-section h1 {
   font-size: 2rem;
   font-weight: 600;
   margin: 0;
   color: var(--text);
 }
 
-.admin-actions {
+:where(.works-admin) .admin-actions {
   display: flex;
   gap: 0.75rem;
 }
 
 /* ボタンスタイル */
-.btn {
+:where(.works-admin) .btn {
   padding: 0.5rem 1rem;
   border-radius: var(--radius-md);
   font-weight: 500;
@@ -38,71 +38,71 @@
   text-decoration: none;
 }
 
-.btn-primary {
+:where(.works-admin) .btn-primary {
   background: var(--accent);
   color: white;
 }
 
-.btn-primary:hover {
+:where(.works-admin) .btn-primary:hover {
   background: var(--accent-hover);
   transform: translateY(-1px);
 }
 
-.btn-secondary {
+:where(.works-admin) .btn-secondary {
   background: var(--card-bg);
   color: var(--text);
   border: 1px solid var(--border);
 }
 
-.btn-secondary:hover {
+:where(.works-admin) .btn-secondary:hover {
   border-color: var(--accent);
   color: var(--accent);
 }
 
-.btn-outline {
+:where(.works-admin) .btn-outline {
   background: transparent;
   color: var(--text-secondary);
   border: 1px solid var(--border);
 }
 
-.btn-outline:hover {
+:where(.works-admin) .btn-outline:hover {
   border-color: var(--accent);
   color: var(--accent);
 }
 
-.file-upload-btn {
+:where(.works-admin) .file-upload-btn {
   cursor: pointer;
   position: relative;
   overflow: hidden;
 }
 
-.file-upload-btn:hover:not(:disabled) {
+:where(.works-admin) .file-upload-btn:hover:not(:disabled) {
   background: rgba(var(--accent-rgb), 0.05);
 }
 
-.file-upload-btn:disabled {
+:where(.works-admin) .file-upload-btn:disabled {
   opacity: 0.6;
   cursor: not-allowed;
 }
 
-.btn-danger {
+:where(.works-admin) .btn-danger {
   --danger: #e74c3c;
   --danger-hover: #c0392b;
   background: var(--danger);
   color: white;
 }
 
-.btn-danger:hover {
+:where(.works-admin) .btn-danger:hover {
   background: var(--danger-hover);
 }
 
-.btn-small {
+:where(.works-admin) .btn-small {
   padding: 0.375rem 0.75rem;
   font-size: 0.8rem;
 }
 
 /* JSONプレビューセクション */
-.json-preview-section {
+:where(.works-admin) .json-preview-section {
   background: var(--card-bg);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
@@ -110,7 +110,7 @@
   overflow: hidden;
 }
 
-.json-preview-header {
+:where(.works-admin) .json-preview-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -119,18 +119,18 @@
   border-bottom: 1px solid var(--border);
 }
 
-.json-preview-header h3 {
+:where(.works-admin) .json-preview-header h3 {
   margin: 0;
   font-size: 1.1rem;
   color: var(--text);
 }
 
-.json-actions {
+:where(.works-admin) .json-actions {
   display: flex;
   gap: 0.5rem;
 }
 
-.json-preview {
+:where(.works-admin) .json-preview {
   background: var(--background);
   color: var(--text);
   font-family: 'Consolas', 'Monaco', monospace;
@@ -144,30 +144,30 @@
 }
 
 /* 作品リストセクション */
-.works-list h2 {
+:where(.works-admin) .works-list h2 {
   font-size: 1.5rem;
   margin-bottom: 1.5rem;
   color: var(--text);
 }
 
-.empty-state {
+:where(.works-admin) .empty-state {
   text-align: center;
   padding: 3rem;
   color: var(--text-secondary);
 }
 
-.empty-state p {
+:where(.works-admin) .empty-state p {
   font-size: 1.1rem;
   margin-bottom: 1.5rem;
 }
 
-.works-grid {
+:where(.works-admin) .works-grid {
   display: grid;
   gap: 1.5rem;
   grid-template-columns: 1fr;
 }
 
-.work-card {
+:where(.works-admin) .work-card {
   background: var(--card-bg);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
@@ -176,47 +176,47 @@
   cursor: grab;
 }
 
-.work-card:hover {
+:where(.works-admin) .work-card:hover {
   box-shadow: var(--card-shadow);
   transform: translateY(-2px);
 }
 
-.work-card:active {
+:where(.works-admin) .work-card:active {
   cursor: grabbing;
 }
 
-.work-card-header {
+:where(.works-admin) .work-card-header {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
   margin-bottom: 1rem;
 }
 
-.work-info h3 {
+:where(.works-admin) .work-info h3 {
   font-size: 1.2rem;
   font-weight: 600;
   margin: 0 0 0.25rem 0;
   color: var(--text);
 }
 
-.work-meta {
+:where(.works-admin) .work-meta {
   color: var(--text-secondary);
   font-size: 0.9rem;
   margin: 0;
 }
 
-.work-actions {
+:where(.works-admin) .work-actions {
   display: flex;
   gap: 0.5rem;
   flex-shrink: 0;
 }
 
-.work-card-content {
+:where(.works-admin) .work-card-content {
   color: var(--text-secondary);
   line-height: 1.5;
 }
 
-.work-description {
+:where(.works-admin) .work-description {
   margin: 0 0 1rem 0;
   display: -webkit-box;
   -webkit-line-clamp: 3;
@@ -224,7 +224,7 @@
   overflow: hidden;
 }
 
-.work-awards {
+:where(.works-admin) .work-awards {
   background: rgba(var(--accent-rgb), 0.1);
   color: var(--accent);
   padding: 0.5rem 0.75rem;
@@ -234,7 +234,7 @@
 }
 
 /* モーダル */
-.modal-overlay {
+:where(.works-admin) .modal-overlay {
   position: fixed;
   top: 0;
   left: 0;
@@ -248,7 +248,7 @@
   padding: 1rem;
 }
 
-.modal-content {
+:where(.works-admin) .modal-content {
   background: var(--card-bg);
   border-radius: var(--radius-xl);
   width: 100%;
@@ -258,7 +258,7 @@
   box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
 }
 
-.modal-header {
+:where(.works-admin) .modal-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -266,13 +266,13 @@
   border-bottom: 1px solid var(--border);
 }
 
-.modal-header h2 {
+:where(.works-admin) .modal-header h2 {
   margin: 0;
   font-size: 1.5rem;
   color: var(--text);
 }
 
-.modal-close {
+:where(.works-admin) .modal-close {
   background: none;
   border: none;
   font-size: 1.5rem;
@@ -282,33 +282,33 @@
   line-height: 1;
 }
 
-.modal-close:hover {
+:where(.works-admin) .modal-close:hover {
   color: var(--text);
 }
 
-.work-form {
+:where(.works-admin) .work-form {
   padding: 2rem;
 }
 
-.form-grid {
+:where(.works-admin) .form-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 1.5rem;
   margin-bottom: 1.5rem;
 }
 
-.form-group {
+:where(.works-admin) .form-group {
   margin-bottom: 1.5rem;
 }
 
-.form-hint {
+:where(.works-admin) .form-hint {
   margin-top: 0.4rem;
   font-size: 0.82rem;
   color: var(--text-secondary);
   line-height: 1.5;
 }
 
-.form-hint code {
+:where(.works-admin) .form-hint code {
   font-family: monospace;
   background: rgba(var(--text-secondary-rgb), 0.1);
   padding: 0.1em 0.35em;
@@ -317,25 +317,25 @@
 }
 
 /* YouTube プレビュー */
-.youtube-preview {
+:where(.works-admin) .youtube-preview {
   margin-top: 0.5rem;
   border-radius: var(--radius-md);
   overflow: hidden;
   border: 1px solid var(--border);
 }
 
-.youtube-preview-loading,
-.youtube-preview-error {
+:where(.works-admin) .youtube-preview-loading,
+:where(.works-admin) .youtube-preview-error {
   padding: 0.5rem 0.75rem;
   font-size: 0.85rem;
   color: var(--text-secondary);
 }
 
-.youtube-preview-error {
+:where(.works-admin) .youtube-preview-error {
   color: #e74c3c;
 }
 
-.youtube-preview-content {
+:where(.works-admin) .youtube-preview-content {
   display: flex;
   gap: 0.75rem;
   align-items: center;
@@ -343,7 +343,7 @@
   background: rgba(var(--text-secondary-rgb), 0.05);
 }
 
-.youtube-preview-content img {
+:where(.works-admin) .youtube-preview-content img {
   width: 120px;
   height: 68px;
   object-fit: cover;
@@ -351,14 +351,14 @@
   flex-shrink: 0;
 }
 
-.youtube-preview-info {
+:where(.works-admin) .youtube-preview-info {
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
   min-width: 0;
 }
 
-.youtube-preview-title {
+:where(.works-admin) .youtube-preview-title {
   font-size: 0.85rem;
   font-weight: 500;
   color: var(--text);
@@ -369,13 +369,13 @@
   -webkit-box-orient: vertical;
 }
 
-.youtube-preview-link {
+:where(.works-admin) .youtube-preview-link {
   font-size: 0.8rem;
   color: var(--accent);
   flex-shrink: 0;
 }
 
-.form-group label {
+:where(.works-admin) .form-group label {
   display: block;
   margin-bottom: 0.5rem;
   font-weight: 500;
@@ -383,9 +383,9 @@
   font-size: 0.95rem;
 }
 
-.form-group input,
-.form-group select,
-.form-group textarea {
+:where(.works-admin) .form-group input,
+:where(.works-admin) .form-group select,
+:where(.works-admin) .form-group textarea {
   width: 100%;
   padding: 0.75rem;
   border: 1px solid var(--border);
@@ -396,7 +396,7 @@
   transition: border-color 0.3s ease;
 }
 
-.form-group select {
+:where(.works-admin) .form-group select {
   cursor: pointer;
   -webkit-appearance: none;
   -moz-appearance: none;
@@ -408,7 +408,7 @@
   padding-right: 2.5rem;
 }
 
-.form-group select:focus {
+:where(.works-admin) .form-group select:focus {
   background-image: url('data:image/svg+xml;charset=US-ASCII,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4 5"><path fill="%23007bff" d="M2 0L0 2h4zm0 5L0 3h4z"/></svg>');
 }
 
@@ -431,15 +431,15 @@
 }
 */
 
-.form-group input:focus,
-.form-group select:focus,
-.form-group textarea:focus {
+:where(.works-admin) .form-group input:focus,
+:where(.works-admin) .form-group select:focus,
+:where(.works-admin) .form-group textarea:focus {
   outline: none;
   border-color: var(--accent);
   box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.1);
 }
 
-.form-group textarea {
+:where(.works-admin) .form-group textarea {
   resize: vertical;
   min-height: 100px;
   font-family: inherit;
@@ -447,20 +447,20 @@
 }
 
 /* 複数行入力フィールド用の高さ設定 */
-.form-group textarea[rows="3"] {
+:where(.works-admin) .form-group textarea[rows="3"] {
   min-height: 120px;
 }
 
-.form-group textarea[rows="4"] {
+:where(.works-admin) .form-group textarea[rows="4"] {
   min-height: 140px;
 }
 
-.form-group textarea[rows="5"] {
+:where(.works-admin) .form-group textarea[rows="5"] {
   min-height: 160px;
 }
 
 /* 配列系フィールド（1行1項目）のスタイリング */
-.form-group textarea.multi-line-input {
+:where(.works-admin) .form-group textarea.multi-line-input {
   min-height: 120px;
   font-family: 'Consolas', 'Monaco', monospace;
   font-size: 0.9rem;
@@ -470,7 +470,7 @@
   transition: all 0.3s ease;
 }
 
-.form-group textarea.multi-line-input:focus {
+:where(.works-admin) .form-group textarea.multi-line-input:focus {
   border-style: solid;
   border-color: var(--accent);
   background: var(--card-bg);
@@ -478,25 +478,25 @@
 }
 
 /* フィールドヘルプテキスト */
-.field-help {
+:where(.works-admin) .field-help {
   font-size: 0.8rem;
   color: var(--text-secondary);
   margin-top: 0.25rem;
   font-style: italic;
 }
 
-.field-help.array-help {
+:where(.works-admin) .field-help.array-help {
   color: var(--accent);
   font-weight: 500;
   font-style: normal;
 }
 
-.form-group input::placeholder,
-.form-group textarea::placeholder {
+:where(.works-admin) .form-group input::placeholder,
+:where(.works-admin) .form-group textarea::placeholder {
   color: var(--text-secondary);
 }
 
-.modal-actions {
+:where(.works-admin) .modal-actions {
   display: flex;
   justify-content: flex-end;
   gap: 1rem;
@@ -505,7 +505,7 @@
   border-top: 1px solid var(--border);
 }
 
-.loading-container {
+:where(.works-admin) .loading-container {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -514,7 +514,7 @@
   gap: 1rem;
 }
 
-.loading-spinner {
+:where(.works-admin) .loading-spinner {
   width: 40px;
   height: 40px;
   border: 3px solid rgba(var(--accent-rgb), 0.3);
@@ -531,71 +531,71 @@
 
 /* モバイル対応 */
 @media (max-width: 768px) {
-  .admin-header-section {
+  :where(.works-admin) .admin-header-section {
     flex-direction: column;
     align-items: flex-start;
     gap: 1rem;
   }
   
-  .admin-actions {
+  :where(.works-admin) .admin-actions {
     width: 100%;
     justify-content: flex-start;
   }
   
-  .json-preview-header {
+  :where(.works-admin) .json-preview-header {
     flex-direction: column;
     align-items: flex-start;
     gap: 1rem;
   }
   
-  .json-actions {
+  :where(.works-admin) .json-actions {
     width: 100%;
     justify-content: flex-start;
   }
   
-  .work-card-header {
+  :where(.works-admin) .work-card-header {
     flex-direction: column;
     gap: 1rem;
   }
   
-  .work-actions {
+  :where(.works-admin) .work-actions {
     width: 100%;
     justify-content: flex-start;
   }
   
-  .form-grid {
+  :where(.works-admin) .form-grid {
     grid-template-columns: 1fr;
     gap: 1rem;
   }
   
-  .modal-content {
+  :where(.works-admin) .modal-content {
     margin: 0.5rem;
     max-width: calc(100% - 1rem);
   }
   
-  .work-form {
+  :where(.works-admin) .work-form {
     padding: 1.5rem;
   }
   
-  .modal-actions {
+  :where(.works-admin) .modal-actions {
     flex-direction: column;
   }
   
   /* モバイルでのtextarea改善 */
-  .form-group textarea.multi-line-input {
+  :where(.works-admin) .form-group textarea.multi-line-input {
     font-size: 0.85rem;
     min-height: 100px;
   }
   
-  .form-group textarea[rows="4"] {
+  :where(.works-admin) .form-group textarea[rows="4"] {
     min-height: 120px;
   }
   
-  .form-group textarea[rows="5"] {
+  :where(.works-admin) .form-group textarea[rows="5"] {
     min-height: 140px;
   }
   
-  .field-help {
+  :where(.works-admin) .field-help {
     font-size: 0.75rem;
   }
 }

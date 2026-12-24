@@ -2,22 +2,22 @@
   padding: 4rem 0 6rem;
 }
 
-.contact-form-section {
+:where(.contact-page) .contact-form-section {
   background-color: var(--card-bg);
   border-radius: var(--radius-lg);
   padding: 2rem;
   box-shadow: var(--card-shadow);
   position: relative;
-  min-height: 500px;
+
 }
 
-.page-title {
+:where(.contact-page) .page-title {
   text-align: center;
   font-size: 3.5rem;
   margin-bottom: 1rem;
 }
 
-.page-description {
+:where(.contact-page) .page-description {
   text-align: center;
   color: var(--text-secondary);
   max-width: 700px;
@@ -26,21 +26,21 @@
   line-height: 1.7;
 }
 
-.contact-content {
+:where(.contact-page) .contact-content {
   display: grid;
   grid-template-columns: 3fr 2fr;
   gap: 3rem;
   margin-bottom: 5rem;
 }
 
-.section-title {
+:where(.contact-page) .section-title {
   font-size: 2rem;
   margin-bottom: 2rem;
   position: relative;
   display: inline-block;
 }
 
-.section-title::after {
+:where(.contact-page) .section-title::after {
   content: '';
   position: absolute;
   bottom: -5px;
@@ -51,17 +51,17 @@
 }
 
 /* 連絡先情報 */
-.contact-details {
+:where(.contact-page) .contact-details {
   margin-bottom: 2.5rem;
 }
 
-.contact-item {
+:where(.contact-page) .contact-item {
   display: flex;
   align-items: flex-start;
   margin-bottom: 1.5rem;
 }
 
-.contact-icon {
+:where(.contact-page) .contact-icon {
   font-size: 1.5rem;
   margin-right: 1rem;
   min-width: 40px;
@@ -74,41 +74,41 @@
   border-radius: var(--radius-full);
 }
 
-.contact-text h3 {
+:where(.contact-page) .contact-text h3 {
   font-size: 1.1rem;
   margin-bottom: 0.5rem;
 }
 
-.contact-text a {
+:where(.contact-page) .contact-text a {
   color: var(--accent);
   transition: color 0.3s ease;
 }
 
-.contact-text a:hover {
+:where(.contact-page) .contact-text a:hover {
   color: var(--accent-hover);
 }
 
-.contact-text p {
+:where(.contact-page) .contact-text p {
   color: var(--text-secondary);
 }
 
 /* ソーシャルリンク */
-.social-links h3 {
+:where(.contact-page) .social-links h3 {
   font-size: 1.1rem;
   margin-bottom: 1rem;
 }
 
-.social-icons {
+:where(.contact-page) .social-icons {
   display: flex;
   gap: 1rem;
   flex-wrap: wrap;
 }
 
-.social-card {
+:where(.contact-page) .social-card {
   width: 100%;
 }
 
-.social-icon {
+:where(.contact-page) .social-icon {
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -123,20 +123,20 @@
   justify-content: flex-start;
 }
 
-.social-icon:hover {
+:where(.contact-page) .social-icon:hover {
   /* transform: translateY(-5px);*/
   box-shadow: 5px 5px 5px rgba(0, 0, 0, 0.1);
 }
 
-.social-icon:hover i {
+:where(.contact-page) .social-icon:hover i {
   color: var(--accent);
 }
 
-.social-icon:hover .social-icon-name {
+:where(.contact-page) .social-icon:hover .social-icon-name {
   color: var(--text);
 }
 
-.social-icon i {
+:where(.contact-page) .social-icon i {
   font-size: 1.2rem;
   min-width: 24px;
   text-align: center;
@@ -144,7 +144,7 @@
   transition: color 0.3s ease;
 }
 
-.social-icon-name {
+:where(.contact-page) .social-icon-name {
   font-size: 0.95rem;
   white-space: nowrap;
   margin-left: 1.0rem;
@@ -152,17 +152,17 @@
 }
 
 /* FAQ セクション */
-.faq-section {
+:where(.contact-page) .faq-section {
   margin-bottom: 4rem;
 }
 
-.faq-list {
+:where(.contact-page) .faq-list {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(350px, 100%), 1fr));
   gap: 2rem;
 }
 
-.faq-item {
+:where(.contact-page) .faq-item {
   background-color: var(--card-bg);
   border-radius: var(--radius-lg);
   padding: 2rem;
@@ -170,19 +170,19 @@
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.faq-item:hover {
+:where(.contact-page) .faq-item:hover {
   transform: translateY(-5px);
   box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
 }
 
-.faq-question {
+:where(.contact-page) .faq-question {
   font-size: 1.2rem;
   margin-bottom: 1rem;
   position: relative;
   padding-left: 1.5rem;
 }
 
-.faq-question::before {
+:where(.contact-page) .faq-question::before {
   content: 'Q.';
   position: absolute;
   left: 0;
@@ -190,14 +190,14 @@
   font-weight: 700;
 }
 
-.faq-answer {
+:where(.contact-page) .faq-answer {
   color: var(--text-secondary);
   line-height: 1.7;
   position: relative;
   padding-left: 1.5rem;
 }
 
-.faq-answer::before {
+:where(.contact-page) .faq-answer::before {
   content: 'A.';
   position: absolute;
   left: 0;
@@ -207,31 +207,41 @@
 
 /* タブレット対応 */
 @media (max-width: 1024px) {
-  .contact-content {
+  :where(.contact-page) .contact-content {
     grid-template-columns: 1fr 1fr;
     gap: 2rem;
   }
 
-  .faq-list {
+  :where(.contact-page) .faq-list {
     grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
   }
 }
 
 /* モバイル対応 */
 @media (max-width: 768px) {
-  .contact-content {
+  :where(.contact-page) .contact-content {
     grid-template-columns: 1fr;
   }
 
-  .page-title {
+  :where(.contact-page) .page-title {
     font-size: 2.5rem;
   }
 
-  .faq-list {
+  :where(.contact-page) .faq-list {
     grid-template-columns: 1fr;
   }
 
-  .social-icon {
+  :where(.contact-page) .social-icon {
     width: 100%;
   }
+}
+
+.contact-page .contact-status { color:var(--text-secondary); max-width:44rem; line-height:1.8; }
+.contact-page .contact-direct-links { display:flex; flex-wrap:wrap; gap:12px; margin-top:1.5rem; }
+.contact-page .contact-direct-links .button { text-align:center; }
+.contact-page .social-icons .social-icon { min-width:0; }
+@media (max-width:768px) {
+  .contact-page .contact-form-section { padding:1.5rem; }
+  .contact-page .contact-direct-links .button { width:100%; padding:.9rem 1rem; }
+  .contact-page .page-description { margin-bottom:2rem; }
 }

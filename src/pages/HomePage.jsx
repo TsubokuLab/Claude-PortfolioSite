@@ -2,10 +2,10 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Hero from '../components/home/Hero';
 import FeaturedWorks from '../components/home/FeaturedWorks';
-import Background from '../components/webgl/Background';
+import { lazy, Suspense } from 'react';
+const Background = lazy(() => import('../components/webgl/Background'));
 import ScrollAnimation from '../components/animations/ScrollAnimation';
 import ParallaxEffect from '../components/animations/ParallaxEffect';
-import { isWebGLSupported } from '../utils/helpers';
 import { fetchActivities, fetchTags } from '../utils/api';
 import './HomePage.css';
 
@@ -18,12 +18,15 @@ const formatYearMonth = (dateString) => {
 
 const HomePage = () => {
   // WebGLサポートチェック
-  const [webglSupported, setWebglSupported] = useState(true);
+  const [webglSupported, setWebglSupported] = useState(() => !window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   const [recentActivities, setRecentActivities] = useState([]);
   const [activityTags, setActivityTags] = useState([]); // Activityページと同じタグ表示名・色
 
   useEffect(() => {
-    setWebglSupported(isWebGLSupported());
+    const media = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const listener = () => setWebglSupported(!media.matches);
+    media.addEventListener('change', listener);
+    return () => media.removeEventListener('change', listener);
   }, []);
 
   // 最近の活動（timeline.json の新しい順に4件）
@@ -33,14 +36,14 @@ const HomePage = () => {
       if (cancelled) return;
       setRecentActivities(activities.slice(0, 4));
       setActivityTags(tagsData?.activityTags || []);
-    });
+    }).catch(error => { console.error('Failed to load activity:', error); });
     return () => { cancelled = true; };
   }, []);
 
   return (
     <div className="home-page">
       {/* 背景アニメーション (WebGLをサポートしている場合のみ表示) */}
-      {webglSupported && <Background />}
+      {webglSupported && <Suspense fallback={null}><Background /></Suspense>}
 
       {/* ヒーローセクション */}
       <Hero />

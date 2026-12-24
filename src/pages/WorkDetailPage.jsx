@@ -1,33 +1,18 @@
 import React, { useState, useEffect } from 'react';
-import { useParams, Link, useNavigate } from 'react-router-dom';
+import { useParams, Link, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { fetchWorks, fetchWorkById, fetchImageManifest, fetchTags } from '../utils/api';
+import { fetchWorks, fetchImageManifest, fetchTags } from '../utils/api';
 import ScrollAnimation from '../components/animations/ScrollAnimation';
-import ParallaxEffect from '../components/animations/ParallaxEffect';
-import { useCursor } from '../context/CursorContext';
-import { formatDate } from '../utils/helpers';
-import { resolveThumbUrl, getYouTubeIds, youTubeThumbUrl } from '../utils/thumbnails';
+import { resolveThumbUrl, getYouTubeIds, youTubeThumbUrl, resolveGalleryImages } from '../utils/thumbnails';
+import { safeExternalUrl } from '../utils/validation';
+import { getAssetPath } from '../utils/paths';
+import WorkImage from '../components/ui/WorkImage';
+import { ErrorState, LoadingState } from '../components/ui/DataState';
+import NotFoundPage from './NotFoundPage';
 import './WorkDetailPage.css';
 
 // YouTube video ID → embed URL（youtube-nocookie.com でFirefox 153エラー回避）
 const toEmbedUrl = (id) => id ? `https://www.youtube-nocookie.com/embed/${id}` : null;
-
-// public/ 配下の相対パス → 実際に配信されるURL
-const toAssetUrl = (path) => `${import.meta.env.BASE_URL}${path.replace(/^\.\//, '')}`;
-
-// マニフェストから有効なサムネイルを取得
-const resolveThumb = (work, manifest) => {
-  if (work.thumbnail) return work.thumbnail;
-  const files = manifest[work.id] || [];
-  return files.find(f => /thumbnail\.(jpe?g|png|webp|gif)$/i.test(f)) || files[0] || null;
-};
-
-// マニフェストから有効なギャラリー画像を取得（thumbnail以外を名前順）
-const resolveImages = (work, manifest) => {
-  if (work.images && work.images.length > 0) return work.images;
-  const files = manifest[work.id] || [];
-  return files.filter(f => !/thumbnail\.(jpe?g|png|webp|gif)$/i.test(f));
-};
 
 const WorkDetailPage = () => {
   const { workId } = useParams();
@@ -37,63 +22,35 @@ const WorkDetailPage = () => {
   const [activeIndex, setActiveIndex] = useState(0);
   const [manifest, setManifest] = useState({});
   const [worksTags, setWorksTags] = useState([]); // タグ設定（一覧ページと同じ表示名・色を使う）
-  const navigate = useNavigate();
-  const { setCursor, resetCursor } = useCursor();
+  const location = useLocation();
+  const fromWorks = location.state?.fromWorks;
+  const backUrl = typeof fromWorks === 'string' && /^\/works\/?(\?|$)/.test(fromWorks) ? fromWorks.replace(/^\/works\//, '/works') : '/works';
+  const [error, setError] = useState(false);
+  const [loadedId, setLoadedId] = useState(null);
+  const [retry, setRetry] = useState(0);
+  const [playingId, setPlayingId] = useState(null);
 
-  // 作品データの取得
   useEffect(() => {
-    const getWorkData = async () => {
-      setLoading(true);
-
-      const [workData, allWorks, imageManifest, tagsData] = await Promise.all([
-        fetchWorkById(workId),
-        fetchWorks(),
-        fetchImageManifest(),
-        fetchTags(),
-      ]);
-
-      if (!workData) {
-        navigate('/works');
-        return;
-      }
-
-      setWork(workData);
+    let active = true;
+    setLoading(true); setError(false); setPlayingId(null); setActiveIndex(0);
+    Promise.all([fetchWorks(), fetchImageManifest(), fetchTags()]).then(([allWorks, imageManifest, tagsData]) => {
+      if (!active) return;
+      const current = allWorks.find(item => item.id === workId) || null;
+      setWork(current);
       setManifest(imageManifest);
-      setWorksTags(tagsData?.worksTags || []);
-      // スライドは「動画 → 画像」の順に並ぶので、常に先頭から表示する
-      setActiveIndex(0);
-
-      const related = allWorks
-        .filter(w => w.id !== workId && w.category === workData.category)
-        .slice(0, 3);
-      setRelatedWorks(related);
-      setLoading(false);
-    };
-
-    getWorkData();
-  }, [workId, navigate]);
-
-  if (loading) {
-    return (
-      <div className="loading-container">
-        <div className="loading-spinner"></div>
-        <p>作品データを読み込んでいます...</p>
-      </div>
-    );
-  }
-
-  if (!work) {
-    return null;
-  }
-
-  const effectiveThumbnail = resolveThumb(work, manifest);
-  const effectiveImages = resolveImages(work, manifest);
-
-  // 画像ギャラリー用の画像配列を作成
-  const galleryImages = [
-    ...(effectiveThumbnail ? [effectiveThumbnail] : []),
-    ...effectiveImages.filter(img => img !== effectiveThumbnail)
-  ];
+      setWorksTags(tagsData.worksTags);
+      setRelatedWorks(current ? allWorks.filter(item => item.id !== workId && item.category === current.category).slice(0, 3) : []);
+      setLoadedId(workId);
+    }).catch(error => {
+      console.error('Failed to load work:', error);
+      if (active) { setError(true); setLoadedId(workId); }
+    }).finally(() => { if (active) setLoading(false); });
+    return () => { active = false; };
+  }, [workId, retry]);
+  if (loading || loadedId !== workId) return <LoadingState message="作品データを読み込んでいます..." />;
+  if (error) return <ErrorState onRetry={() => setRetry(n => n + 1)} />;
+  if (!work) return <NotFoundPage />;
+  const galleryImages = resolveGalleryImages(work, manifest);
 
   // 動画と画像を1本のスライド配列にまとめる。動画を先頭に置く。
   // youtube は動画IDの文字列でも配列でも受け付ける（複数本の作品があるため）
@@ -106,12 +63,12 @@ const WorkDetailPage = () => {
   const currentIndex = slides.length > 0 ? Math.min(activeIndex, slides.length - 1) : 0;
   const currentSlide = slides[currentIndex];
 
-  const handleThumbnailClick = (index) => setActiveIndex(index);
+  const handleThumbnailClick = (index) => { setActiveIndex(index); setPlayingId(null); };
 
   // 前後移動（端では反対側へ回り込む）
   const step = (delta) => {
     if (slides.length === 0) return;
-    setActiveIndex((currentIndex + delta + slides.length) % slides.length);
+    handleThumbnailClick((currentIndex + delta + slides.length) % slides.length);
   };
   const handlePrev = () => step(-1);
   const handleNext = () => step(1);
@@ -121,10 +78,8 @@ const WorkDetailPage = () => {
       <div className="container">
         <div className="back-to-works">
           <Link 
-            to="/works" 
+            to={backUrl}
             className="back-link"
-            onMouseEnter={() => setCursor('hover')}
-            onMouseLeave={resetCursor}
           >
             ← 作品一覧に戻る
           </Link>
@@ -165,25 +120,29 @@ const WorkDetailPage = () => {
                 {currentSlide && currentSlide.type === 'video' ? (
                   // YouTube動画表示
                   <div className="youtube-embed-container">
-                    <iframe
+                    {playingId === currentSlide.id ? <iframe
                       key={currentSlide.id}
-                      src={toEmbedUrl(currentSlide.id)}
+                      src={toEmbedUrl(currentSlide.id) + "?autoplay=1"}
                       title={work.title}
                       frameBorder="0"
                       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                       referrerPolicy="strict-origin-when-cross-origin"
                       allowFullScreen
-                    ></iframe>
+                    /> : <button type="button" className="video-poster" onClick={() => setPlayingId(currentSlide.id)} aria-label={`${work.title} の動画を再生`}>
+                      <WorkImage src={youTubeThumbUrl(currentSlide.id)} alt={work.title} className="gallery-active-image" />
+                      <span className="play-icon" aria-hidden="true">▶</span>
+                    </button>}
+                    <a className="video-external" href={`https://www.youtube.com/watch?v=${currentSlide.id}`} target="_blank" rel="noopener noreferrer">YouTube ↗</a>
                   </div>
                 ) : (
                   // 画像表示
-                  currentSlide && (
-                    <img
-                      src={toAssetUrl(currentSlide.path)}
+                  currentSlide ? (
+                    <WorkImage
+                      src={getAssetPath(currentSlide.path)}
                       alt={`${work.title} - ${currentIndex + 1}`}
                       className="gallery-active-image"
                     />
-                  )
+                  ) : <WorkImage src={null} alt={work.title} className="gallery-active-image" />
                 )}
 
                 {/* ナビゲーションボタン */}
@@ -192,18 +151,14 @@ const WorkDetailPage = () => {
                     <button 
                       className="gallery-nav prev"
                       onClick={handlePrev}
-                      onMouseEnter={() => setCursor('hover')}
-                      onMouseLeave={resetCursor}
-                      aria-label="前の画像"
+                      aria-label="前のメディア"
                     >
                       ←
                     </button>
                     <button 
                       className="gallery-nav next"
                       onClick={handleNext}
-                      onMouseEnter={() => setCursor('hover')}
-                      onMouseLeave={resetCursor}
-                      aria-label="次の画像"
+                      aria-label="次のメディア"
                     >
                       →
                     </button>
@@ -218,22 +173,20 @@ const WorkDetailPage = () => {
                     <button
                       key={slide.type === 'video' ? `video-${slide.id}` : `image-${slide.path}`}
                       className={`gallery-thumbnail ${slide.type === 'video' ? 'youtube-thumbnail' : ''} ${currentIndex === index ? 'active' : ''}`}
-                      onClick={() => handleThumbnailClick(index)}
-                      onMouseEnter={() => setCursor('hover')}
-                      onMouseLeave={resetCursor}
+                      onClick={() => handleThumbnailClick(index)} aria-label={`${slide.type === 'video' ? '動画' : '画像'} ${index + 1}`} aria-pressed={currentIndex === index}
                     >
                       {slide.type === 'video' ? (
                         <>
                           <div className="thumbnail-video-icon">▶</div>
                           {/* YouTubeのサムネイルが取得できない場合は▶アイコンだけ残す */}
-                          <img
+                          <WorkImage
                             src={youTubeThumbUrl(slide.id)}
                             alt={`${work.title} - 動画 ${index + 1}`}
-                            onError={(e) => { e.currentTarget.style.visibility = 'hidden'; }}
+                            loading="lazy"
                           />
                         </>
                       ) : (
-                        <img src={toAssetUrl(slide.path)} alt={`${work.title} - ${index + 1}`} />
+                        <WorkImage src={getAssetPath(slide.path)} alt={`${work.title} - ${index + 1}`} loading="lazy" />
                       )}
                     </button>
                   ))}
@@ -301,18 +254,16 @@ const WorkDetailPage = () => {
                 </div>
               )}
 
-              {work.links && work.links.length > 0 && (
+              {work.links?.some(link => safeExternalUrl(link.url)) && (
                 <div className="work-detail-links">
                   <h2>リンク</h2>
                   <ul className="links-list">
-                    {work.links.map((link, index) => (
+                    {work.links.filter(link => safeExternalUrl(link.url)).map((link, index) => (
                       <li key={index} className="link-item">
                         <a
-                          href={link.url}
+                          href={safeExternalUrl(link.url)}
                           target="_blank"
                           rel="noopener noreferrer"
-                          onMouseEnter={() => setCursor('hover')}
-                          onMouseLeave={resetCursor}
                         >
                           {link.label || link.url}
                         </a>
@@ -339,24 +290,10 @@ const WorkDetailPage = () => {
                     transition={{ duration: 0.3 }}
                   >
                     <Link 
-                      to={`/works/${relatedWork.id}`}
-                      onMouseEnter={() => setCursor('hover')}
-                      onMouseLeave={resetCursor}
+                      to={`/works/${relatedWork.id}`} state={{ fromWorks: backUrl }}
                     >
                       <div className="related-thumbnail">
-                        <div
-                          className="related-image"
-                          style={{
-                            backgroundImage: (() => {
-                              // 共通の解決処理を使う。ローカル画像を持たない作品でも
-                              // YouTubeのサムネイルにフォールバックする
-                              const thumb = resolveThumbUrl(relatedWork, manifest);
-                              return thumb
-                                ? `url(${thumb})`
-                                : 'linear-gradient(-45deg, var(--accent), var(--accent-secondary))';
-                            })()
-                          }}
-                        />
+                        <WorkImage className="related-image" src={resolveThumbUrl(relatedWork, manifest)} alt={relatedWork.title} loading="lazy" />
                       </div>
                       <h3 className="related-work-title">{relatedWork.title}</h3>
                     </Link>
@@ -370,10 +307,8 @@ const WorkDetailPage = () => {
         <div className="work-navigation">
           <ScrollAnimation type="fadeUp">
             <Link 
-              to="/works" 
+              to={backUrl}
               className="button secondary"
-              onMouseEnter={() => setCursor('hover')}
-              onMouseLeave={resetCursor}
             >
               全ての作品を見る
             </Link>
