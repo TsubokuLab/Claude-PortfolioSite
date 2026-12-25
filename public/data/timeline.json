@@ -55,7 +55,10 @@
         "description": "ソニーの6インチ空間再現ディスプレイ「ELF-MN1」の発表会・メディア体験会にて、ELF-MN1向け作品「Rain Shelter - 雨宿り」を展示。",
         "url": "https://av.watch.impress.co.jp/docs/topic/2152028.html",
         "venue": "",
-        "venue_url": ""
+        "venue_url": "",
+        "works": [
+          "rain-shelter"
+        ]
       },
       {
         "date": "2026-09-27",
@@ -77,7 +80,12 @@
         "description": "出品作品：七色小道、Vertexceed、つくもがみ",
         "url": "https://www.kanoyashimin.jp/art/doc/2026061000016",
         "venue": "鹿児島県　リナシティかのや（鹿屋市市民交流センター）",
-        "venue_url": "https://www.kanoyashimin.jp/art/doc/2026061000016"
+        "venue_url": "https://www.kanoyashimin.jp/art/doc/2026061000016",
+        "works": [
+          "nanairo-komichi",
+          "vertexceed",
+          "tsukumogami"
+        ]
       },
       {
         "date": "2026-07-18",
@@ -88,7 +96,11 @@
         "description": "出品作品：幻想シアター、展覧会の絵",
         "url": "https://nsttv.com/event_info/magic_world/",
         "venue": "新潟県　新潟県立自然科学館",
-        "venue_url": "https://nsttv.com/event_info/magic_world/"
+        "venue_url": "https://nsttv.com/event_info/magic_world/",
+        "works": [
+          "fantasy-theater",
+          "exhibition-picture"
+        ]
       },
       {
         "date": "2026-07-18",
@@ -99,7 +111,10 @@
         "description": "出品作品：幻想シアター",
         "url": "https://www.town.asahi.toyama.jp/section/buntai/R8_hikari%20meguru%20asobu.html",
         "venue": "富山県　朝日町立ふるさと美術館",
-        "venue_url": "https://www.town.asahi.toyama.jp/section/buntai/R8_hikari%20meguru%20asobu.html"
+        "venue_url": "https://www.town.asahi.toyama.jp/section/buntai/R8_hikari%20meguru%20asobu.html",
+        "works": [
+          "fantasy-theater"
+        ]
       },
       {
         "date": "2026-07-17",
@@ -110,7 +125,12 @@
         "description": "出品作品：つくもがみ、幻想シアター、展覧会の絵",
         "url": "https://event.hokkaido-np.co.jp/mahou-museum/",
         "venue": "北海道　北海道立近代美術館",
-        "venue_url": "https://event.hokkaido-np.co.jp/mahou-museum/"
+        "venue_url": "https://event.hokkaido-np.co.jp/mahou-museum/",
+        "works": [
+          "tsukumogami",
+          "fantasy-theater",
+          "exhibition-picture"
+        ]
       },
       {
         "date": "2026-07-14",
@@ -121,7 +141,11 @@
         "description": "出品作品：Cosmic Square、睡蓮の庭（新作）",
         "url": "https://e-zofukuoka.com/special/mahou_museum/",
         "venue": "福岡県　BOSS E・ZO FUKUOKA",
-        "venue_url": "https://e-zofukuoka.com/special/mahou_museum/"
+        "venue_url": "https://e-zofukuoka.com/special/mahou_museum/",
+        "works": [
+          "cosmic-square",
+          "water-lily-garden"
+        ]
       },
       {
         "date": "2026-07-11",
@@ -143,7 +167,11 @@
         "description": "出品作品：七色小道、展覧会の絵",
         "url": "https://www.sagawa-artmuseum.or.jp/plan/2026/04/post-175.html",
         "venue": "滋賀県　佐川美術館",
-        "venue_url": "https://www.sagawa-artmuseum.or.jp/plan/2026/04/post-175.html"
+        "venue_url": "https://www.sagawa-artmuseum.or.jp/plan/2026/04/post-175.html",
+        "works": [
+          "nanairo-komichi",
+          "exhibition-picture"
+        ]
       },
       {
         "date": "2026-04-25",
@@ -192,7 +220,11 @@
         "description": "出品作品：七色小道、展覧会の絵",
         "url": "https://www.skipcity.jp/event/vm/labyrinth/",
         "venue": "SKIPシティ 映像ミュージアム",
-        "venue_url": "https://www.skipcity.jp/event/vm/labyrinth/"
+        "venue_url": "https://www.skipcity.jp/event/vm/labyrinth/",
+        "works": [
+          "nanairo-komichi",
+          "exhibition-picture"
+        ]
       },
       {
         "date": "2025-08-02",
@@ -203,7 +235,12 @@
         "description": "出品作品：つくもがみ、幻想シアター、展覧会の絵",
         "url": "https://www.tokai-tv.com/events/magicmuseum2025/",
         "venue": "愛知県　松坂屋美術館",
-        "venue_url": "https://www.tokai-tv.com/events/magicmuseum2025/"
+        "venue_url": "https://www.tokai-tv.com/events/magicmuseum2025/",
+        "works": [
+          "tsukumogami",
+          "fantasy-theater",
+          "exhibition-picture"
+        ]
       },
       {
         "date": "2025-07-28",
@@ -215,7 +252,10 @@
         "description": "リバプールFC来日にあわせて渋谷で開催された展示イベント。漫画の主人公になって自分だけの漫画が持ち帰れるイマーシブ体験コンテンツを、CALAR.ink のチームで企画から担当。",
         "url": "https://prtimes.jp/main/html/rd/p/000007483.000001719.html",
         "venue": "東京都　渋谷",
-        "venue_url": ""
+        "venue_url": "",
+        "works": [
+          "kodansha-pk-challenge"
+        ]
       },
       {
         "date": "2025-07-19",
@@ -226,7 +266,11 @@
         "description": "出品作品：幻想シアター、展覧会の絵",
         "url": "https://www.ohk.co.jp/mahou-museum/",
         "venue": "岡山シティミュージアム",
-        "venue_url": "https://www.ohk.co.jp/mahou-museum/"
+        "venue_url": "https://www.ohk.co.jp/mahou-museum/",
+        "works": [
+          "fantasy-theater",
+          "exhibition-picture"
+        ]
       },
       {
         "date": "2025-07-19",
@@ -237,7 +281,11 @@
         "description": "出品作品：つくもがみ、展覧会の絵",
         "url": "https://www.city.fukui.lg.jp/kankou/bunka/sisetu/p071556.html",
         "venue": "福井市美術館［アートラボふくい］",
-        "venue_url": "https://www.city.fukui.lg.jp/kankou/bunka/sisetu/p071556.html"
+        "venue_url": "https://www.city.fukui.lg.jp/kankou/bunka/sisetu/p071556.html",
+        "works": [
+          "tsukumogami",
+          "exhibition-picture"
+        ]
       },
       {
         "date": "2025-07-15",
@@ -248,7 +296,13 @@
         "description": "出品作品：七色小道、Vertexceed、つくもがみ、展覧会の絵",
         "url": "https://www.onojo-occm.jp/li/150/20220321091734.html",
         "venue": "大野城心のふるさと館",
-        "venue_url": "https://www.onojo-occm.jp/li/150/20220321091734.html"
+        "venue_url": "https://www.onojo-occm.jp/li/150/20220321091734.html",
+        "works": [
+          "nanairo-komichi",
+          "vertexceed",
+          "tsukumogami",
+          "exhibition-picture"
+        ]
       },
       {
         "date": "2025-07-12",
@@ -259,7 +313,12 @@
         "description": "出品作品：つくもがみ、幻想シアター、展覧会の絵",
         "url": "https://www.yumeminatotower.gr.jp/events/みて%E3%80%80ふれて%E3%80%80光とあそぶ%E3%80%80魔法の美術館/",
         "venue": "夢みなとタワー",
-        "venue_url": "https://www.yumeminatotower.gr.jp/events/みて%E3%80%80ふれて%E3%80%80光とあそぶ%E3%80%80魔法の美術館/"
+        "venue_url": "https://www.yumeminatotower.gr.jp/events/みて%E3%80%80ふれて%E3%80%80光とあそぶ%E3%80%80魔法の美術館/",
+        "works": [
+          "tsukumogami",
+          "fantasy-theater",
+          "exhibition-picture"
+        ]
       },
       {
         "date": "2025-06-07",
@@ -282,7 +341,10 @@
         "description": "「技研公開2025」にて、触覚と香りで体感する３次元コンテンツの制作に参加しました。",
         "url": "https://www.nhk.or.jp/strl/open2025/",
         "venue": "NHK放送技術研究所",
-        "venue_url": "https://www.nhk.or.jp/strl/open2025/"
+        "venue_url": "https://www.nhk.or.jp/strl/open2025/",
+        "works": [
+          "nhk-showa-100-experience"
+        ]
       },
       {
         "date": "2025-04-23",
@@ -726,7 +788,12 @@
         "description": "出品作品：展覧会の絵、つくもがみ、幻想シアター",
         "url": "https://www.instagram.com/hulihuliseason",
         "venue": "韓国　京畿道金浦市",
-        "venue_url": "https://www.instagram.com/hulihuliseason"
+        "venue_url": "https://www.instagram.com/hulihuliseason",
+        "works": [
+          "exhibition-picture",
+          "tsukumogami",
+          "fantasy-theater"
+        ]
       },
       {
         "date": "2022-12-03",
@@ -896,7 +963,10 @@
         "description": "11/20-12/26 ノスタルジックロマン修善寺「カブキノヒカリ展 in SHUZENJI」展示",
         "url": "https://www.shuzenji-kankou.com/autumn2021.html",
         "venue": "伊豆半島 修善寺",
-        "venue_url": "https://www.shuzenji-kankou.com/autumn2021.html"
+        "venue_url": "https://www.shuzenji-kankou.com/autumn2021.html",
+        "works": [
+          "kabuki-hikari"
+        ]
       },
       {
         "date": "2021-11-18",
@@ -1226,7 +1296,10 @@
         "description": "2/28-3/8 Media Ambition Tokyo「不可視彫像」展示",
         "url": "http://mediaambitiontokyo.jp/",
         "venue": "六本木",
-        "venue_url": "http://mediaambitiontokyo.jp/"
+        "venue_url": "http://mediaambitiontokyo.jp/",
+        "works": [
+          "invisible-sculpture"
+        ]
       },
       {
         "date": "2020-02-15",
@@ -1259,7 +1332,10 @@
         "description": "1/29-2/3 「カブキノヒカリ展」展示",
         "url": "http://www.madokapia.or.jp/events/",
         "venue": "福岡県 大野城まどかぴあ",
-        "venue_url": "http://www.madokapia.or.jp/events/"
+        "venue_url": "http://www.madokapia.or.jp/events/",
+        "works": [
+          "kabuki-hikari"
+        ]
       }
     ]
   },
@@ -1406,7 +1482,10 @@
         "description": "5/12-25 「京都ミライマツリ2019」にてカブキノヒカリ展より3作品を展示",
         "url": "https://www.miraimatsuri.com/",
         "venue": "京都四条・南座",
-        "venue_url": "https://www.miraimatsuri.com/"
+        "venue_url": "https://www.miraimatsuri.com/",
+        "works": [
+          "kabuki-hikari"
+        ]
       },
       {
         "date": "2019-04-27",
@@ -1448,7 +1527,10 @@
         "description": "3/9-31「カブキノヒカリ展」にてメディアアート作品の制作を担当しました。",
         "url": "https://www.shochiku.co.jp/pj/kabukinohikari/",
         "venue": "渋谷MODI",
-        "venue_url": "https://www.shochiku.co.jp/pj/kabukinohikari/"
+        "venue_url": "https://www.shochiku.co.jp/pj/kabukinohikari/",
+        "works": [
+          "kabuki-hikari"
+        ]
       },
       {
         "date": "2019-01-17",
@@ -1768,7 +1850,10 @@
         "description": "3/23-24 MANABIYA -teratail Developer Days- 「つくもがみ」展示",
         "url": "https://manabiya.tech/",
         "venue": "3331 Arts Chiyoda",
-        "venue_url": "http://www.3331.jp/"
+        "venue_url": "http://www.3331.jp/",
+        "works": [
+          "tsukumogami"
+        ]
       },
       {
         "date": "2018-03-23",
@@ -1779,7 +1864,10 @@
         "description": "3/23 - 4/1 すべてを球くして去る波 展「void Sailing()」展示",
         "url": "http://www.moguravr.com/tataraba-virtual/",
         "venue": "タタラバ",
-        "venue_url": "https://tataraba-tataraba.jimdo.com/"
+        "venue_url": "https://tataraba-tataraba.jimdo.com/",
+        "works": [
+          "void-sailing"
+        ]
       },
       {
         "date": "2018-03-22",
@@ -1801,7 +1889,10 @@
         "description": "3/17-27 デジタル未来アート展　Playfull Learning -楽しみながら学ぼう-「つくもがみ」展示",
         "url": "http://www.city.aizuwakamatsu.fukushima.jp/docs/2018012900025/",
         "venue": "會津稽古堂",
-        "venue_url": "http://www.city.aizuwakamatsu.fukushima.jp/docs/2018012900025/"
+        "venue_url": "http://www.city.aizuwakamatsu.fukushima.jp/docs/2018012900025/",
+        "works": [
+          "tsukumogami"
+        ]
       },
       {
         "date": "2018-02-25",
@@ -1885,7 +1976,10 @@
         "description": "「Cosmic Square」初出展示。",
         "url": "http://www.sagawa-artmuseum.or.jp/plan/2017/07/post-78.html",
         "venue": "佐川美術館",
-        "venue_url": "http://www.sagawa-artmuseum.or.jp/plan/2017/07/post-78.html"
+        "venue_url": "http://www.sagawa-artmuseum.or.jp/plan/2017/07/post-78.html",
+        "works": [
+          "cosmic-square"
+        ]
       },
       {
         "date": "2017-11-19",
@@ -1940,7 +2034,10 @@
         "description": "六本木アートナイト「よるのあいまに／During the Night」体感型ライブペインティングショー",
         "url": "http://www.roppongiartnight.com/2017/",
         "venue": "六本木アートナイト",
-        "venue_url": "http://www.roppongiartnight.com/2017/"
+        "venue_url": "http://www.roppongiartnight.com/2017/",
+        "works": [
+          "during-the-night"
+        ]
       },
       {
         "date": "2017-09-29",
@@ -1982,7 +2079,10 @@
         "description": "9/14-16 JAPAN VR EXPO 2017「不可視彫像／Invisible Sculpture」展示",
         "url": "http://emp.tsukuba.ac.jp/japanvrexpo2017/",
         "venue": "筑波大学エンパワースタジオ",
-        "venue_url": "http://emp.tsukuba.ac.jp/access/"
+        "venue_url": "http://emp.tsukuba.ac.jp/access/",
+        "works": [
+          "invisible-sculpture"
+        ]
       },
       {
         "date": "2017-08-04",
@@ -1993,7 +2093,10 @@
         "description": "ごはんとアート vol.3　新作「void Sailing();」展示",
         "url": "https://fabcafe.com/tokyo/events/gohantoart_3",
         "venue": "渋谷FabCafe",
-        "venue_url": "https://fabcafe.com/tokyo/events/gohantoart_3"
+        "venue_url": "https://fabcafe.com/tokyo/events/gohantoart_3",
+        "works": [
+          "void-sailing"
+        ]
       },
       {
         "date": "2017-08-02",
@@ -2099,7 +2202,10 @@
         "description": "VRクリエイティブアワード2017 審査・授賞式で「不可視彫像」を展示します。",
         "url": "http://vrc.or.jp/award2017/",
         "venue": "御茶ノ水ソラシティ カンファレンスセンター",
-        "venue_url": "http://vrc.or.jp/award2017/"
+        "venue_url": "http://vrc.or.jp/award2017/",
+        "works": [
+          "invisible-sculpture"
+        ]
       },
       {
         "date": "2017-06-01",
@@ -2199,7 +2305,11 @@
         "description": "GUGEN2016 展示会・授賞式 【陣痛共有デバイス「Happy Pain」】【パンツが見える夢のメガネ「Delta Glass」】展示",
         "url": "https://gugen.jp/2016contest-overview",
         "venue": "秋葉原コンベンションホール",
-        "venue_url": "http://www.akibahall.jp/data/access.html"
+        "venue_url": "http://www.akibahall.jp/data/access.html",
+        "works": [
+          "happy-pain",
+          "delta-glass"
+        ]
       },
       {
         "date": "2016-12-16",
@@ -2265,7 +2375,10 @@
         "description": "11/19-20 茨城県北芸術祭「Achromatic World - いろのないせかい」 ライブペイントパフォーマンスショー",
         "url": "http://calar.ink/",
         "venue": "旧美和中学校",
-        "venue_url": "https://kenpoku-art.jp/venues/17/"
+        "venue_url": "https://kenpoku-art.jp/venues/17/",
+        "works": [
+          "achromatic-world"
+        ]
       },
       {
         "date": "2016-11-14",
@@ -2287,7 +2400,10 @@
         "description": "11/3-6 茨城県北芸術祭「Achromatic World - いろのないせかい」 ライブペイントパフォーマンスショー",
         "url": "http://calar.ink/",
         "venue": "旧美和中学校",
-        "venue_url": "https://kenpoku-art.jp/venues/17/"
+        "venue_url": "https://kenpoku-art.jp/venues/17/",
+        "works": [
+          "achromatic-world"
+        ]
       },
       {
         "date": "2016-10-15",
@@ -2298,7 +2414,10 @@
         "description": "10/15-16 茨城県北芸術祭「Achromatic World - いろのないせかい」 ライブペイントパフォーマンスショー",
         "url": "http://calar.ink/",
         "venue": "旧美和中学校",
-        "venue_url": "https://kenpoku-art.jp/venues/17/"
+        "venue_url": "https://kenpoku-art.jp/venues/17/",
+        "works": [
+          "achromatic-world"
+        ]
       },
       {
         "date": "2016-10-08",
@@ -2309,7 +2428,10 @@
         "description": "10/8-10 茨城県北芸術祭「Achromatic World - いろのないせかい」 ライブペイントパフォーマンスショー",
         "url": "http://calar.ink/",
         "venue": "旧美和中学校",
-        "venue_url": "https://kenpoku-art.jp/venues/17/"
+        "venue_url": "https://kenpoku-art.jp/venues/17/",
+        "works": [
+          "achromatic-world"
+        ]
       },
       {
         "date": "2016-10-02",
@@ -2341,7 +2463,10 @@
         "description": "9/17-11/20 茨城県北芸術祭「Achromatic World - いろのないせかい」展示",
         "url": "https://kenpoku-art.jp/artists/calar-inc/",
         "venue": "旧美和中学校",
-        "venue_url": "https://kenpoku-art.jp/venues/17/"
+        "venue_url": "https://kenpoku-art.jp/venues/17/",
+        "works": [
+          "achromatic-world"
+        ]
       },
       {
         "date": "2016-09-17",
@@ -2352,7 +2477,10 @@
         "description": "9/17-19 茨城県北芸術祭「Achromatic World - いろのないせかい」 ライブペイントパフォーマンスショー",
         "url": "http://calar.ink/",
         "venue": "旧美和中学校",
-        "venue_url": "https://kenpoku-art.jp/venues/17/"
+        "venue_url": "https://kenpoku-art.jp/venues/17/",
+        "works": [
+          "achromatic-world"
+        ]
       },
       {
         "date": "2016-07-27",

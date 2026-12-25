@@ -33,6 +33,7 @@ export async function fetchActivities() {
     id: event.id || `${year.year}-${index}`,
     type: event.type || 'exhibition', description: event.description || '',
     venue: event.venue || '', venue_url: event.venue_url || '', url: event.url || '',
+    works: Array.isArray(event.works) ? event.works : [],
   }))).sort((a, b) => new Date(b.date) - new Date(a.date));
 }
 export async function fetchImageManifest() {

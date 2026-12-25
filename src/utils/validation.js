@@ -54,5 +54,6 @@ export function validateActivity(event, tags) {
   const types = Array.isArray(event.type) ? event.type : [event.type];
   if (!types.length || types.some(type => !tags.some(tag => tag.id === type))) throw new Error('活動タグが未登録です。');
   for (const key of ['url','venue_url']) if (event[key] && !safeExternalUrl(event[key])) throw new Error(`${key} はHTTPまたはHTTPSのURLにしてください。`);
+  if (event.works != null && (!Array.isArray(event.works) || event.works.some(id => !isId(id)))) throw new Error('works は作品IDの配列にしてください。');
   return event;
 }
