@@ -882,7 +882,10 @@
         "description": "バーチャルマーケット202 Winter ブース出展",
         "url": "https://winter2022.vket.com/world/7",
         "venue": "バーチャルマーケット2022 Winter",
-        "venue_url": "https://winter2022.vket.com/"
+        "venue_url": "https://winter2022.vket.com/",
+        "works": [
+          "vertex"
+        ]
       },
       {
         "date": "2022-11-01",
@@ -915,7 +918,10 @@
         "description": "バーチャルマーケット2022 Summer ブース出展",
         "url": "https://twitter.com/kohack_v/status/1553697650608074752?s=20&t=PMGURgRAUDnl1xLzJYKnuQ",
         "venue": "バーチャルマーケット2022 Summer",
-        "venue_url": "https://summer2022.vket.com/"
+        "venue_url": "https://summer2022.vket.com/",
+        "works": [
+          "vertex"
+        ]
       },
       {
         "date": "2022-08-07",
@@ -948,7 +954,13 @@
         "description": "7/15-9/4 長野県上田市立美術館「魔法の美術館」展示",
         "url": "https://www.nbs-tv.co.jp/mahou_ueda_2022/",
         "venue": "長野県上田市立美術館(サントミューゼ)",
-        "venue_url": "https://www.nbs-tv.co.jp/mahou_ueda_2022/"
+        "venue_url": "https://www.nbs-tv.co.jp/mahou_ueda_2022/",
+        "works": [
+          "cosmic-square",
+          "tsukumogami",
+          "fantasy-theater",
+          "exhibition-picture"
+        ]
       },
       {
         "date": "2022-07-15",
@@ -959,7 +971,12 @@
         "description": "7/15-9/11 長崎県壱岐市立一支国博物館「光のラビリンス2」",
         "url": "http://www.iki-haku.jp/news2-2/news2.cgi?mode=view&no=1692",
         "venue": "長崎県 壱岐市立一支国博物館",
-        "venue_url": "http://www.iki-haku.jp/news2-2/news2.cgi?mode=view&no=1692"
+        "venue_url": "http://www.iki-haku.jp/news2-2/news2.cgi?mode=view&no=1692",
+        "works": [
+          "cosmic-square",
+          "fantasy-theater",
+          "exhibition-picture"
+        ]
       },
       {
         "date": "2022-06-18",
@@ -970,7 +987,13 @@
         "description": "6/18-8/28 福島県郡山市立美術館「魔法の美術館」展示",
         "url": "https://www.city.koriyama.lg.jp/site/artmuseum/36724.html",
         "venue": "福島県 郡山市立美術館",
-        "venue_url": "https://www.city.koriyama.lg.jp/site/artmuseum/36724.html"
+        "venue_url": "https://www.city.koriyama.lg.jp/site/artmuseum/36724.html",
+        "works": [
+          "nanairo-komichi",
+          "tsukumogami",
+          "fantasy-theater",
+          "exhibition-picture"
+        ]
       },
       {
         "date": "2022-06-11",
@@ -1099,7 +1122,11 @@
         "description": "8/14-9/5 シンフォニア岩国（山口県民文化ホールいわくに）「光のラビリンス」展示",
         "url": "https://www.sinfonia-iwakuni.com/calendar/2021/08/046150.html",
         "venue": "シンフォニア岩国",
-        "venue_url": "https://www.sinfonia-iwakuni.com/calendar/2021/08/046150.html"
+        "venue_url": "https://www.sinfonia-iwakuni.com/calendar/2021/08/046150.html",
+        "works": [
+          "tsukumogami",
+          "nanairo-komichi"
+        ]
       },
       {
         "date": "2021-07-17",
@@ -1110,7 +1137,11 @@
         "description": "7/17-9/26 北海道立函館美術館「魔法の美術館」展示",
         "url": "http://event.hokkaido-np.co.jp/mahou/",
         "venue": "北海道立函館美術館",
-        "venue_url": "http://event.hokkaido-np.co.jp/mahou/"
+        "venue_url": "http://event.hokkaido-np.co.jp/mahou/",
+        "works": [
+          "tsukumogami",
+          "nanairo-komichi"
+        ]
       },
       {
         "date": "2021-06-12",
@@ -1143,7 +1174,11 @@
         "description": "4/9-6/16 砺波市美術館「2021となみチューリップフェア特別展　魔法の美術館」展示",
         "url": "https://www.tonami-art-museum.jp/archives/272",
         "venue": "砺波市美術館",
-        "venue_url": "https://www.tonami-art-museum.jp/archives/272"
+        "venue_url": "https://www.tonami-art-museum.jp/archives/272",
+        "works": [
+          "tsukumogami",
+          "cosmic-square"
+        ]
       },
       {
         "date": "2021-03-06",
@@ -1212,7 +1247,10 @@
         "description": "「あたらしいふつう」展にて、VRChat上の展示を出展します。",
         "url": "https://fabcafe.com/jp/events/newnormal_ten/",
         "venue": "「あたらしいふつう」展",
-        "venue_url": "https://fabcafe.com/jp/events/newnormal_ten/"
+        "venue_url": "https://fabcafe.com/jp/events/newnormal_ten/",
+        "works": [
+          "tsubokura-virtual-museum"
+        ]
       },
       {
         "date": "2020-11-27",
@@ -1450,7 +1488,12 @@
         "description": "8/3-9/16 群馬県「光のラビリンス」展示",
         "url": "https://kodomonokunijidoukaikan.jimdo.com/",
         "venue": "ぐんまこどもの国児童会館",
-        "venue_url": "https://kodomonokunijidoukaikan.jimdo.com/"
+        "venue_url": "https://kodomonokunijidoukaikan.jimdo.com/",
+        "works": [
+          "nanairo-komichi",
+          "tsukumogami",
+          "vertexceed"
+        ]
       },
       {
         "date": "2019-08-01",
@@ -1461,7 +1504,10 @@
         "description": "8/1-8/25 石川県小松市 「マジカリアル展」不可視美術館 展示",
         "url": "https://science-hills-komatsu.jp/wp/event/20203/2019-08-01/",
         "venue": "サイエンスヒルズこまつ",
-        "venue_url": "https://science-hills-komatsu.jp/wp/event/20203/2019-08-01/"
+        "venue_url": "https://science-hills-komatsu.jp/wp/event/20203/2019-08-01/",
+        "works": [
+          "invisible-sculpture"
+        ]
       },
       {
         "date": "2019-07-24",
@@ -1472,7 +1518,12 @@
         "description": "7/24-9/1 山口県「魔法の美術館」展示",
         "url": "https://tys.co.jp/event/event/%E3%82%A2%E3%83%BC%E3%83%88%E5%BC%95%E8%B6%8A%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%E5%B1%B1%E5%8F%A3-presents-%E9%AD%94%E6%B3%95%E3%81%AE%E7%BE%8E%E8%A1%93%E9%A4%A8/",
         "venue": "アスピラート［山口県 防府市地域交流センター］",
-        "venue_url": "https://tys.co.jp/event/event/%E3%82%A2%E3%83%BC%E3%83%88%E5%BC%95%E8%B6%8A%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%E5%B1%B1%E5%8F%A3-presents-%E9%AD%94%E6%B3%95%E3%81%AE%E7%BE%8E%E8%A1%93%E9%A4%A8/"
+        "venue_url": "https://tys.co.jp/event/event/%E3%82%A2%E3%83%BC%E3%83%88%E5%BC%95%E8%B6%8A%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%E5%B1%B1%E5%8F%A3-presents-%E9%AD%94%E6%B3%95%E3%81%AE%E7%BE%8E%E8%A1%93%E9%A4%A8/",
+        "works": [
+          "nanairo-komichi",
+          "tsukumogami",
+          "fantasy-theater"
+        ]
       },
       {
         "date": "2019-07-20",
@@ -1483,7 +1534,12 @@
         "description": "7/20-9/8 愛知県「魔法の美術館」展示",
         "url": "http://www.toyohashi-bihaku.jp/",
         "venue": "豊橋市美術博物館",
-        "venue_url": "http://www.toyohashi-bihaku.jp/"
+        "venue_url": "http://www.toyohashi-bihaku.jp/",
+        "works": [
+          "nanairo-komichi",
+          "tsukumogami",
+          "cosmic-square"
+        ]
       },
       {
         "date": "2019-07-20",
@@ -1494,7 +1550,12 @@
         "description": "7/20-9/8 岩手県「魔法の美術館　-光と遊ぶ超体感型ミュージアム-」展示",
         "url": "https://www.ibc.co.jp/event/?itemid=1156",
         "venue": "盛岡市民文化ホール",
-        "venue_url": "https://www.ibc.co.jp/event/?itemid=1156"
+        "venue_url": "https://www.ibc.co.jp/event/?itemid=1156",
+        "works": [
+          "nanairo-komichi",
+          "tsukumogami",
+          "fantasy-diorama"
+        ]
       },
       {
         "date": "2019-07-19",
@@ -1505,7 +1566,13 @@
         "description": "7/19-9/1 福井県「魔法の美術館」展示",
         "url": "http://www.art.museum.city.fukui.fukui.jp/",
         "venue": "福井市美術館［アートラボふくい］",
-        "venue_url": "http://www.art.museum.city.fukui.fukui.jp/"
+        "venue_url": "http://www.art.museum.city.fukui.fukui.jp/",
+        "works": [
+          "nanairo-komichi",
+          "vertexceed",
+          "cosmic-square",
+          "fantasy-theater"
+        ]
       },
       {
         "date": "2019-07-13",
@@ -1516,7 +1583,13 @@
         "description": "7/13-8/25 沖縄県「魔法の美術館　リターンズ」展示",
         "url": "http://museum.city.urasoe.lg.jp/docs/2019062600033/",
         "venue": "浦添市美術館",
-        "venue_url": "http://museum.city.urasoe.lg.jp/docs/2019062600033/"
+        "venue_url": "http://museum.city.urasoe.lg.jp/docs/2019062600033/",
+        "works": [
+          "tsukumogami",
+          "vertexceed",
+          "cosmic-square",
+          "fantasy-theater"
+        ]
       },
       {
         "date": "2019-07-13",
@@ -1527,7 +1600,12 @@
         "description": "7/13-9/1 秋田県「魔法の美術館 リミックス」展示",
         "url": "https://www.akita-abs.co.jp/mahou-remix/",
         "venue": "秋田ふるさと村",
-        "venue_url": "https://www.akita-abs.co.jp/mahou-remix/"
+        "venue_url": "https://www.akita-abs.co.jp/mahou-remix/",
+        "works": [
+          "tsukumogami",
+          "cosmic-square",
+          "fantasy-diorama"
+        ]
       },
       {
         "date": "2019-06-15",
@@ -1538,7 +1616,12 @@
         "description": "6/15-8/25 愛媛県「魔法の美術館」展示",
         "url": "https://ehime-art.jp/mahou-museum/",
         "venue": "愛媛県美術館",
-        "venue_url": "https://ehime-art.jp/mahou-museum/"
+        "venue_url": "https://ehime-art.jp/mahou-museum/",
+        "works": [
+          "nanairo-komichi",
+          "tsukumogami",
+          "fantasy-diorama"
+        ]
       },
       {
         "date": "2019-06-15",
@@ -1549,7 +1632,11 @@
         "description": "6/15-9/1 新潟県「光と遊ぶ超体感型ミュージアム　帰ってきた！魔法の美術館」展示",
         "url": "https://www.city.niigata.lg.jp/smph/nam/exhibitions/fy2019exh/mahou2019.html",
         "venue": "新潟市新津美術館",
-        "venue_url": "https://www.city.niigata.lg.jp/smph/nam/exhibitions/fy2019exh/mahou2019.html"
+        "venue_url": "https://www.city.niigata.lg.jp/smph/nam/exhibitions/fy2019exh/mahou2019.html",
+        "works": [
+          "tsukumogami",
+          "fantasy-diorama"
+        ]
       },
       {
         "date": "2019-05-12",
@@ -1572,7 +1659,12 @@
         ],
         "title": "4/27-11/24 韓国光明「魔法の美術館」展示",
         "description": "4/27-11/24 韓国光明「魔法の美術館」展示",
-        "venue": "光明洞窟ラスコー展示館"
+        "venue": "光明洞窟ラスコー展示館",
+        "works": [
+          "nanairo-komichi",
+          "vertexceed",
+          "fantasy-diorama"
+        ]
       },
       {
         "date": "2019-04-06",
@@ -1594,7 +1686,11 @@
         "description": "3/16-4/7 静岡県「魔法の美術館 リミックス ～光と遊ぶ春のワンダーランド～」展示",
         "url": "https://www.marinart.jp/event/index.html?m=194",
         "venue": "静岡市清水文化会館 マリナート",
-        "venue_url": "https://www.marinart.jp/event/index.html?m=194"
+        "venue_url": "https://www.marinart.jp/event/index.html?m=194",
+        "works": [
+          "vertexceed",
+          "cosmic-square"
+        ]
       },
       {
         "date": "2019-03-09",
@@ -1646,7 +1742,12 @@
         "description": "12/14-1/14 岡山県「魔法の美術館　ヒ・カ・リをあやつれ！体感★不思議空間！」展示",
         "url": "https://www.ohk.co.jp/mahou/",
         "venue": "岡山シティミュージアム",
-        "venue_url": "https://www.ohk.co.jp/mahou/"
+        "venue_url": "https://www.ohk.co.jp/mahou/",
+        "works": [
+          "invisible-sculpture",
+          "fantasy-diorama",
+          "cosmic-square"
+        ]
       },
       {
         "date": "2018-11-25",
@@ -1692,7 +1793,11 @@
         "description": "10/13-1/14 福岡県北九州市「光のふしぎ展２」展示",
         "url": "https://www.kigs.jp/event/2018/09/371.php",
         "venue": "北九州イノベーションギャラリー",
-        "venue_url": "https://www.kigs.jp/event/2018/09/371.php"
+        "venue_url": "https://www.kigs.jp/event/2018/09/371.php",
+        "works": [
+          "nanairo-komichi",
+          "vertexceed"
+        ]
       },
       {
         "date": "2018-10-06",
@@ -1725,7 +1830,13 @@
         "description": "8/25-9/30 福岡県「魔法の美術館リターンズ」展示",
         "url": "http://mu-mahoh-fukuoka.com/",
         "venue": "福岡アジア美術館",
-        "venue_url": "http://faam.city.fukuoka.lg.jp/home.html"
+        "venue_url": "http://faam.city.fukuoka.lg.jp/home.html",
+        "works": [
+          "tsukumogami",
+          "invisible-sculpture",
+          "fantasy-diorama",
+          "cosmic-square"
+        ]
       },
       {
         "date": "2018-08-15",
@@ -1768,7 +1879,13 @@
         "description": "7/21-9/2 長崎県「魔法の美術館：リミックス」展示",
         "url": "https://www.nagasaki-np.co.jp/jigyo/mahou/",
         "venue": "長崎県美術館",
-        "venue_url": "http://www.nagasaki-museum.jp/"
+        "venue_url": "http://www.nagasaki-museum.jp/",
+        "works": [
+          "vertexceed",
+          "tsukumogami",
+          "fantasy-diorama",
+          "cosmic-square"
+        ]
       },
       {
         "date": "2018-07-14",
@@ -1779,7 +1896,11 @@
         "description": "7/14-9/2 栃木県「光と遊ぶ超体感型ミュージアム　魔法の美術館」展示",
         "url": "http://www.city.tochigi-sakura.lg.jp/site/sakura-museum/",
         "venue": "さくら市ミュージアム-荒井寛方記念館-",
-        "venue_url": "http://www.city.tochigi-sakura.lg.jp/site/sakura-museum/"
+        "venue_url": "http://www.city.tochigi-sakura.lg.jp/site/sakura-museum/",
+        "works": [
+          "nanairo-komichi",
+          "vertexceed"
+        ]
       },
       {
         "date": "2018-07-14",
@@ -1790,7 +1911,13 @@
         "description": "7/14-9/2 兵庫県「魔法の美術館 ― 光と遊ぶ超体感型ミュージアム」展示",
         "url": "http://www.fashionmuseum.or.jp/museum/special/mahou_museum",
         "venue": "神戸ファッション美術館",
-        "venue_url": "http://www.fashionmuseum.or.jp/"
+        "venue_url": "http://www.fashionmuseum.or.jp/",
+        "works": [
+          "nanairo-komichi",
+          "vertexceed",
+          "tsukumogami",
+          "fantasy-diorama"
+        ]
       },
       {
         "date": "2018-07-14",
@@ -1801,7 +1928,12 @@
         "description": "7/14-9/9 広島県「魔法の美術館 ― 光と遊ぶ超体験型ミュージアム―」展示",
         "url": "http://www.city.fukuyama.hiroshima.jp/site/fukuyama-museum/120746.html",
         "venue": "ふくやま美術館",
-        "venue_url": "http://www.city.fukuyama.hiroshima.jp/site/fukuyama-museum/"
+        "venue_url": "http://www.city.fukuyama.hiroshima.jp/site/fukuyama-museum/",
+        "works": [
+          "nanairo-komichi",
+          "vertexceed",
+          "fantasy-diorama"
+        ]
       },
       {
         "date": "2018-07-07",
@@ -1812,7 +1944,11 @@
         "description": "7/7-9/24 青森県「光のラビリンス～Art in Wonderland」展示",
         "url": "http://www.kokukagaku.jp/event/683/",
         "venue": "青森県立三沢航空博物館",
-        "venue_url": "http://www.kokukagaku.jp/"
+        "venue_url": "http://www.kokukagaku.jp/",
+        "works": [
+          "vertexceed",
+          "fantasy-diorama"
+        ]
       },
       {
         "date": "2018-06-30",
@@ -1823,7 +1959,15 @@
         "description": "6/30-8/26 山梨県「魔法の美術館 光と遊ぶ、真夏のワンダーランド」展示",
         "url": "http://www.art-museum.pref.yamanashi.jp/exhibition/",
         "venue": "山梨県立美術館",
-        "venue_url": "http://www.art-museum.pref.yamanashi.jp/"
+        "venue_url": "http://www.art-museum.pref.yamanashi.jp/",
+        "works": [
+          "nanairo-komichi",
+          "vertexceed",
+          "invisible-sculpture",
+          "tsukumogami",
+          "fantasy-diorama",
+          "cosmic-square"
+        ]
       },
       {
         "date": "2018-06-30",
@@ -1834,7 +1978,12 @@
         "description": "6/30-9/5 北海道「魔法の美術館 Art in Wonderland」",
         "url": "http://www.dokyoi.pref.hokkaido.lg.jp/hk/obj/tenrankai/tokubetuten.htm#a2",
         "venue": "北海道立帯広美術館",
-        "venue_url": "http://www.dokyoi.pref.hokkaido.lg.jp/hk/obj/tenrankai/tokubetuten.htm#a2"
+        "venue_url": "http://www.dokyoi.pref.hokkaido.lg.jp/hk/obj/tenrankai/tokubetuten.htm#a2",
+        "works": [
+          "nanairo-komichi",
+          "vertexceed",
+          "tsukumogami"
+        ]
       },
       {
         "date": "2018-06-09",
@@ -2002,7 +2151,14 @@
         ],
         "title": "1/20 - 4/1 中国武漢「魔法美术馆」展示",
         "description": "1/20 - 4/1 中国武漢「魔法美术馆」展示",
-        "venue": "Licg Wuhan Shopping Center (武汉荟聚购物中心)"
+        "venue": "Licg Wuhan Shopping Center (武汉荟聚购物中心)",
+        "works": [
+          "vertexceed",
+          "nanairo-komichi",
+          "tsukumogami",
+          "fantasy-diorama",
+          "cosmic-square"
+        ]
       }
     ]
   },
@@ -2056,7 +2212,10 @@
         "venue": "佐川美術館",
         "venue_url": "http://www.sagawa-artmuseum.or.jp/plan/2017/07/post-78.html",
         "works": [
-          "cosmic-square"
+          "cosmic-square",
+          "vertexceed",
+          "invisible-sculpture",
+          "fantasy-diorama"
         ]
       },
       {
@@ -2135,7 +2294,14 @@
         ],
         "title": "9/29 - 1/9 中国瀋陽「魔法美术馆」展示",
         "description": "9/29 - 1/9 中国瀋陽「魔法美术馆」展示",
-        "venue": "沈阳万象汇 (The MIXC of Shenyang)"
+        "venue": "沈阳万象汇 (The MIXC of Shenyang)",
+        "works": [
+          "vertexceed",
+          "nanairo-komichi",
+          "tsukumogami",
+          "fantasy-diorama",
+          "cosmic-square"
+        ]
       },
       {
         "date": "2017-09-16",
@@ -2146,7 +2312,10 @@
         "description": "2017/9/16~2018/3/11 マジカリアル～VR・ARが作り出す不思議体験～ 「不可視美術館」展示",
         "url": "http://skip-city.com/?p=3235",
         "venue": "SKIPシティ",
-        "venue_url": "http://www.skipcity.jp/visit/access/"
+        "venue_url": "http://www.skipcity.jp/visit/access/",
+        "works": [
+          "invisible-sculpture"
+        ]
       },
       {
         "date": "2017-09-14",
@@ -2196,7 +2365,12 @@
         "description": "7/29~9/3 福島県「魔法の美術館」展示",
         "url": "http://www.city.iwaki.lg.jp/www/contents/1490248461625/index.html",
         "venue": "福島県 いわき市立美術館",
-        "venue_url": "http://www.city.iwaki.lg.jp/www/contents/1490248461625/index.html"
+        "venue_url": "http://www.city.iwaki.lg.jp/www/contents/1490248461625/index.html",
+        "works": [
+          "nanairo-komichi",
+          "vertexceed",
+          "invisible-sculpture"
+        ]
       },
       {
         "date": "2017-07-22",
@@ -2218,7 +2392,12 @@
         "description": "7/21~9/3 長野県 「魔法の美術館」展示",
         "url": "https://www.nbs-tv.co.jp/event/ueda_mahou/",
         "venue": "長野県 上田市立美術館",
-        "venue_url": "https://www.nbs-tv.co.jp/event/ueda_mahou/"
+        "venue_url": "https://www.nbs-tv.co.jp/event/ueda_mahou/",
+        "works": [
+          "nanairo-komichi",
+          "vertexceed",
+          "invisible-sculpture"
+        ]
       },
       {
         "date": "2017-07-15",
@@ -2229,7 +2408,10 @@
         "description": "7/15~9/3 大阪府「魔法の美術館」展示",
         "url": "https://www.ktv.jp/event/mahou/index.html",
         "venue": "大阪文化館・天保山",
-        "venue_url": "https://www.ktv.jp/event/mahou/index.html"
+        "venue_url": "https://www.ktv.jp/event/mahou/index.html",
+        "works": [
+          "nanairo-komichi"
+        ]
       },
       {
         "date": "2017-07-01",
@@ -2251,7 +2433,14 @@
         "description": "7/1~10/8 中国上海「魔法の美術館」展示",
         "url": "http://www.gewara.com/drama/360048667",
         "venue": "中国上海 東方明珠",
-        "venue_url": "http://www.gewara.com/drama/360048667"
+        "venue_url": "http://www.gewara.com/drama/360048667",
+        "works": [
+          "nanairo-komichi",
+          "vertexceed",
+          "invisible-sculpture",
+          "tsukumogami",
+          "fantasy-diorama"
+        ]
       },
       {
         "date": "2017-06-16",
@@ -2260,7 +2449,13 @@
         ],
         "title": "6/16~8/27 中国厦門「魔法の美術館」展示",
         "description": "6/16~8/27 中国厦門「魔法の美術館」展示",
-        "venue": "厦門中華城"
+        "venue": "厦門中華城",
+        "works": [
+          "nanairo-komichi",
+          "vertexceed",
+          "invisible-sculpture",
+          "tsukumogami"
+        ]
       },
       {
         "date": "2017-06-04",
@@ -2325,7 +2520,13 @@
         "description": "4/26-5/21 富山県「魔法の美術館」展示",
         "url": "http://www.siminplaza.co.jp/",
         "venue": "富山市民プラザ",
-        "venue_url": "http://www.siminplaza.co.jp/"
+        "venue_url": "http://www.siminplaza.co.jp/",
+        "works": [
+          "tsukumogami",
+          "nanairo-komichi",
+          "vertexceed",
+          "invisible-sculpture"
+        ]
       },
       {
         "date": "2017-03-24",
@@ -2336,7 +2537,13 @@
         "description": "3/24-6/4 中国淄博市「魔法の美術館」展示",
         "url": "https://www.dianping.com/shop/82850508",
         "venue": "中国淄博 万象汇",
-        "venue_url": "https://www.dianping.com/shop/82850508"
+        "venue_url": "https://www.dianping.com/shop/82850508",
+        "works": [
+          "tsukumogami",
+          "nanairo-komichi",
+          "vertexceed",
+          "invisible-sculpture"
+        ]
       },
       {
         "date": "2017-02-02",
@@ -2398,7 +2605,12 @@
         "description": "12/16-1/28 大分県「魔法の美術館」展示",
         "url": "http://www.e-obs.com/event/event/16661.html",
         "venue": "大分県立美術館",
-        "venue_url": "https://www.opam.jp/"
+        "venue_url": "https://www.opam.jp/",
+        "works": [
+          "nanairo-komichi",
+          "vertexceed",
+          "tsukumogami"
+        ]
       },
       {
         "date": "2016-12-06",
@@ -2409,7 +2621,12 @@
         "description": "12/6-3/5 韓国・国立大邱科学館「魔法の美術館」展示",
         "url": "http://japanese.dnsm.or.kr/view/permanent_exhibitions.html",
         "venue": "国立大邱科学館",
-        "venue_url": "http://japanese.dnsm.or.kr/view/permanent_exhibitions.html"
+        "venue_url": "http://japanese.dnsm.or.kr/view/permanent_exhibitions.html",
+        "works": [
+          "nanairo-komichi",
+          "vertexceed",
+          "tsukumogami"
+        ]
       },
       {
         "date": "2016-11-23",
@@ -2467,7 +2684,11 @@
         "description": "11/14-1/9 広島県「光のワンダーランド 魔法の美術館」展示",
         "url": "http://www.genso-sayume.jp/kikaku/index.html",
         "venue": "奥田元宋・小由女美術館",
-        "venue_url": "http://www.genso-sayume.jp/"
+        "venue_url": "http://www.genso-sayume.jp/",
+        "works": [
+          "nanairo-komichi",
+          "vertexceed"
+        ]
       },
       {
         "date": "2016-11-03",
@@ -2520,7 +2741,11 @@
         "description": "「東京夢の島マリンフェスティバル2016」展示",
         "url": "http://koto-kanko.jp/event/detail.php?eid=151",
         "venue": "東京夢の島マリーナ",
-        "venue_url": "http://www.yumenoshima-marina.jp/"
+        "venue_url": "http://www.yumenoshima-marina.jp/",
+        "works": [
+          "tsukumogami",
+          "nanairo-komichi"
+        ]
       },
       {
         "date": "2016-09-22",
@@ -2569,7 +2794,12 @@
         "description": "7/27-9/4 宮城県仙台「光と音の体感ミュージアム　魔法の美術館」展示",
         "url": "http://blog.kahoku.co.jp/events/2016/06/art-in-wonderland.html",
         "venue": "TFUギャラリー minimori",
-        "venue_url": "http://www.tfu.ac.jp/minimori/"
+        "venue_url": "http://www.tfu.ac.jp/minimori/",
+        "works": [
+          "nanairo-komichi",
+          "vertexceed",
+          "tsukumogami"
+        ]
       },
       {
         "date": "2016-07-22",
@@ -2580,7 +2810,12 @@
         "description": "7/22-9/18 韓国ソウル「魔法の美術館」展示",
         "url": "http://www.hongikartcenter.com/",
         "venue": "弘益大学路アートセンターギャラリー",
-        "venue_url": "http://www.hongikartcenter.com/"
+        "venue_url": "http://www.hongikartcenter.com/",
+        "works": [
+          "nanairo-komichi",
+          "vertexceed",
+          "tsukumogami"
+        ]
       },
       {
         "date": "2016-07-16",
@@ -2591,7 +2826,12 @@
         "description": "7/16-8/21 鹿児島県「見て、触れて、遊ぶ。光と影のワンダーランド　魔法の美術館」展示",
         "url": "http://373news.com/_jigyou/events/mahou/",
         "venue": "鹿児島県歴史資料センター黎明館",
-        "venue_url": "http://373news.com/_jigyou/events/mahou/"
+        "venue_url": "http://373news.com/_jigyou/events/mahou/",
+        "works": [
+          "nanairo-komichi",
+          "vertexceed",
+          "tsukumogami"
+        ]
       },
       {
         "date": "2016-07-12",
@@ -2602,7 +2842,10 @@
         "description": "7/12-8/28 新宿「魔法の美術館　光と影のイリュージョン」展示",
         "url": "http://www.mahou-museum.com/",
         "venue": "損保ジャパン日本興亜美術館",
-        "venue_url": "http://www.mahou-museum.com/"
+        "venue_url": "http://www.mahou-museum.com/",
+        "works": [
+          "vertexceed"
+        ]
       },
       {
         "date": "2016-07-09",
@@ -2613,7 +2856,11 @@
         "description": "7/9-9/25 青森県「光のラビリンス　魔法の世界にようこそ」展示",
         "url": "http://www.kokukagaku.jp/04_topics/event_hikari.html",
         "venue": "青森県立三沢航空科学館",
-        "venue_url": "http://www.kokukagaku.jp"
+        "venue_url": "http://www.kokukagaku.jp",
+        "works": [
+          "nanairo-komichi",
+          "tsukumogami"
+        ]
       },
       {
         "date": "2016-07-02",
@@ -2624,7 +2871,11 @@
         "description": "7/2-9/4 北海道釧路「光と音のミュージアム　魔法の美術館」展示",
         "url": "http://event.hokkaido-np.co.jp/maho/",
         "venue": "釧路市立美術館",
-        "venue_url": "http://event.hokkaido-np.co.jp/"
+        "venue_url": "http://event.hokkaido-np.co.jp/",
+        "works": [
+          "nanairo-komichi",
+          "vertexceed"
+        ]
       },
       {
         "date": "2016-06-25",
@@ -2635,7 +2886,12 @@
         "description": "6/25-9/19 熊本県「帰ってきた！魔法の美術館」展示",
         "url": "http://www.camk.or.jp/event/exhibition/magic/",
         "venue": "熊本市現代美術館",
-        "venue_url": "http://www.camk.or.jp/"
+        "venue_url": "http://www.camk.or.jp/",
+        "works": [
+          "nanairo-komichi",
+          "vertexceed",
+          "tsukumogami"
+        ]
       },
       {
         "date": "2016-05-09",
@@ -2646,7 +2902,11 @@
         "description": "4/30-5/15 「Creative Adventure」展示",
         "url": "http://cr6ad7.net/",
         "venue": "ARTnSHELTER",
-        "venue_url": "http://www.artnshelter.com/"
+        "venue_url": "http://www.artnshelter.com/",
+        "works": [
+          "tsukumogami",
+          "happy-pain"
+        ]
       },
       {
         "date": "2016-05-07",
@@ -2679,7 +2939,12 @@
         "description": "4/23-5/15 静岡県「魔法の美術館」展示",
         "url": "http://www.marinart.jp/event/index.html?h=2&m=164#e924",
         "venue": "静岡市清水文化会館",
-        "venue_url": "http://www.marinart.jp/"
+        "venue_url": "http://www.marinart.jp/",
+        "works": [
+          "nanairo-komichi",
+          "vertexceed",
+          "tsukumogami"
+        ]
       },
       {
         "date": "2016-04-17",
@@ -2701,7 +2966,12 @@
         "description": "3/26-5/22 群馬県「魔法の美術館」展示",
         "url": "http://www.city.tomioka.lg.jp/www/contents/1395887478508/",
         "venue": "群馬県富岡市美術館",
-        "venue_url": "http://www.city.tomioka.lg.jp/www/contents/1395887478508/"
+        "venue_url": "http://www.city.tomioka.lg.jp/www/contents/1395887478508/",
+        "works": [
+          "nanairo-komichi",
+          "vertexceed",
+          "tsukumogami"
+        ]
       },
       {
         "date": "2016-03-19",
@@ -2712,7 +2982,12 @@
         "description": "3/19-6/5 中国上海「魔法の美術館」展示",
         "url": "http://global-harbor.com/shanghai/sub/default.aspx",
         "venue": "上海环球港博物馆",
-        "venue_url": "http://global-harbor.com/shanghai/sub/default.aspx"
+        "venue_url": "http://global-harbor.com/shanghai/sub/default.aspx",
+        "works": [
+          "nanairo-komichi",
+          "vertexceed",
+          "tsukumogami"
+        ]
       },
       {
         "date": "2016-03-04",
@@ -2723,7 +2998,12 @@
         "description": "3/4-4/10「魔法の美術館　キラキラピカピカ☆遊べるミュージアム」展示",
         "url": "http://www.city.okayama.jp/okayama-city-museum/tenji/tenji_201603-04_magic.html",
         "venue": "岡山市シティミュージアム",
-        "venue_url": "http://www.city.okayama.jp/okayama-city-museum/"
+        "venue_url": "http://www.city.okayama.jp/okayama-city-museum/",
+        "works": [
+          "nanairo-komichi",
+          "vertexceed",
+          "tsukumogami"
+        ]
       },
       {
         "date": "2016-02-18",
@@ -2756,7 +3036,12 @@
         "description": "2/6-3/27「みて、ふれて、あそぶ。超体感型ミュージアム　魔法の美術館」展示",
         "url": "http://www.city.sakura.lg.jp/sakura/museum/exhibition/mahou.html",
         "venue": "佐倉市美術館",
-        "venue_url": "http://www.city.sakura.lg.jp/sakura/museum/"
+        "venue_url": "http://www.city.sakura.lg.jp/sakura/museum/",
+        "works": [
+          "nanairo-komichi",
+          "vertexceed",
+          "tsukumogami"
+        ]
       }
     ]
   },
@@ -2783,7 +3068,12 @@
         "description": "12/19-2/7 特別展「魔法の美術館」展示",
         "url": "http://www.city.hachinohe.aomori.jp/art/exhibition.html",
         "venue": "八戸市美術館",
-        "venue_url": "http://www.city.hachinohe.aomori.jp/"
+        "venue_url": "http://www.city.hachinohe.aomori.jp/",
+        "works": [
+          "nanairo-komichi",
+          "vertexceed",
+          "tsukumogami"
+        ]
       },
       {
         "date": "2015-12-12",
@@ -2794,7 +3084,12 @@
         "description": "12/12-1/27「光のワンダーランド  魔法の美術館」展示",
         "url": "http://www.aham.jp/exhibition/future/wonderlandoflight/",
         "venue": "あべのハルカス美術館",
-        "venue_url": "http://www.aham.jp/"
+        "venue_url": "http://www.aham.jp/",
+        "works": [
+          "nanairo-komichi",
+          "vertexceed",
+          "tsukumogami"
+        ]
       },
       {
         "date": "2015-10-29",
@@ -2857,7 +3152,11 @@
         "description": "9/7-10/18「見て、触れて、遊ぶ　光と影のワンダーランド　魔法の美術館」展示",
         "url": "http://faam.city.fukuoka.lg.jp/exhibition/detail/285",
         "venue": "福岡アジア美術館",
-        "venue_url": "http://faam.city.fukuoka.lg.jp/home.html"
+        "venue_url": "http://faam.city.fukuoka.lg.jp/home.html",
+        "works": [
+          "nanairo-komichi",
+          "vertexceed"
+        ]
       },
       {
         "date": "2015-09-06",
@@ -2913,7 +3212,12 @@
         "description": "7/24-10/18 中国天津「魔法美术馆 ART IN WONDERLAND」展示",
         "url": "http://www.weixinyidu.com/n_1765246",
         "venue": "民园体育场（天津）",
-        "venue_url": "https://www.google.co.jp/maps/place/%E6%B0%91%E5%9C%92%E4%BD%93%E8%82%B2%E5%A0%B4+%E4%B8%AD%E8%8F%AF%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD+%E5%A4%A9%E6%B4%A5%E5%B8%82+%E5%92%8C%E5%B9%B3%E5%8C%BA+%E9%82%AE%E6%94%BF%E7%BC%96%E7%A0%81:+300000/@39.1122357,117.2054737,17z/data=!4m7!1m4!3m3!1s0x35edfd09ce707c57:0x579bf4ec3c5f6df!2z5rCR5ZyS5L2T6IKy5aC0IOS4reiPr-S6uuawkeWFseWSjOWbvSDlpKnmtKXluIIg5ZKM5bmz5Yy6IOmCruaUv-e8lueggTogMzAwMDAw!3b1!3m1!1s0x35edfd09ce707c57:0x579bf4ec3c5f6df?hl=ja"
+        "venue_url": "https://www.google.co.jp/maps/place/%E6%B0%91%E5%9C%92%E4%BD%93%E8%82%B2%E5%A0%B4+%E4%B8%AD%E8%8F%AF%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD+%E5%A4%A9%E6%B4%A5%E5%B8%82+%E5%92%8C%E5%B9%B3%E5%8C%BA+%E9%82%AE%E6%94%BF%E7%BC%96%E7%A0%81:+300000/@39.1122357,117.2054737,17z/data=!4m7!1m4!3m3!1s0x35edfd09ce707c57:0x579bf4ec3c5f6df!2z5rCR5ZyS5L2T6IKy5aC0IOS4reiPr-S6uuawkeWFseWSjOWbvSDlpKnmtKXluIIg5ZKM5bmz5Yy6IOmCruaUv-e8lueggTogMzAwMDAw!3b1!3m1!1s0x35edfd09ce707c57:0x579bf4ec3c5f6df?hl=ja",
+        "works": [
+          "nanairo-komichi",
+          "vertexceed",
+          "tsukumogami"
+        ]
       },
       {
         "date": "2015-07-23",
@@ -2935,7 +3239,12 @@
         "description": "7/17-8/31「魔法の美術館ーArt in Wonderland　光と遊ぶ超体感型ミュージアム」展示",
         "url": "http://www.mahou-museum.com/",
         "venue": "TOIRO(さいたまスーパーアリーナ4階）",
-        "venue_url": "http://www.saitama-arena.co.jp/toiro/"
+        "venue_url": "http://www.saitama-arena.co.jp/toiro/",
+        "works": [
+          "nanairo-komichi",
+          "vertexceed",
+          "tsukumogami"
+        ]
       },
       {
         "date": "2015-07-11",
@@ -2946,7 +3255,11 @@
         "description": "7/11-9/13「魔法の美術館－見て、触れて、遊ぶ 光のアート－」展示",
         "url": "http://www.sakigake.jp/a/mahou/",
         "venue": "秋田県立近代美術館",
-        "venue_url": "http://www.pref.akita.jp/gakusyu/public_html/"
+        "venue_url": "http://www.pref.akita.jp/gakusyu/public_html/",
+        "works": [
+          "nanairo-komichi",
+          "vertexceed"
+        ]
       },
       {
         "date": "2015-06-20",
@@ -2957,7 +3270,11 @@
         "description": "6/20-8/23 「ようこそ光のワンダーランドへ　魔法の美術館」展示",
         "url": "https://www.city.niigata.lg.jp/nam/exhibitions/exhibitions26.html",
         "venue": "新潟市新津美術館",
-        "venue_url": "https://www.city.niigata.lg.jp/nam/"
+        "venue_url": "https://www.city.niigata.lg.jp/nam/",
+        "works": [
+          "nanairo-komichi",
+          "vertexceed"
+        ]
       },
       {
         "date": "2015-06-20",
