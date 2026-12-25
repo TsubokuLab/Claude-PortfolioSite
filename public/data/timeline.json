@@ -3,6 +3,17 @@
     "year": 2026,
     "events": [
       {
+        "date": "2026-12-23",
+        "type": [
+          "media"
+        ],
+        "title": "ソニー XYN「ELF-MN1」対応アプリ一覧に Rain Shelter - 雨宿りが掲載",
+        "description": "ソニー公式の空間再現ディスプレイ「ELF-MN1」対応アプリ一覧に「Rain Shelter - 雨宿り」が掲載され、提供元として紹介されました。",
+        "url": "https://xyn.sony.net/ja/developer/others/spatial-reality-display-mini/app_selections",
+        "venue": "ソニー XYN",
+        "venue_url": "https://xyn.sony.net/ja/developer/others/spatial-reality-display-mini/app_selections"
+      },
+      {
         "date": "2026-12-15",
         "type": [
           "works"
