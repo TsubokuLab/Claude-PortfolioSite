@@ -355,7 +355,10 @@
         "description": "4/23-5/12 京都府 京都高島屋S.C.「魔法の美術館」展示",
         "url": "https://www.takashimaya.co.jp/store/special/mahou_museum/",
         "venue": "京都高島屋S.C.",
-        "venue_url": "https://www.takashimaya.co.jp/store/special/mahou_museum/"
+        "venue_url": "https://www.takashimaya.co.jp/store/special/mahou_museum/",
+        "works": [
+          "fantasy-theater"
+        ]
       },
       {
         "date": "2025-04-09",
@@ -377,7 +380,12 @@
         "description": "3/22-6/8 群馬県 富岡市立美術博物館「魔法の美術館リミックス 光と遊ぶミュージアム」展示",
         "url": "https://artexhibition.jp/exhibitions/20250309-AEJ2600087/",
         "venue": "富岡市立美術博物館・福沢一郎記念美術館",
-        "venue_url": "https://www.city.tomioka.lg.jp/www/contents/1395887478508/index.html"
+        "venue_url": "https://www.city.tomioka.lg.jp/www/contents/1395887478508/index.html",
+        "works": [
+          "fantasy-theater",
+          "tsukumogami",
+          "exhibition-picture"
+        ]
       },
       {
         "date": "2025-02-13",
@@ -437,7 +445,12 @@
         "description": "7/13-9/29 広島県 ふくやま美術館「魔法の美術館リターンズ！」展示",
         "url": "https://fukuyama-museum.jp/",
         "venue": "ふくやま美術館",
-        "venue_url": "https://fukuyama-museum.jp/"
+        "venue_url": "https://fukuyama-museum.jp/",
+        "works": [
+          "cosmic-square",
+          "exhibition-picture",
+          "fantasy-theater"
+        ]
       },
       {
         "date": "2024-06-23",
@@ -459,7 +472,13 @@
         "description": "6/15-8/25 福岡県 BOSS E・ZO FUKUOKA「魔法の美術館」展示",
         "url": "https://e-zofukuoka.com/special/mahou_museum/",
         "venue": "BOSS E・ZO FUKUOKA 6F",
-        "venue_url": "https://e-zofukuoka.com/special/mahou_museum/"
+        "venue_url": "https://e-zofukuoka.com/special/mahou_museum/",
+        "works": [
+          "nanairo-komichi",
+          "tsukumogami",
+          "fantasy-theater",
+          "exhibition-picture"
+        ]
       },
       {
         "date": "2024-04-29",
@@ -481,7 +500,12 @@
         "description": "4/24-5/6 京都府 京都高島屋S.C.「魔法の美術館」展示",
         "url": "https://www.takashimaya.co.jp/store/special/mahou_museum/index.html",
         "venue": "京都高島屋S.C.",
-        "venue_url": "https://www.takashimaya.co.jp/store/special/mahou_museum/index.html"
+        "venue_url": "https://www.takashimaya.co.jp/store/special/mahou_museum/index.html",
+        "works": [
+          "nanairo-komichi",
+          "tsukumogami",
+          "exhibition-picture"
+        ]
       },
       {
         "date": "2024-04-12",
@@ -515,7 +539,13 @@
         "description": "3/16-5/5 宮崎県 宮崎県立美術館「魔法の美術館」展示・受賞",
         "url": "https://www.the-miyanichi.co.jp/special/mahoo-bi/",
         "venue": "宮崎県立美術館",
-        "venue_url": "https://www.the-miyanichi.co.jp/special/mahoo-bi/"
+        "venue_url": "https://www.the-miyanichi.co.jp/special/mahoo-bi/",
+        "works": [
+          "nanairo-komichi",
+          "fantasy-theater",
+          "tsukumogami",
+          "exhibition-picture"
+        ]
       },
       {
         "date": "2024-02-19",
@@ -553,6 +583,22 @@
         "description": "「劇場版くじらビート」カメオ出演",
         "url": "https://www.youtube.com/watch?v=KFexfUzpNCo",
         "venue": "ユナイテッド・シネマ アクアシティお台場"
+      },
+      {
+        "date": "2023-12-29",
+        "type": [
+          "exhibition"
+        ],
+        "title": "12/29-2024/3/3 台湾・高雄 国立科学工藝博物館「魔法の美術館」展示",
+        "description": "出品作品：七色小道、幻想シアター、つくもがみ、Cosmic Square、展覧会の絵",
+        "venue": "台湾・高雄　国立科学工藝博物館",
+        "works": [
+          "nanairo-komichi",
+          "fantasy-theater",
+          "tsukumogami",
+          "cosmic-square",
+          "exhibition-picture"
+        ]
       },
       {
         "date": "2023-12-23",
@@ -596,7 +642,13 @@
         "description": "8/1-9/10 神奈川県 そごう美術館「魔法の美術館」展示",
         "url": "https://www.artagenda.jp/exhibition/detail/8312",
         "venue": "横浜 そごう美術館",
-        "venue_url": "https://www.artagenda.jp/exhibition/detail/8312"
+        "venue_url": "https://www.artagenda.jp/exhibition/detail/8312",
+        "works": [
+          "nanairo-komichi",
+          "tsukumogami",
+          "fantasy-theater",
+          "exhibition-picture"
+        ]
       },
       {
         "date": "2023-07-29",
@@ -629,7 +681,12 @@
         "description": "7/22-9/24 広島県 広島県立美術館「魔法の美術館」展示",
         "url": "http://hpam.jp/museum/mahou-museum/",
         "venue": "広島県立美術館",
-        "venue_url": "http://hpam.jp/museum/mahou-museum/"
+        "venue_url": "http://hpam.jp/museum/mahou-museum/",
+        "works": [
+          "nanairo-komichi",
+          "fantasy-theater",
+          "exhibition-picture"
+        ]
       },
       {
         "date": "2023-07-22",
@@ -640,7 +697,11 @@
         "description": "7/22-9/3 富山県 高岡市美術館「魔法の美術館　アート・イン・ワンダーランド」展示",
         "url": "https://www.e-tam.info/tam_exhibition/490/",
         "venue": "富山県 高岡市美術館",
-        "venue_url": "https://www.e-tam.info/tam_exhibition/490/"
+        "venue_url": "https://www.e-tam.info/tam_exhibition/490/",
+        "works": [
+          "fantasy-theater",
+          "exhibition-picture"
+        ]
       },
       {
         "date": "2023-07-15",
@@ -651,7 +712,13 @@
         "description": "7/15-8/27 佐賀県立美術館「魔法の美術館」展示",
         "url": "https://tokushu.saga-s.co.jp/mahobisaga/",
         "venue": "佐賀県立美術館",
-        "venue_url": "https://tokushu.saga-s.co.jp/mahobisaga/"
+        "venue_url": "https://tokushu.saga-s.co.jp/mahobisaga/",
+        "works": [
+          "nanairo-komichi",
+          "tsukumogami",
+          "fantasy-theater",
+          "exhibition-picture"
+        ]
       },
       {
         "date": "2023-07-15",
@@ -673,7 +740,12 @@
         "description": "7/14-8/20 鹿児島県歴史・美術センター黎明館「魔法の美術館」展示",
         "url": "https://twitter.com/event373/status/1676195642308444160?s=20",
         "venue": "鹿児島県歴史・美術センター黎明館",
-        "venue_url": "https://twitter.com/event373/status/1676195642308444160?s=20"
+        "venue_url": "https://twitter.com/event373/status/1676195642308444160?s=20",
+        "works": [
+          "tsukumogami",
+          "fantasy-theater",
+          "exhibition-picture"
+        ]
       },
       {
         "date": "2023-07-12",
@@ -695,7 +767,13 @@
         "description": "6/30-9/3 台湾台北市 国立台湾科学教育館「光影魔法美術館 Art in Wonderland」展示",
         "url": "https://www.ntsec.gov.tw/article/detail.aspx?a=5070",
         "venue": "国立台湾科学教育館 ",
-        "venue_url": "https://www.ntsec.gov.tw/article/detail.aspx?a=5070"
+        "venue_url": "https://www.ntsec.gov.tw/article/detail.aspx?a=5070",
+        "works": [
+          "nanairo-komichi",
+          "tsukumogami",
+          "fantasy-theater",
+          "exhibition-picture"
+        ]
       },
       {
         "date": "2023-06-18",

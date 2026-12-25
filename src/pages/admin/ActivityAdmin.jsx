@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { fetchActivities, fetchTags } from '../../utils/api';
+import { fetchActivities, fetchTags, fetchWorks } from '../../utils/api';
 import { validateActivity } from '../../utils/validation';
 import { ErrorState } from '../../components/ui/DataState';
 import useUnsavedChanges from '../../hooks/useUnsavedChanges';
@@ -14,15 +14,17 @@ const ActivityAdmin = () => {
   const [showJsonPreview, setShowJsonPreview] = useState(false);
   const [importingFile, setImportingFile] = useState(false);
   const [availableTags, setAvailableTags] = useState([]);
+  const [availableWorks, setAvailableWorks] = useState([]); // 展示した作品の選択肢（作品詳細ページの展示履歴に使う）
   const [loadError, setLoadError] = useState(false);
   const [dirty, setDirty] = useState(false);
   useUnsavedChanges(dirty);
 
   useEffect(() => {
     let active = true;
-    Promise.all([fetchActivities(), fetchTags()]).then(([data, tags]) => {
+    Promise.all([fetchActivities(), fetchTags(), fetchWorks()]).then(([data, tags, works]) => {
       if (!active) return;
       setAvailableTags(tags.activityTags);
+      setAvailableWorks(works.map(work => ({ id: work.id, label: work.title, color: '#6b7280' })));
       setActivities(data.map(activity => ({ ...activity,
         type: Array.isArray(activity.type) ? activity.type : [activity.type],
       })));
@@ -57,6 +59,8 @@ const ActivityAdmin = () => {
         ? updatedActivity.type 
         : [updatedActivity.type || 'exhibition']
     };
+    // 展示作品が未選択なら works 自体を持たせない（timeline.json を余計なキーで汚さない）
+    if (!Array.isArray(normalizedActivity.works) || normalizedActivity.works.length === 0) delete normalizedActivity.works;
 
     try { validateActivity(normalizedActivity, availableTags); } catch (error) { alert(error.message); return; }
     setDirty(true);
@@ -347,6 +351,7 @@ const ActivityAdmin = () => {
           <ActivityEditModal
             activity={editingActivity}
             availableTags={availableTags}
+            availableWorks={availableWorks}
             onSave={saveActivity}
             onCancel={() => setEditingActivity(null)}
           />
@@ -357,7 +362,7 @@ const ActivityAdmin = () => {
 };
 
 // アクティビティ編集モーダル
-const ActivityEditModal = ({ activity, availableTags, onSave, onCancel }) => {
+const ActivityEditModal = ({ activity, availableTags, availableWorks, onSave, onCancel }) => {
   const [formData, setFormData] = useState({
     ...activity,
     type: Array.isArray(activity.type) ? activity.type : [activity.type || 'exhibition']
@@ -430,6 +435,15 @@ const ActivityEditModal = ({ activity, availableTags, onSave, onCancel }) => {
               value={formData.type}
               onChange={(value) => handleChange('type', value)}
               placeholder="タイプを選択"
+            />
+          </div>
+
+          <div className="form-group">
+            <label>展示した作品（複数選択可能・作品詳細ページの「展示履歴」に表示）</label>
+            <MultiTagSelect
+              options={availableWorks}
+              value={formData.works || []}
+              onChange={(value) => handleChange('works', value)}
             />
           </div>
 

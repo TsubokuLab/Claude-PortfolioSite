@@ -45,7 +45,7 @@ const WorkDetailPage = () => {
       setWork(current);
       setManifest(imageManifest);
       setWorksTags(tagsData.worksTags);
-      setExhibitionHistory(activities.filter(event => event.works.includes(workId)));
+      setExhibitionHistory(activities.filter(event => Array.isArray(event.works) && event.works.includes(workId)));
       setRelatedWorks(current ? allWorks.filter(item => item.id !== workId && item.category === current.category).slice(0, 3) : []);
       setLoadedId(workId);
     }).catch(error => {
