@@ -186,6 +186,7 @@ Node.js 20以上。開発サーバーはlocalhostのみで起動する。`npm ru
 - `works`（任意）: その展示で出品した作品のID（works.json の `id`）。作品詳細ページの「展示履歴」は、この `works` に作品IDを含む活動を新しい順に表示する。リンク先は `url`、無ければ `venue_url`。
 - 展示履歴のデータは timeline.json だけに持つ（works.json 側には書かない）。展示を1件追加するときは、その活動の `works` に作品IDを並べるだけでよい。管理画面のアクティビティ編集でも「展示した作品」から選べる。
 - 存在しない作品IDは `npm run check:data` でエラーになる。
+- 活動履歴に未掲載の2010〜2014年の展示は `docs/exhibition-history-pending.md` に記録している。
 
 ---
 
