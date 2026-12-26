@@ -1,4 +1,4 @@
-import{r as ti,V as ho,j as fo}from"./index-DKaWeL69.js";/**
+import{r as ti,V as ho,j as fo}from"./index-DBtd3m01.js";/**
  * @license
  * Copyright 2010-2023 Three.js Authors
  * SPDX-License-Identifier: MIT
