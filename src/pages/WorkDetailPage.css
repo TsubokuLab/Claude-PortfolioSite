@@ -319,6 +319,74 @@
   color: var(--text-secondary);
 }
 
+/* 展示履歴（timeline.json の works から作品ごとに表示） */
+:where(.work-detail-page) .work-detail-exhibitions {
+  margin-bottom: 2rem;
+}
+
+:where(.work-detail-page) .exhibition-history-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  border-left: 2px solid rgba(var(--accent-rgb), 0.3);
+}
+
+:where(.work-detail-page) .exhibition-history-item {
+  display: flex;
+  gap: 1rem;
+  padding: 0.6rem 0 0.6rem 1rem;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  min-width: 0;
+}
+
+:where(.work-detail-page) .exhibition-history-date {
+  flex-shrink: 0;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.85rem;
+  padding-top: 0.1rem;
+}
+
+:where(.work-detail-page) .exhibition-history-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+:where(.work-detail-page) .exhibition-history-title {
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+:where(.work-detail-page) a.exhibition-history-title {
+  color: var(--accent);
+  transition: opacity 0.2s ease;
+}
+
+:where(.work-detail-page) a.exhibition-history-title::after {
+  content: ' ↗';
+  font-size: 0.8rem;
+}
+
+:where(.work-detail-page) a.exhibition-history-title:hover {
+  opacity: 0.7;
+}
+
+:where(.work-detail-page) .exhibition-history-venue {
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 480px) {
+  :where(.work-detail-page) .exhibition-history-item {
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+}
+
 /* リンク */
 :where(.work-detail-page) .work-detail-links {
   margin-bottom: 2rem;

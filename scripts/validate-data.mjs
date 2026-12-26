@@ -34,6 +34,7 @@ export function validateData() {
   for (const group of timeline) {
     for (const event of group.events) {
       validateActivity(event, tags.activityTags);
+      for (const id of event.works || []) if (!works.some(work => work.id === id)) throw new Error('Unknown work ID in activity ' + event.title + ': ' + id);
       if (Number(event.date.slice(0,4)) !== group.year) throw new Error('Activity year mismatch: ' + event.title);
       if (event.id) {
         if (eventIds.has(event.id)) throw new Error('Duplicate activity ID: ' + event.id);

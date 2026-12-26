@@ -39,3 +39,10 @@ test('Every public route and work has unique canonical URL/title; unknown paths 
   assert.equal(getPageMeta('/admin',works,manifest).noIndex,true);
   assert.equal(getPageMeta('/works/'+works[0].id+'/',works,manifest).canonical,'https://teruaki-tsubokura.com/works/'+works[0].id);
 });
+
+test('Activity works links only accept work ID arrays', () => {
+  const base={title:'a',date:'2026-01-01',type:['exhibition']};
+  assert.doesNotThrow(()=>validateActivity({...base,works:['tsukumogami']},tags.activityTags));
+  assert.throws(()=>validateActivity({...base,works:'tsukumogami'},tags.activityTags));
+  assert.throws(()=>validateActivity({...base,works:['__proto__']},tags.activityTags));
+});

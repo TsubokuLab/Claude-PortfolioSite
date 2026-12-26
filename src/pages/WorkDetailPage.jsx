@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, Link, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { fetchWorks, fetchImageManifest, fetchTags } from '../utils/api';
+import { fetchWorks, fetchImageManifest, fetchTags, fetchActivities } from '../utils/api';
 import ScrollAnimation from '../components/animations/ScrollAnimation';
 import { resolveThumbUrl, getYouTubeIds, youTubeThumbUrl, resolveGalleryImages } from '../utils/thumbnails';
 import { safeExternalUrl } from '../utils/validation';
@@ -14,6 +14,9 @@ import './WorkDetailPage.css';
 // YouTube video ID → embed URL（youtube-nocookie.com でFirefox 153エラー回避）
 const toEmbedUrl = (id) => id ? `https://www.youtube-nocookie.com/embed/${id}` : null;
 
+// 活動履歴（timeline.json）の日付 YYYY-MM-DD → YYYY.MM.DD
+const formatEventDate = (date) => typeof date === 'string' ? date.replace(/-/g, '.') : '';
+
 const WorkDetailPage = () => {
   const { workId } = useParams();
   const [work, setWork] = useState(null);
@@ -22,6 +25,7 @@ const WorkDetailPage = () => {
   const [activeIndex, setActiveIndex] = useState(0);
   const [manifest, setManifest] = useState({});
   const [worksTags, setWorksTags] = useState([]); // タグ設定（一覧ページと同じ表示名・色を使う）
+  const [exhibitionHistory, setExhibitionHistory] = useState([]); // timeline.json で works にこの作品IDを持つ活動
   const location = useLocation();
   const fromWorks = location.state?.fromWorks;
   const backUrl = typeof fromWorks === 'string' && /^\/works\/?(\?|$)/.test(fromWorks) ? fromWorks.replace(/^\/works\//, '/works') : '/works';
@@ -33,12 +37,15 @@ const WorkDetailPage = () => {
   useEffect(() => {
     let active = true;
     setLoading(true); setError(false); setPlayingId(null); setActiveIndex(0);
-    Promise.all([fetchWorks(), fetchImageManifest(), fetchTags()]).then(([allWorks, imageManifest, tagsData]) => {
+    // 展示履歴は補助情報なので、読み込みに失敗しても作品ページは表示する
+    const activitiesRequest = fetchActivities().catch(error => { console.error('Failed to load activities:', error); return []; });
+    Promise.all([fetchWorks(), fetchImageManifest(), fetchTags(), activitiesRequest]).then(([allWorks, imageManifest, tagsData, activities]) => {
       if (!active) return;
       const current = allWorks.find(item => item.id === workId) || null;
       setWork(current);
       setManifest(imageManifest);
       setWorksTags(tagsData.worksTags);
+      setExhibitionHistory(activities.filter(event => Array.isArray(event.works) && event.works.includes(workId)));
       setRelatedWorks(current ? allWorks.filter(item => item.id !== workId && item.category === current.category).slice(0, 3) : []);
       setLoadedId(workId);
     }).catch(error => {
@@ -250,6 +257,30 @@ const WorkDetailPage = () => {
                         {award}
                       </li>
                     ))}
+                  </ul>
+                </div>
+              )}
+
+              {exhibitionHistory.length > 0 && (
+                <div className="work-detail-exhibitions">
+                  <h2>展示履歴</h2>
+                  <ul className="exhibition-history-list">
+                    {exhibitionHistory.map(event => {
+                      const href = safeExternalUrl(event.url) || safeExternalUrl(event.venue_url);
+                      return (
+                        <li key={event.id} className="exhibition-history-item">
+                          <time className="exhibition-history-date" dateTime={event.date}>{formatEventDate(event.date)}</time>
+                          <div className="exhibition-history-body">
+                            {href ? (
+                              <a href={href} target="_blank" rel="noopener noreferrer" className="exhibition-history-title">{event.title}</a>
+                            ) : (
+                              <span className="exhibition-history-title">{event.title}</span>
+                            )}
+                            {event.venue && <span className="exhibition-history-venue">{event.venue}</span>}
+                          </div>
+                        </li>
+                      );
+                    })}
                   </ul>
                 </div>
               )}
