@@ -18,8 +18,8 @@ function tags(meta) {
 }
 function fallback(page, meta, works, base) {
   const work = works.find(item => page === '/works/' + item.id);
-  const nav = `<nav><a href="${base}">HOME</a> · <a href="${base}works/">WORKS</a> · <a href="${base}profile/">PROFILE</a> · <a href="${base}activity/">ACTIVITY</a> · <a href="${base}contact/">CONTACT</a></nav>`;
-  const list = page === '/' || page === '/works' ? '<ul>' + works.slice(0, page === '/' ? 6 : works.length).map(item => `<li><a href="${base}works/${esc(item.id)}/">${esc(item.title)}（${item.year}）</a></li>`).join('') + '</ul>' : '';
+  const nav = `<nav><a href="${base}">HOME</a> · <a href="${base}works">WORKS</a> · <a href="${base}profile">PROFILE</a> · <a href="${base}activity">ACTIVITY</a> · <a href="${base}contact">CONTACT</a></nav>`;
+  const list = page === '/' || page === '/works' ? '<ul>' + works.slice(0, page === '/' ? 6 : works.length).map(item => `<li><a href="${base}works/${esc(item.id)}">${esc(item.title)}（${item.year}）</a></li>`).join('') + '</ul>' : '';
   return `<noscript><main class="container"><h1>${esc(work ? work.title : meta.title)}</h1><p>${esc(work ? work.description : meta.description)}</p>${work?.exhibition ? '<p>' + esc(work.exhibition) + '</p>' : ''}${nav}${list}</main></noscript>`;
 }
 export function staticPagesPlugin() {
