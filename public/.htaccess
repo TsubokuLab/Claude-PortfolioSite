@@ -11,11 +11,27 @@ RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 RewriteCond %{REQUEST_URI} "(^|/)\.(?!well-known/)"
 RewriteRule ^ - [F,L]
 
-# Serve generated route HTML directly, without requiring client-side JavaScript for metadata.
-# Existing files or real directories (including manually managed server content) are preserved.
-RewriteCond %{REQUEST_FILENAME} !-f
+# Canonical URLs have NO trailing slash (e.g. /works/rain-shelter).
+# Each route is built as a directory (works/rain-shelter/index.html), so by default
+# mod_dir would 301 /works/rain-shelter -> /works/rain-shelter/. Instead:
+#  1. Redirect the slashed form to the slash-less form (only for real generated routes).
+#     THE_REQUEST is used so internal rewrites below never trigger this redirect.
+RewriteCond %{THE_REQUEST} \s/+(profile|works(?:/[A-Za-z0-9_-]+)?|activity|contact)/+(?:\?\S*)?\s
+RewriteCond %{DOCUMENT_ROOT}/%1/index.html -f
+RewriteRule ^ /%1 [R=301,L]
+
+#  2. Serve the slash-less URL from the generated index.html without a redirect.
+#     AllowNoSlash lets mod_rewrite handle a directory URL that lacks a trailing slash
+#     (otherwise mod_rewrite skips it and mod_dir issues the trailing-slash redirect).
+#     mod_dir must also be told not to add the slash itself, but only for these routes,
+#     so other real directories (/images, /Lab, ...) keep Apache's default behaviour.
+#     (DirectorySlash in .htaccess needs "AllowOverride Indexes" on the server.)
+RewriteOptions AllowNoSlash
+<If "%{REQUEST_URI} =~ m#^/(profile|works(/[A-Za-z0-9_-]+)?|activity|contact)$#">
+  DirectorySlash Off
+</If>
 RewriteCond %{DOCUMENT_ROOT}/$1/index.html -f
-RewriteRule ^(profile|works(?:/[A-Za-z0-9_-]+)?|activity|contact)/?$ $1/index.html [L]
+RewriteRule ^(profile|works(?:/[A-Za-z0-9_-]+)?|activity|contact)$ $1/index.html [L]
 
 # Missing files/pages now retain a genuine 404 instead of rewriting every URL to the homepage.
 ErrorDocument 404 /404.html
